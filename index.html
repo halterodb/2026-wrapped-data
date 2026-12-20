@@ -120,6 +120,13 @@ body:has(#welcome){overflow:hidden}
  header #datos{font-size:10px}
  main{--size:min(86vw,calc((100dvh - 245px)/1.35),440px)}
 }
+.record-card h1{font-size:7.1cqw}
+.holders{display:grid;gap:2cqw;text-align:left}
+.holder{background:#100c20ed;border-radius:4cqw;padding:3cqw 4cqw}
+.holder h2{margin:0;font-size:4.9cqw;line-height:1.2;color:#d5ff71}
+.holder .group{margin-top:1.8cqw;color:#e2d7ff;font-size:3.25cqw;font-weight:700;line-height:1.35}
+.holder .marks{display:flex;flex-wrap:wrap;column-gap:3cqw;font-size:3.5cqw;line-height:1.5}
+.holder .marks b{font-weight:800}
 </style>
 <audio id="music" src="audio/neon-nostalgia.mp3" preload="metadata" loop></audio>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
@@ -306,6 +313,17 @@ function animateGlass(track,deck){
    for(let i=0;i<3;i++)ribbon(t+i*.18,-.55,394+i*54,29+i*12,.82)
   }
  }
+ const variations=track.childElementCount-Object.keys(scenes).length
+ for(let n=0;n<variations;n++){
+  scenes['halo'+n]=t=>{
+   const angle=t*.4+n*.65
+   for(let j=0;j<n+2;j++){
+    const a=angle+j*2*Math.PI/(n+2)
+    ring(300+133*cos(a),300+107*sin(a),176+n*14,.54,a+angle,44)
+   }
+   bubble(300,300,48+8*n+14*sin(t))
+  }
+ }
  const order=shuffleScenes(Object.keys(scenes))
  const hue=Math.random()*360
  const phase=Math.random()*Math.PI*2
@@ -387,18 +405,33 @@ async function cardPNG(copy,frame,font){
  output.getContext('2d').drawImage(image,0,0)
  return new Promise((resolve,reject)=>output.toBlob(blob=>blob?resolve(blob):reject(Error('PNG'))))
 }
-const labels={thanks:'¡Gracias!',cover:'halterodb wrapped: Uruguay 2026',returning_athletes:'La comunidad que vuelve',first_appearance:'La nueva generación',generation_gap:'De generación en generación',comparison_group:'¿A quiénes comparamos?',progress_intro:'¿Quiénes mejoraron más?',sinclair_f:'Sinclair femenino',sinclair_m:'Sinclair masculino',gain_kg:'Mayor suba en kilos',gain_pct:'Mayor salto en %',concordia:'Cierre en Concordia',volume:'¿Un avión entero?',"athletes":"Atletas en 2026","attendance_growth":"Más en la tarima","combined_total":"Kilos en total","double_bodyweight":"Doble peso","top_f":"Total más alto femenino","top_m":"Total más alto masculino","relative_total":"Fuerza relativa","success_rate":"Aciertos","perfect":"Seis de seis","third_try":"A la tercera"}
+const labels={records_summary:'Récords de 2026',thanks:'¡Gracias!',cover:'halterodb wrapped: Uruguay 2026',returning_athletes:'La comunidad que vuelve',first_appearance:'La nueva generación',generation_gap:'De generación en generación',comparison_group:'¿A quiénes comparamos?',progress_intro:'¿Quiénes mejoraron más?',sinclair_f:'Sinclair femenino',sinclair_m:'Sinclair masculino',gain_kg:'Mayor suba en kilos',gain_pct:'Mayor salto en %',concordia:'Cierre en Concordia',volume:'¿Un avión entero?',"athletes":"Atletas en 2026","attendance_growth":"Más en la tarima","combined_total":"Kilos en total","double_bodyweight":"Doble peso","top_f":"Total más alto femenino","top_m":"Total más alto masculino","relative_total":"Fuerza relativa","success_rate":"Aciertos","perfect":"Seis de seis","third_try":"A la tercera"}
 const deck=document.querySelector('section'),nav=document.querySelector('nav')
 function start({country,year,source,stats,scopes}){
- const torneos=scope=>scopes[scope].map(id=>id==='2026-fap-nacional-concordia-uy'?'Concordia':id[5].toUpperCase()+id.slice(6))
- const unidades={years:'años',points:'puntos Sinclair',athletes:'atletas',starts:'participaciones',percent:'porcentaje',kg:'kg',multiple:'veces el peso corporal',lifts:'levantamientos'}
+ const meets={'international-2026-pan-american-senior-championships-panama':'Panamericano de Panamá','international-2026-south-american-juniors':'Sudamericano juvenil','international-2026-odesur-santa-fe':'ODESUR Santa Fe','2026-fap-nacional-concordia-uy':'Concordia','2026-sudamericano':'Sudamericano','2026-odesur':'ODESUR'}
+ const meetName=id=>meets[id]||id[5].toUpperCase()+id.slice(6)
+ const torneos=scope=>scopes[scope].map(meetName)
+ for(const stat of stats){
+  if(stat.context.holders)labels[stat.id]=stat.context.division
+ }
+ const unidades={records:'récords',years:'años',points:'puntos Sinclair',athletes:'atletas',starts:'participaciones',percent:'porcentaje',kg:'kg',multiple:'veces el peso corporal',lifts:'levantamientos'}
  const datos={
   país:country,año:year,fuente:source,
   estadísticas:stats.map(s=>({
    título:labels[s.id],descripción:s.headline,valor:s.value,unidad:unidades[s.unit],torneos:torneos(s.scope),
    edición:s.context.edition,
+   torneoDeLaMarca:s.context.competitionId?meetName(s.context.competitionId):undefined,
+   arranqueKg:s.context.snatchKg,enviónKg:s.context.cleanJerkKg,
+   rama:s.context.gender,
+   titulares:s.context.holders?.map(a=>({
+    atleta:a.name,marcas:a.lines.map(line=>({
+     torneo:meetName(line.competitionId),
+     categorías:line.categories.map(c=>({grupo:c.ageGroup,categoríaKg:c.category})),
+     récords:line.results.map(r=>({prueba:r.lift,kilos:r.kg}))
+    }))
+   })),
    podio:s.context.podium?.map((r,i)=>({
-    puesto:i+1,atleta:r.name,puntos:r.score,pesoCorporalKg:r.bodyWeightKg,totalKg:r.totalKg,torneo:r.competitionId.slice(5)
+    puesto:i+1,atleta:r.name,puntos:r.score,pesoCorporalKg:r.bodyWeightKg,totalKg:r.totalKg,torneo:meetName(r.competitionId)
    }))
   }))
  }
@@ -448,7 +481,38 @@ function start({country,year,source,stats,scopes}){
    unit.textContent={years:' años',percent:' %',kg:' kg',multiple:'×'}[stat.unit]||''
    value.append(unit)
    card.querySelector('p').textContent=stat.headline
-   card.querySelector('small').textContent=torneos(stat.scope).join(' · ')
+   const scopeLabel={allMeets:'Uruguay y exterior · 7 torneos',weighed:'Solo resultados con pesaje · 6 torneos'}
+   card.querySelector('small').textContent=scopeLabel[stat.scope]||torneos(stat.scope).join(' · ')
+   if(stat.context.holders){
+    card.classList.add('record-card')
+    card.querySelector('.meta span').textContent='Récords por categoría · 2026'
+    const list=document.createElement('div')
+    list.className='holders'
+    for(const athlete of stat.context.holders){
+     const item=document.createElement('div')
+     item.className='holder'
+     const name=document.createElement('h2')
+     name.textContent=athlete.name
+     item.append(name)
+     for(const line of athlete.lines){
+      const group=document.createElement('div')
+      group.className='group'
+      group.textContent=meetName(line.competitionId)+' · '+line.categories.map(c=>c.ageGroup+' '+c.category+' kg').join(' / ')
+      const marks=document.createElement('div')
+      marks.className='marks'
+      for(const result of line.results){
+       const lift=document.createElement('span')
+       const weight=document.createElement('b')
+       weight.textContent=result.kg+' kg'
+       lift.append(result.lift+' ',weight)
+       marks.append(lift)
+      }
+      item.append(group,marks)
+     }
+     list.append(item)
+    }
+    value.parentElement.replaceWith(list)
+   }
    if(stat.context.podium){
     const list=document.createElement('ol')
     list.className='podium'
@@ -462,7 +526,7 @@ function start({country,year,source,stats,scopes}){
      list.append(row)
     })
     value.replaceWith(list)
-    card.querySelector('small').textContent='Puntos Sinclair · '+stat.context.edition
+    card.querySelector('small').textContent='Sinclair '+stat.context.edition+' · Solo con pesaje'
    }
    if(stat.id==='volume'){
     const toggle=document.createElement('button')
@@ -486,7 +550,7 @@ function start({country,year,source,stats,scopes}){
    button.setAttribute('aria-pressed',String(discs))
    button.textContent=discs?'Comparar con un avión':'Comparar con discos de 25 kg'
    button.previousElementSibling.textContent=discs
-    ? 'Los 432 aciertos equivalen a '+Math.floor(stat.value/25).toLocaleString('es-UY')+' discos de 25 kg y '+stat.value%25+' kg más.'
+    ? 'Los '+stat.context.successful+' aciertos equivalen a '+Math.floor(stat.value/25).toLocaleString('es-UY')+' discos de 25 kg y '+stat.value%25+' kg más.'
     :stat.headline
   }
  })
