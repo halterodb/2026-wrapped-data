@@ -44,6 +44,9 @@ article:has(.compare) p{font-size:4.4cqw}
 .podium b{font-size:6cqw;width:5cqw;text-align:center}
 .podium li>span{margin-left:auto;font-size:5.3cqw;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .podium div div{margin-top:1cqw;font:3cqw Arial}
+.gamx-intro.intro:after{background:linear-gradient(#090414bb,transparent 28%,#090414ed 55%)}
+.gamx-intro p{line-height:1.25;margin-bottom:4cqw}
+.gamx-intro a{display:inline-block;margin-top:4cqw;padding:3cqw 4cqw;border-radius:8cqw;background:#d5ff71;color:#100c20;font:800 3.7cqw/1.25 Manrope,sans-serif;text-decoration:none}
 .intro h1{font-size:10.5cqw;margin-top:8cqw}
 .intro:after{background:linear-gradient(#090414bb,transparent 51%,#090414ef 78%)}
 .intro small{color:#d5ff71;font-size:3.4cqw}
@@ -425,7 +428,7 @@ async function cardPNG(copy,frame,font){
  output.getContext('2d').drawImage(image,0,0)
  return new Promise((resolve,reject)=>output.toBlob(blob=>blob?resolve(blob):reject(Error('PNG'))))
 }
-const labels={clubs:'Clubes en la tarima',records_summary:'Récords nacionales',thanks:'¡Gracias!',cover:'halterodb wrapped: Uruguay 2026',returning_athletes:'La comunidad que vuelve',first_appearance:'La nueva generación',generation_gap:'De generación en generación',sinclair_f:'Sinclair femenino',sinclair_m:'Sinclair masculino',volume:'¿Un avión entero?',"athletes":"Atletas en 2026","attendance_growth":"Más en la tarima","combined_total":"Kilos en total","double_bodyweight":"Doble peso","top_f":"Total más alto femenino","top_m":"Total más alto masculino","relative_total":"Fuerza relativa","success_rate":"Aciertos","perfect":"Seis de seis","third_try":"A la tercera"}
+const labels={gamx_intro:'Conociendo GAMX',clubs:'Clubes en la tarima',records_summary:'Récords nacionales',thanks:'¡Gracias!',cover:'halterodb wrapped: Uruguay 2026',returning_athletes:'La comunidad que vuelve',first_appearance:'La nueva generación',generation_gap:'De generación en generación',gamx_f:'GAMX femenino',gamx_m:'GAMX masculino',sinclair_f:'Sinclair femenino',sinclair_m:'Sinclair masculino',volume:'¿Un avión entero?',"athletes":"Atletas en 2026","attendance_growth":"Más en la tarima","combined_total":"Kilos en total","double_bodyweight":"Doble peso","top_f":"Total más alto femenino","top_m":"Total más alto masculino","relative_total":"Fuerza relativa","success_rate":"Aciertos","perfect":"Seis de seis","third_try":"A la tercera"}
 const deck=document.querySelector('section'),nav=document.querySelector('nav')
 // Count record titles, independent of how often or where each was broken.
 function countRecords(stats){
@@ -488,7 +491,7 @@ function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
  for(const stat of stats){
   if(stat.context.holders)labels[stat.id]=stat.context.division
  }
- const unidades={clubs:'clubes',records:'récords',years:'años',points:'puntos Sinclair',athletes:'atletas',starts:'participaciones',percent:'porcentaje',kg:'kg',multiple:'veces el peso corporal',lifts:'levantamientos'}
+ const unidades={clubs:'clubes',records:'récords',years:'años',gamx:'puntos GAMX',points:'puntos Sinclair',athletes:'atletas',starts:'participaciones',percent:'porcentaje',kg:'kg',multiple:'veces el peso corporal',lifts:'levantamientos'}
  const datos={
   país:country,año:year,fuente:source,fuenteRécordsNacionales:recordSourceUrl,
   progreso:{
@@ -511,7 +514,7 @@ function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
    atletasÚnicos:s.context.uniqueAthletes,
    atletasEnMásDeUnClub:s.context.multipleClubs,
    atletasComparados:s.context.eligible,
-   edición:s.context.edition,
+   edición:s.context.edition,fuentePuntaje:s.context.sourceUrl,
    torneoDeLaMarca:s.context.competitionId?meetName(s.context.competitionId):undefined,
    arranqueKg:s.context.snatchKg,enviónKg:s.context.cleanJerkKg,
    rama:s.context.gender,
@@ -531,7 +534,11 @@ function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
  enlace.href=URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:'application/json'}))
  enlace.hidden=false
  document.querySelector('#year').textContent=year
- const slides=stats.flatMap(stat=>stat.id==='records_summary'?[...awards,stat]:[stat])
+ const slides=stats.flatMap(stat=>{
+  if(stat.id==='gamx_f')return [{id:'gamx_intro'},stat]
+  if(stat.id==='records_summary')return [...awards,stat]
+  return [stat]
+ })
  slides.unshift({id:'cover'})
  slides.push({id:'thanks'})
  const count=slides.length
@@ -579,6 +586,19 @@ function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
    const title=document.createElement('h2')
    title.textContent='Atletas por club · 2026'
    panel.replaceChildren(title,chart)
+  }else if(stat.id==='gamx_intro'){
+   card.classList.add('intro','gamx-intro')
+   card.querySelector('strong').remove()
+   card.querySelector('p').textContent='GAMX convierte el total levantado en puntos según el peso corporal y el sexo de cada atleta. Así podemos comparar marcas de distintas categorías.'
+   const note=card.querySelector('small')
+   note.className='method'
+   note.textContent='El 22 de abril de 2026, la Federación Internacional de Halterofilia (IWF) presentó GAMX como sistema oficial de puntuación para sus torneos.'
+   const link=document.createElement('a')
+   link.href='https://iwf.sport/2026/04/22/iwf-introduces-gamx-as-a-new-official-points-system/'
+   link.target='_blank'
+   link.rel='noopener noreferrer'
+   link.textContent='Leer el comunicado de la IWF ↗'
+   note.after(link)
   }else if(stat.id==='progress_intro'){
    card.classList.add('intro')
    card.querySelector('strong').remove()
@@ -651,7 +671,7 @@ function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
      list.append(row)
     })
     value.replaceWith(list)
-    card.querySelector('small').textContent='Sinclair '+stat.context.edition+' · Solo con pesaje'
+    card.querySelector('small').textContent=(stat.unit==='gamx'?'GAMX ':'Sinclair ')+stat.context.edition+' · Solo con pesaje'
    }
    if(stat.id==='volume'){
     card.querySelector('small').textContent='7 competencias nacionales e internacionales'
@@ -761,7 +781,8 @@ function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
   drag=null
   deck.classList.remove('dragging')
  }
- deck.scrollTop=0
+ const initial=slides.findIndex(s=>s.id===location.hash.slice(1))
+ deck.scrollTo({top:Math.max(initial,0)*stride(),behavior:'instant'})
  update()
  const welcome=document.querySelector('#welcome')
  const begin=document.querySelector('#begin')

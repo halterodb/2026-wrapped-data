@@ -64,11 +64,19 @@ Para regenerar solo esta sección, configurá DATABASE_URL en el entorno y ejecu
 
 El mínimo equivale a 1.898 discos de 25 kg más 11 kg. Supera en 14.557 kg el peso operativo en vacío de una configuración del [Boeing 737-300, sección 2.1.6](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REVD.pdf). La referencia de 32.904 kg varía según la configuración.
 
+## Podios GAMX
+
+La tarjeta introductoria `gamx_intro` explica el puntaje antes de los dos podios y enlaza al [comunicado oficial de la IWF del 22 de abril de 2026](https://iwf.sport/2026/04/22/iwf-introduces-gamx-as-a-new-official-points-system/).
+
+Las tarjetas `gamx_f` y `gamx_m` muestran los tres mejores puntajes individuales de Uruguay en 2026. Se toma el mejor total puntuado por atleta en competencias nacionales e internacionales con total y pesaje positivos. Se usa GAMX Total Senior para todas las edades, sin ajuste por edad. El pesaje se redondea a la décima más cercana (mitades hacia arriba) para consultar la tabla de cada rama. La tarjeta conserva el pesaje original. Se ordena antes de redondear los puntos a dos decimales.
+
+Para regenerar los podios con `DATABASE_URL` configurada, descargá la [calculadora de totales](https://osf.io/download/96hav/) del [proyecto GAMX](https://osf.io/wy5mr/) y ejecutá `python scripts/generate_gamx.py GAMX_calculator_allages_v1.xlsx`. El generador comprueba los dos ejemplos Senior de la planilla y guarda los resultados en el JSON.
+
 ## Podios Sinclair
 
 Después de Fuerza relativa aparecen los podios femenino y masculino. Se toma la mejor marca por atleta en los seis torneos con pesaje, con total y peso corporal positivos. Se ordenan los puntajes sin redondear y se muestran los tres primeros con dos decimales. El puntaje permite comparar totales entre atletas de distinto peso corporal.
 
-Se usaron los [coeficientes Sinclair 2025–2028](https://www.strengthacademy.app/tools/sinclair-calculator) para estas dos tarjetas. La referencia general del proyecto sigue usando la edición 2021–2024. La fórmula es total × 10^(A × log10(mínimo(1, peso corporal / b))²), con ambos pesos en kg.
+Se usaron los [coeficientes Sinclair 2025–2028](https://www.strengthacademy.app/tools/sinclair-calculator) para estas dos tarjetas. La fórmula es total × 10^(A × log10(mínimo(1, peso corporal / b))²), con ambos pesos en kg.
 
 | Rama | A | b (kg) |
 | --- | --- | --- |

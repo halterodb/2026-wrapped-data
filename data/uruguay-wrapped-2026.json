@@ -319,6 +319,74 @@
       }
     },
     {
+      "id": "gamx_f",
+      "headline": "El mejor puntaje de cada atleta según su total y su peso corporal.",
+      "value": 898.38,
+      "unit": "gamx",
+      "scope": "weighed",
+      "context": {
+        "edition": "Senior",
+        "sourceUrl": "https://osf.io/download/96hav/",
+        "podium": [
+          {
+            "name": "Paola Marsicano",
+            "bodyWeightKg": 68.48,
+            "totalKg": 190,
+            "score": 898.38,
+            "competitionId": "2026-nacional"
+          },
+          {
+            "name": "Emilia Sarraute",
+            "bodyWeightKg": 76.05,
+            "totalKg": 194,
+            "score": 877.24,
+            "competitionId": "2026-nacional"
+          },
+          {
+            "name": "Agustina Vidal",
+            "bodyWeightKg": 52.59,
+            "totalKg": 154,
+            "score": 866.01,
+            "competitionId": "2026-nacional"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gamx_m",
+      "headline": "El mejor puntaje de cada atleta según su total y su peso corporal.",
+      "value": 883.38,
+      "unit": "gamx",
+      "scope": "weighed",
+      "context": {
+        "edition": "Senior",
+        "sourceUrl": "https://osf.io/download/96hav/",
+        "podium": [
+          {
+            "name": "Bruno Hortiguera",
+            "bodyWeightKg": 64.8,
+            "totalKg": 261,
+            "score": 883.38,
+            "competitionId": "2026-federal"
+          },
+          {
+            "name": "Lucas Olivera",
+            "bodyWeightKg": 73.89,
+            "totalKg": 260,
+            "score": 829.66,
+            "competitionId": "2026-federal"
+          },
+          {
+            "name": "Nicolas Pisano",
+            "bodyWeightKg": 87.38,
+            "totalKg": 277,
+            "score": 824.49,
+            "competitionId": "2026-federal"
+          }
+        ]
+      }
+    },
+    {
       "id": "records_summary",
       "scope": "allRecords",
       "unit": "records",
