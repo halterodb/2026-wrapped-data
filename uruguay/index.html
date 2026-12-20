@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="es-UY">
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uruguay en cifras 2026 · Levantamiento de pesas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at center,#281938,#09090d 74%);color:white;font:16px Arial,sans-serif;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+main{--size:min(86vw,calc((100dvh - 180px)/1.35),440px);min-width:0;width:100%;overflow:hidden;padding:12px 0;text-align:center}
+header,footer,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{width:min(92%,540px);margin:auto}
+header,small,.meta,footer{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1px}
+img{vertical-align:middle;margin-right:8px;width:25px}
+a{color:inherit;text-underline-offset:4px}
+section{margin:10px auto;height:calc(var(--size)*1.35 + 60px);padding:30px 0;overflow-y:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;user-select:none;cursor:grab;mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.track{width:var(--size);margin:auto;container-type:inline-size}
+section.dragging{scroll-snap-type:none}
+section:active{cursor:grabbing}
+article{position:relative;aspect-ratio:4/5.4;scroll-snap-align:center;margin-bottom:14px;overflow:hidden;text-align:left;border-radius:6cqw;background:#17111e;box-shadow:0 16px 50px #0008;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:6cqw}
+article:before,article:after{content:"";position:absolute;inset:0;z-index:-1}
+article:before{background:radial-gradient(ellipse at 35% 40%,#9945e6,#281453 60%,#100d23);filter:hue-rotate(var(--hue))}
+article:after{background:linear-gradient(#08041188,transparent 32%,#08041115 43%,#080411dc 74%,#080411fa)}
+.meta{font-size:3cqw;text-shadow:0 1px 5px black}
+h1{font-size:8.2cqw;line-height:1.15;letter-spacing:0;word-spacing:.08em;margin:5cqw 0;text-transform:uppercase;max-width:100%;text-shadow:0 2px 15px #19032a66}
+strong{display:block;font-size:27cqw;letter-spacing:-.085em;line-height:1;font-weight:1000;text-shadow:0 3px 22px #17051baa}
+strong.long{font-size:21cqw}
+em{font-size:.42em;letter-spacing:-.04em}
+p{font-size:4.9cqw;line-height:1.12;font-weight:bold;letter-spacing:-.03em;margin:3cqw 0 6cqw}
+small{font-size:2.8cqw;color:#d5ff71}
+button{color:white;background:transparent;border:1px solid #ffffff65;border-radius:50%;height:46px;width:46px;cursor:pointer;font-size:24px}
+button:hover,button:focus-visible{background:#cdff50;color:black}
+nav{display:flex;min-width:0;width:100%;gap:clamp(1px,.55vw,4px)}
+nav button{flex:1;width:0;min-width:0;border:0;padding:0;border-radius:0}
+nav button:after{content:"";display:block;background:#ffffff46;height:4px;border-radius:4px}
+nav [aria-current]:after,nav button:hover:after{background:#cdff50}
+nav button:hover,nav button:focus-visible{background:transparent}
+aside{margin-top:12px;color:#bfbacb;font-size:13px}
+@media(prefers-reduced-motion:reduce){article{transition:none}}
+.compare{display:block;width:auto;height:auto;margin:-2cqw 0 3cqw;padding:2cqw 3cqw;border-radius:5cqw;font:bold 3.4cqw Arial;background:#cdff50;color:#101015}
+article:has(.compare) p{font-size:4.4cqw}
+.podium{list-style:none;margin:0;padding:0;display:grid;gap:1.5cqw}
+.podium li{display:flex;align-items:center;gap:2cqw;padding:3cqw 2cqw;border-radius:3cqw;background:#100c20ed;font:bold 4.3cqw Arial}
+.podium li:first-child{background:#d5ff71;color:#100c20}
+.podium b{font-size:6cqw;width:5cqw;text-align:center}
+.podium li>span{margin-left:auto;font-size:5.3cqw;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.podium div div{margin-top:1cqw;font:3cqw Arial}
+.gamx-intro.intro:after{background:linear-gradient(#090414bb,transparent 28%,#090414ed 55%)}
+.gamx-intro p{line-height:1.25;margin-bottom:4cqw}
+.gamx-intro a{display:inline-block;margin-top:4cqw;padding:3cqw 4cqw;border-radius:8cqw;background:#d5ff71;color:#100c20;font:800 3.7cqw/1.25 Manrope,sans-serif;text-decoration:none}
+.intro h1{font-size:10.5cqw;margin-top:8cqw}
+.intro:after{background:linear-gradient(#090414bb,transparent 51%,#090414ef 78%)}
+.intro small{color:#d5ff71;font-size:3.4cqw}
+
+@font-face{font-family:Manrope;src:url(fonts/manrope.ttf) format('truetype');font-weight:200 800;font-display:swap}
+body,button,header,small,.meta,footer,.compare,.podium li,.podium div div{font-family:Manrope,sans-serif}
+h1,strong,.podium b{font-weight:800}
+h1{text-wrap:balance}
+
+strong.long{font-size:19cqw}
+header{flex-wrap:wrap}
+@media(max-width:430px){header{font-size:10px;letter-spacing:.3px}}
+.glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;filter:hue-rotate(var(--hue))}
+aside button{width:auto;height:36px;padding:0 18px;border-radius:20px;font-size:14px;font-weight:800;background:#d5ff71;color:#101015}
+aside button:hover{background:white}
+aside button:disabled{opacity:.6}
+aside{margin-top:6px}
+
+aside [role=status]{font-size:12px}
+@media(max-width:410px){aside button{font-size:12px;padding:0 9px}}
+.cover{justify-content:flex-end;padding-bottom:10cqw}
+.cover .brand{position:absolute;top:-6cqw;left:6%;width:88%;margin:0;filter:drop-shadow(0 2cqw 3cqw #08041899)}
+.cover h1{margin:0;text-transform:none;font-size:16cqw;line-height:1.08;letter-spacing:-.035em}
+.cover h1 span{display:block;margin-top:5cqw;font-size:9cqw;letter-spacing:0;color:#d5ff71}
+.thanks h1{font-size:15cqw;text-transform:none}
+.thanks:after{background:linear-gradient(#08041199,transparent 33%,#080411eb 64%,#080411fa)}
+.home svg{vertical-align:middle;width:5cqw;height:5cqw}
+.home{display:block;width:auto;height:auto;border-radius:8cqw;padding:2.5cqw 5cqw;margin-top:4cqw;background:#d5ff71;color:#101015;font-size:4cqw;font-weight:800}
+footer{
+ display:grid;grid-template-columns:clamp(44px,12vw,52px) minmax(0,1fr) clamp(44px,12vw,52px);
+ width:min(92%,max(270px,var(--size)));gap:clamp(6px,2vw,12px)
+}
+footer>button{
+ display:grid;place-items:center;width:100%;padding:0;height:44px;border-radius:16px;
+ color:#d5ff71;border:1px solid #dbcaff42;
+ background:linear-gradient(145deg,#53406999,#21182f99);
+ box-shadow:inset 0 1px 1px #ffffff26,0 4px 14px #08041355
+}
+#next svg{transform:rotate(180deg)}
+footer>button:enabled:is(:hover,:focus-visible){color:#170f23;background:#d5ff71;border-color:#d5ff71}
+footer>button:focus-visible{outline:2px solid white;outline-offset:3px}
+footer>button:disabled{opacity:.38;cursor:default;color:#d8cde9}
+nav button[aria-current]{flex:2.5}
+nav button:focus-visible:after{background:white}
+@media(prefers-reduced-motion:no-preference){
+ footer>button{transition:transform .18s,color .18s}
+ footer>button:enabled:active{transform:scale(.93)}
+ nav button{transition:flex-grow .2s}
+}
+.track article:last-child{margin-bottom:0}
+body:has(#welcome){overflow:hidden}
+#welcome{position:fixed;inset:0;z-index:10;background:#000;overflow:auto;display:flex;text-align:center}
+#welcome>div{width:100%;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px 20px;background:radial-gradient(ellipse at 50% 35%,#201434 0%,#09080f 48%,#000 85%)}
+#welcome img{width:clamp(126px,23vmin,200px);margin:-30px 0 -20px}
+#welcome span{font-size:12px;font-weight:800;letter-spacing:.18em;color:#d5ff71;text-transform:uppercase}
+#welcome h1{font-size:clamp(38px,8vmin,78px);line-height:1.07;text-transform:none;letter-spacing:-.045em;word-spacing:normal;margin:22px 0}
+#welcome p{font-size:clamp(15px,2.2vmin,19px);font-weight:500;line-height:1.5;color:#d1cadc;max-width:34ch;margin:0 0 32px}
+#begin{display:flex;align-items:center;justify-content:center;gap:18px;width:auto;height:56px;flex:none;border:none;border-radius:32px;background:#d5ff71;color:#100c20;padding:0 34px;font-size:18px;font-weight:800}
+#begin:hover{background:#ebffbc}
+#begin:focus-visible{outline:3px solid white;outline-offset:5px}
+#begin:disabled{opacity:.6;cursor:wait}
+#sound{
+ position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:12;
+ display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;
+ background:#231b34ee;color:#d5ff71;border:1px solid #dbcaff55
+}
+#sound:hover,#sound:focus-visible{background:#d5ff71;color:#101015}
+#sound .silent,#sound.quiet .waves{display:none}
+#sound.quiet .silent{display:block}
+@media(max-width:680px){
+ header #sound{position:static}
+ header{gap:5px;letter-spacing:0}
+ header img{width:20px;margin-right:4px}
+ header #datos{font-size:10px}
+ main{--size:min(86vw,calc((100dvh - 245px)/1.35),440px)}
+}
+.record-card h1{font-size:7.1cqw}
+.holders{display:grid;gap:2cqw;text-align:left}
+.holder{background:#100c20ed;border-radius:4cqw;padding:3cqw 4cqw}
+.holder h2{margin:0;font-size:4.9cqw;line-height:1.2;color:#d5ff71}
+.holder .group{margin-top:1.8cqw;color:#e2d7ff;font-size:3.25cqw;font-weight:700;line-height:1.35}
+.holder .marks{display:flex;flex-wrap:wrap;column-gap:3cqw;font-size:3.5cqw;line-height:1.5}
+.holder .marks b{font-weight:800}
+.intro .method{display:block;font:600 3.7cqw/1.4 Manrope,sans-serif;letter-spacing:0;text-transform:none}
+.award:after{background:linear-gradient(#080411ad,transparent 29%,#080411d9 52%,#080411fa)}
+.award h1{font-size:8.6cqw;text-transform:none;letter-spacing:-.04em}
+.award p{font-size:4cqw;margin:0 0 3cqw;text-shadow:0 1px 6px #000}
+.winners{display:grid;gap:1.6cqw;padding:0;margin:0 0 3cqw;list-style:none}
+.winners li{display:grid;align-items:center;grid-template-columns:5cqw 1fr auto;gap:1.8cqw;background:#151029f2;border:1px solid #ffffff25;padding:2.5cqw;border-radius:3.5cqw}
+.winners li:first-child{background:#d5ff71;color:#121024}
+.winners h2{font-size:4.1cqw;margin:0;line-height:1.2}
+.winners b{font-size:4.8cqw;letter-spacing:-.04em}
+.winners span,.winners div div{font-size:3.2cqw;font-weight:600}
+.winners span{display:block;opacity:.84;margin:.5cqw 0}
+.club-card h1{font-size:12cqw;letter-spacing:-.04em;margin:4cqw 0 2cqw}
+.club-card>div:last-child{background:#100c20eb;border-radius:4cqw;padding:4cqw}
+.club-card h2{font-size:4.3cqw;margin:0 0 3cqw;color:#d5ff71}
+.club-chart{display:grid;gap:1.05cqw;list-style:none;padding:0;margin:0}
+.club-chart li{display:grid;grid-template-columns:46% 1fr 6cqw;gap:2cqw;align-items:center;font-size:3.25cqw;font-weight:700;line-height:1.35}
+.club-chart b{text-align:right;font-size:3.55cqw;font-variant-numeric:tabular-nums}
+.club-chart div,.club-chart i{display:block;border-radius:1cqw;height:1.9cqw;background:#ffffff20}
+.club-chart i{background:#d5ff71}
+
+</style>
+<audio id="music" src="audio/neon-nostalgia.mp3" preload="metadata" loop></audio>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+ <div>
+  <img src="images/halterodb-wrapped.png" alt="HalteroDB">
+  <span>Uruguay · 2026</span>
+  <h1 id="welcome-title">halterodb<br>wrapped</h1>
+  <p>Reviví el año del levantamiento de pesas uruguayo, torneo a torneo.</p>
+  <button id="begin" disabled>Empezar <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+ </div>
+ <button id="sound" type="button" aria-label="Silenciar música" title="Silenciar música">
+  <svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/>
+   <path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>
+   <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+  </svg>
+ </button>
+</div>
+<main inert>
+<header><span><img src="flags/uy.svg" alt="">Uruguay en cifras <span id="year"></span></span><a id="datos" hidden download="uruguay-en-cifras-2026.json">Descargar datos ↓</a></header>
+<section aria-label="Lo mejor del levantamiento de pesas" aria-roledescription="carrusel" tabindex="0"></section>
+<footer><button id="prev" aria-label="Tarjeta anterior"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15.5 12 8.5 19 15.5"/></svg></button><nav aria-label="Ir a una tarjeta"></nav><button id="next" aria-label="Tarjeta siguiente"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15.5 12 8.5 19 15.5"/></svg></button></footer>
+<aside><button id="save" disabled>Descargar tarjeta ↓</button><div role="status"></div></aside>
+</main>
+<script>
+// Shuffle once so each card keeps its scene while scrolling.
+function shuffleScenes(names){
+ for(let i=names.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[names[i],names[j]]=[names[j],names[i]]
+ }
+ return names
+}
+function animateGlass(track,deck){
+ const surface=document.createElement('canvas')
+ surface.width=600
+ surface.height=810
+ const ctx=surface.getContext('2d')
+ const visible=new Map()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const sky=ctx.createRadialGradient(190,300,0,300,360,560)
+ sky.addColorStop(0,'#9959f0')
+ sky.addColorStop(.55,'#472392')
+ sky.addColorStop(1,'#090921')
+ const stops=[
+  [0,'#d4fbff'],[.009,'#6c83fc'],[.035,'#4131a5'],[.09,'#8071e9'],
+  [.17,'#f5c5ff'],[.21,'#be7dff'],[.36,'#6327c2'],[.59,'#210c6a'],
+  [.78,'#3923af'],[.88,'#7265fa'],[.96,'#48cffa'],[.992,'#ebffff'],[1,'#6b47cb']
+ ]
+ // Stretch a polished glass cross-section along each wave.
+ const strip=document.createElement('canvas')
+ strip.width=2
+ strip.height=512
+ const paint=strip.getContext('2d')
+ const polish=paint.createLinearGradient(0,0,0,512)
+ for(const [position,color] of stops)polish.addColorStop(position,color)
+ paint.fillStyle=polish
+ paint.fillRect(0,0,2,512)
+ function ribbon(t,angle,y,width,opacity){
+  ctx.save()
+  ctx.translate(300,y)
+  ctx.globalAlpha=opacity
+  for(let x=-300;x<300;x+=2){
+   const wave=x*.006+t
+   const center=x*angle+113*Math.sin(wave)+42*Math.cos(x*.009-t)
+   const radius=width*(.76+.37*Math.cos(wave-1)+.14*Math.sin(x*.011+t))
+   ctx.drawImage(strip,x,center-radius,2,2*radius)
+  }
+  ctx.restore()
+ }
+ function ring(x,y,r,tilt,angle,thickness){
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.rotate(angle)
+  ctx.scale(1,tilt)
+  const gloss=ctx.createRadialGradient(0,0,r-thickness,0,0,r)
+  for(const [u,color] of stops)gloss.addColorStop(u,color)
+  ctx.strokeStyle=gloss
+  ctx.lineWidth=thickness
+  ctx.beginPath()
+  ctx.arc(0,0,r-thickness/2,0,Math.PI*2)
+  ctx.stroke()
+  ctx.restore()
+ }
+ function bubble(x,y,r){
+  const glass=ctx.createRadialGradient(x-r*.33,y-r*.48,0,x,y,r)
+  for(const [u,color] of [[0,'#fff'],[.07,'#bdefffbe'],[.26,'#c997ff52'],[.67,'#19095591'],[.91,'#723cf9c0'],[.98,'#a2ffff'],[1,'#fff9']])glass.addColorStop(u,color)
+  ctx.fillStyle=glass
+  ctx.beginPath()
+  ctx.arc(x,y,r,0,Math.PI*2)
+  ctx.fill()
+ }
+ const {sin,cos}=Math
+ const scenes={
+  finale(t){
+   for(let i=0;i<5;i++)ring(300,301,292-i*54,.72+.1*sin(t+i),t*.4+i*.6,32)
+   bubble(300,301,57+12*cos(t))
+  },
+  opening(t){
+   ring(320,255,295,.53,-.48+.2*sin(t),78)
+   bubble(310+65*cos(t),235+42*sin(t),154)
+   ribbon(t,-.55,345,66,.72)
+  },
+  reunion(t){
+   const gap=114+52*cos(t)
+   ring(300-gap,340,204,.82,.38*sin(t),47)
+   ring(300+gap,340,204,.82,-.38*sin(t),47)
+   bubble(300,340+45*sin(t),56)
+  },
+  bloom(t){
+   for(let i=0;i<5;i++){
+    const a=t*.45+i*Math.PI*2/5
+    ring(300+101*cos(a),350+101*sin(a),172,.39+.1*sin(t),a,68)
+   }
+   bubble(300,350,64+12*cos(t))
+  },
+  horizonPair(t){
+   ribbon(t,.23,350,52,.65)
+   bubble(165,320+52*sin(t),146)
+   bubble(445,345-52*sin(t),87)
+  },
+  silk(t){
+   ribbon(t+2,.8+.3*sin(t),320,132,.5)
+   ribbon(t,-.62+.36*cos(t),370+65*sin(t),118,.88)
+   ribbon(t+4,.3*sin(t)-.1,560+95*cos(t),95,.64)
+  },
+  orbits(t){
+   for(let i=0;i<5;i++)ring(300+65*sin(t+i*.5),355,350-i*67,.72,t*.4+i*.34,36)
+  },
+  saturn(t){
+   bubble(330+72*cos(t),325+55*sin(t),244)
+   ring(300,330,365,.32,-.52+.16*sin(t),42)
+  },
+  gyroscope(t){
+   for(let i=0;i<3;i++)ring(300,340,305,.45+.16*cos(t),t*.35+i*Math.PI/3,67)
+  },
+  waves(t){
+   for(let i=0;i<7;i++)ribbon(t+i*.42,-.36,185+i*57,26,.86)
+  },
+  pearls(t){
+   for(let i=0;i<3;i++)bubble(91+i*211,360+107*sin(t+i*2),99+21*cos(t+i))
+  },
+  petals(t){
+   for(let i=0;i<6;i++)ring(300+136*cos(t*.4+i*1.047),340+136*sin(t*.4+i*1.047),138,.79,t*.4+i*1.047,31)
+  },
+  twist(t){
+   ribbon(t,.08,336,69,.91)
+   ribbon(t+Math.PI,-.08,336,69,.78)
+  },
+  helix(t){
+   for(let i=0;i<9;i++)ring(90+i*55,480-i*38+42*sin(t+i*.6),115,.43,.55+.23*sin(t+i*.4),28)
+  },
+  foam(t){
+   for(let i=0;i<3;i++)bubble(104+196*i,298-72*(i%2)+28*cos(t+i),i===1?136:88)
+   ribbon(t,.1,378,48,.74)
+  },
+  links(t){
+   for(let i=0;i<3;i++)ring(94+i*206,264+38*sin(t+i),143,.64,t*.4+i,47)
+  },
+  tunnel(t){
+   for(let i=0;i<8;i++)ring(300+80*cos(t+i*.33),390+64*sin(t+i*.33),538-i*64,.85,i*.41+t*.35,38)
+  },
+  bubbles(t){
+   for(let i=0;i<24;i++)bubble(57+i%6*98,192+Math.floor(i/6)*89+29*sin(t+i*.8),30+9*cos(t+i*.7))
+  },
+  cascade(t){
+   for(let i=0;i<4;i++)ribbon(t+i*.26,-.93,271+i*66,46,.93)
+  },
+  diagonal(t){
+   ring(170,220,103,.88,t,33)
+   ring(438,465,111,.88,-t,39)
+   ribbon(t,-1.34,350,58,.95)
+  },
+  eclipse(t){
+   ring(174,338,221,.75,-.62+.22*sin(t),65)
+   ring(417,340,208,.74,.62+.22*cos(t),52)
+   bubble(300+66*sin(t),340+48*cos(t),80)
+  },
+  stack(t){
+   for(let i=0;i<7;i++)ring(300+39*sin(t+i*.5),500-i*53,241,.31+.08*cos(t),-.17,78)
+  },
+  horizon(t){
+   bubble(445,251+45*sin(t),178)
+   for(let i=0;i<3;i++)ribbon(t+i*.18,-.55,394+i*54,29+i*12,.82)
+  }
+ }
+ const variations=track.childElementCount-Object.keys(scenes).length
+ for(let n=0;n<variations;n++){
+  scenes['halo'+n]=t=>{
+   const angle=t*.4+n*.65
+   for(let j=0;j<n+2;j++){
+    const a=angle+j*2*Math.PI/(n+2)
+    ring(300+133*cos(a),300+107*sin(a),176+n*14,.54,a+angle,44)
+   }
+   bubble(300,300,48+8*n+14*sin(t))
+  }
+ }
+ const order=shuffleScenes(Object.keys(scenes))
+ const hue=Math.random()*360
+ const phase=Math.random()*Math.PI*2
+ for(const card of track.children){
+  const i=Number(card.dataset.slide)
+  card.dataset.scene=order[i%order.length]
+  card.style.setProperty('--hue',(hue+i*137.508)+'deg')
+ }
+ let frame
+ function render(card,now){
+   const scene=card.dataset.scene
+   const index=Number(card.dataset.slide)
+   ctx.fillStyle=sky
+   ctx.fillRect(0,0,600,810)
+   scenes[scene](now*(.00026+.00002*(index%5))+index*.85+phase)
+   return surface
+ }
+ function draw(now){
+  for(const [card,output] of visible)output.drawImage(render(card,now),0,0)
+  if(!reduced.matches)frame=requestAnimationFrame(draw)
+ }
+ function sync(){
+  cancelAnimationFrame(frame)
+  if(visible.size&&!document.hidden)draw(reduced.matches?0:performance.now())
+ }
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(isIntersecting&&!visible.has(target)){
+    const canvas=surface.cloneNode()
+    canvas.className='glass'
+    canvas.setAttribute('aria-hidden','true')
+    target.prepend(canvas)
+    visible.set(target,canvas.getContext('2d'))
+   }else if(!isIntersecting&&visible.has(target)){
+    visible.get(target).canvas.remove()
+    visible.delete(target)
+   }
+  }
+  sync()
+ },{root:deck})
+ for(const card of track.children)observer.observe(card)
+ reduced.onchange=sync
+ document.addEventListener('visibilitychange',sync)
+ return (card,time)=>render(card,reduced.matches?0:time)
+}
+async function exportAsset(path){
+ const response=await fetch(path)
+ if(!response.ok)throw Error('No se pudo cargar el recurso')
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader()
+  reader.onload=()=>resolve(reader.result)
+  reader.onerror=()=>reject(reader.error)
+  response.blob().then(blob=>reader.readAsDataURL(blob),reject)
+ })
+}
+async function cardPNG(copy,frame,font){
+ const still=new Image()
+ still.className='glass'
+ still.style.margin='0'
+ still.src=frame.toDataURL()
+ copy.querySelector('canvas')?.remove()
+ copy.prepend(still)
+ const logo=copy.querySelector('.brand')
+ if(logo)logo.src=await exportAsset(logo.src)
+ copy.querySelector('.compare,.home')?.remove()
+ const layout=document.createElement('div')
+ layout.className='track'
+ layout.style.cssText='--size:1080px;font-family:Manrope,sans-serif;color:white'
+ const style=document.createElement('style')
+ style.textContent=document.querySelector('style').textContent.replace('fonts/manrope.ttf',font)
+ layout.append(style,copy)
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1458"><foreignObject width="100%" height="100%">'+new XMLSerializer().serializeToString(layout)+'</foreignObject></svg>'
+ const image=new Image()
+ image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ await image.decode()
+ const output=document.createElement('canvas')
+ output.width=1080
+ output.height=1458
+ output.getContext('2d').drawImage(image,0,0)
+ return new Promise((resolve,reject)=>output.toBlob(blob=>blob?resolve(blob):reject(Error('PNG'))))
+}
+const labels={gamx_intro:'Conociendo GAMX',clubs:'Clubes en la tarima',records_summary:'Récords nacionales',thanks:'¡Gracias!',cover:'halterodb wrapped: Uruguay 2026',returning_athletes:'La comunidad que vuelve',first_appearance:'La nueva generación',generation_gap:'De generación en generación',gamx_f:'GAMX femenino',gamx_m:'GAMX masculino',sinclair_f:'Sinclair femenino',sinclair_m:'Sinclair masculino',volume:'¿Un avión entero?',"athletes":"Atletas en 2026","attendance_growth":"Más en la tarima","combined_total":"Kilos en total","double_bodyweight":"Doble peso","top_f":"Total más alto femenino","top_m":"Total más alto masculino","relative_total":"Fuerza relativa","success_rate":"Aciertos","perfect":"Seis de seis","third_try":"A la tercera"}
+const deck=document.querySelector('section'),nav=document.querySelector('nav')
+// Count record titles, independent of how often or where each was broken.
+function countRecords(stats){
+ const titles=new Set()
+ for(const {context} of stats){
+  for(const athlete of context.holders||[]){
+   for(const line of athlete.lines){
+    for(const {ageGroup,category} of line.categories){
+     for(const {lift} of line.results){
+      titles.add(JSON.stringify([context.gender,ageGroup,category,lift]))
+     }
+    }
+   }
+  }
+ }
+ return titles.size
+}
+function progressCards(progress){
+ const slides=[{id:'progress_intro',title:progress.title}]
+ for(const [metric,award] of Object.entries(progress.awards)){
+  for(const [sex,division] of [['M','Masculino'],['F','Femenino']]){
+   const leaders=progress.countries.UY[sex][metric]
+   if(!leaders.length)continue
+   slides.push({id:metric+'_'+sex,...award,metric,division,leaders})
+  }
+ }
+ return slides
+}
+function renderAward(card,slide){
+ const number=new Intl.NumberFormat('es-UY',{minimumFractionDigits:1,maximumFractionDigits:1})
+ card.classList.add('award')
+ card.querySelector('.meta span').textContent='UY / '+slide.division+' · 2025 → 2026'
+ const content=card.lastElementChild
+ const list=document.createElement('ol')
+ list.className='winners'
+ for(const r of slide.leaders){
+  const item=document.createElement('li')
+  item.innerHTML='<b></b><div><h2></h2><span></span><div></div></div><b></b>'
+  item.firstChild.textContent=r.position
+  item.querySelector('h2').textContent=r.name
+  item.querySelector('span').textContent=r.club||'Club sin informar'
+  item.querySelector('div div').textContent='2025: '+number.format(r.previous.score)+' → 2026: '+number.format(r.current.score)
+  item.lastChild.textContent='+'+number.format(r[slide.metric])+(slide.metric==='percent'?'%':' pts')
+  list.append(item)
+ }
+ const description=card.querySelector('p')
+ description.textContent=slide.description
+ const note=card.querySelector('small')
+ note.textContent='Mejor puntaje Sinclair de cada año'
+ content.replaceChildren(description,list,note)
+}
+function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
+ const awards=progressCards(progress)
+ for(const award of awards)labels[award.id]=award.title+(award.division?' · '+award.division:'')
+
+ stats.find(s=>s.id==='records_summary').value=countRecords(stats)
+ const meets={'international-2025-bolivarian-games':'Juegos Bolivarianos','international-2025-pan-american-juniors':'Panamericano juvenil','international-2026-pan-american-senior-championships-panama':'Panamericano de Panamá','international-2026-south-american-juniors':'Sudamericano juvenil','international-2026-odesur-santa-fe':'ODESUR Santa Fe','2026-fap-nacional-concordia-uy':'Concordia','2026-sudamericano':'Sudamericano','2026-odesur':'ODESUR'}
+ const meetName=id=>meets[id]||id[5].toUpperCase()+id.slice(6)
+ const torneos=scope=>scopes[scope].map(meetName)
+ for(const stat of stats){
+  if(stat.context.holders)labels[stat.id]=stat.context.division
+ }
+ const unidades={clubs:'clubes',records:'récords',years:'años',gamx:'puntos GAMX',points:'puntos Sinclair',athletes:'atletas',starts:'participaciones',percent:'porcentaje',kg:'kg',multiple:'veces el peso corporal',lifts:'levantamientos'}
+ const datos={
+  país:country,año:year,fuente:source,fuenteRécordsNacionales:recordSourceUrl,
+  progreso:{
+   título:progress.title,metodología:progress.method,ediciónSinclair:progress.edition,
+   premios:awards.slice(1).map(a=>({
+    premio:a.title,rama:a.division,descripción:a.description,
+    podio:a.leaders.map(r=>({
+     puesto:r.position,atleta:r.name,club:r.club,puntos2025:r.previous.score,puntos2026:r.current.score,
+     torneo2025:meetName(r.previous.competitionId),torneo2026:meetName(r.current.competitionId),
+     mejora:r[a.metric],unidad:a.metric==='percent'?'%':'pts'
+    }))
+   }))
+  },
+  estadísticas:stats.map(s=>({
+   título:labels[s.id],descripción:s.headline,valor:s.value,unidad:unidades[s.unit],torneos:torneos(s.scope),
+   mínimo:s.context.lowerBound,
+   kilosDeIntentosVálidos:s.context.recordedAttemptsKg,
+   kilosDeMejoresMarcasSinDesglose:s.context.bestLiftsKg,
+   atletasPorClub:s.context.clubs?.map(c=>({club:c.name,atletas:c.athletes})),
+   atletasÚnicos:s.context.uniqueAthletes,
+   atletasEnMásDeUnClub:s.context.multipleClubs,
+   atletasComparados:s.context.eligible,
+   edición:s.context.edition,fuentePuntaje:s.context.sourceUrl,
+   torneoDeLaMarca:s.context.competitionId?meetName(s.context.competitionId):undefined,
+   arranqueKg:s.context.snatchKg,enviónKg:s.context.cleanJerkKg,
+   rama:s.context.gender,
+   titulares:s.context.holders?.map(a=>({
+    atleta:a.name,marcas:a.lines.map(line=>({
+     torneo:meetName(line.competitionId),fechaOriginal:line.sourceDate,
+     categorías:line.categories.map(c=>({grupo:c.ageGroup,categoríaKg:c.category})),
+     récords:line.results.map(r=>({prueba:r.lift,kilos:r.kg}))
+    }))
+   })),
+   podio:s.context.podium?.map((r,i)=>({
+    puesto:i+1,atleta:r.name,puntos:r.score,pesoCorporalKg:r.bodyWeightKg,totalKg:r.totalKg,torneo:meetName(r.competitionId)
+   }))
+  }))
+ }
+ const enlace=document.querySelector('#datos')
+ enlace.href=URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:'application/json'}))
+ enlace.hidden=false
+ document.querySelector('#year').textContent=year
+ const slides=stats.flatMap(stat=>{
+  if(stat.id==='gamx_f')return [{id:'gamx_intro'},stat]
+  if(stat.id==='records_summary')return [...awards,stat]
+  return [stat]
+ })
+ slides.unshift({id:'cover'})
+ slides.push({id:'thanks'})
+ const count=slides.length
+ const track=document.createElement('div')
+ track.className='track'
+ deck.append(track)
+ const cards=slides.map((stat,i)=>{
+  const card=document.createElement('article')
+  card.dataset.slide=i
+  card.innerHTML='<div><div class="meta"><span>UY / Levantamiento de pesas</span><span></span></div><h1></h1></div><div><strong></strong><p></p><small></small></div>'
+  card.querySelector('.meta span:last-child').textContent=String(i+1).padStart(2,'0')+' / '+count
+  card.querySelector('h1').textContent=labels[stat.id]
+  if(stat.id==='cover'){
+   card.classList.add('cover')
+   card.innerHTML='<img class="brand" src="images/halterodb-wrapped.png" alt=""><h1>halterodb<br>wrapped: <span>Uruguay 2026</span></h1>'
+  }else if(stat.id==='thanks'){
+   card.classList.add('thanks')
+   card.querySelector('strong').remove()
+   card.querySelector('p').textContent='A quienes nos siguen, comparten los resultados y alientan desde la tribuna, gracias por apoyar a HalteroDB y al levantamiento de pesas uruguayo.'
+   card.querySelector('small').textContent='Nos vemos en la próxima temporada'
+   const home=document.createElement('button')
+   home.className='home'
+   home.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15.5 12 8.5 19 15.5"/></svg> Volver al inicio'
+   home.onclick=()=>{
+    deck.focus({preventScroll:true})
+    move(-current())
+   }
+   card.querySelector('small').after(home)
+  }else if(stat.id==='clubs'){
+   card.classList.add('club-card')
+   card.querySelector('h1').textContent=stat.value+' clubes'
+   const panel=card.lastElementChild
+   const chart=document.createElement('ol')
+   chart.className='club-chart'
+   chart.setAttribute('aria-label','Atletas por club en 2026')
+   const max=Math.max(...stat.context.clubs.map(c=>c.athletes))
+   for(const club of stat.context.clubs){
+    const row=document.createElement('li')
+    row.innerHTML='<span></span><div aria-hidden="true"><i></i></div><b></b>'
+    row.firstChild.textContent=club.name
+    row.querySelector('i').style.width=(100*club.athletes/max)+'%'
+    row.lastChild.textContent=club.athletes
+    chart.append(row)
+   }
+   const title=document.createElement('h2')
+   title.textContent='Atletas por club · 2026'
+   panel.replaceChildren(title,chart)
+  }else if(stat.id==='gamx_intro'){
+   card.classList.add('intro','gamx-intro')
+   card.querySelector('strong').remove()
+   card.querySelector('p').textContent='GAMX convierte el total levantado en puntos según el peso corporal y el sexo de cada atleta. Así podemos comparar marcas de distintas categorías.'
+   const note=card.querySelector('small')
+   note.className='method'
+   note.textContent='El 22 de abril de 2026, la Federación Internacional de Halterofilia (IWF) presentó GAMX como sistema oficial de puntuación para sus torneos.'
+   const link=document.createElement('a')
+   link.href='https://iwf.sport/2026/04/22/iwf-introduces-gamx-as-a-new-official-points-system/'
+   link.target='_blank'
+   link.rel='noopener noreferrer'
+   link.textContent='Leer el comunicado de la IWF ↗'
+   note.after(link)
+  }else if(stat.id==='progress_intro'){
+   card.classList.add('intro')
+   card.querySelector('strong').remove()
+   card.querySelector('p').textContent='2025 → 2026 · Dos formas de celebrar el progreso: en porcentaje y en puntos.'
+   card.querySelector('small').className='method'
+   card.querySelector('small').textContent=progress.method
+  }else if(stat.leaders){
+   card.querySelector('h1').textContent=stat.title
+   renderAward(card,stat)
+  }else{
+   const value=card.querySelector('strong')
+   value.textContent=(stat.id==='attendance_growth'?'+':'')+stat.value.toLocaleString('es-UY')
+   if(stat.context.lowerBound)value.textContent='≥ '+value.textContent
+   if(value.textContent.length>4)value.className='long'
+   const unit=document.createElement('em')
+   unit.textContent={years:' años',percent:' %',kg:' kg',multiple:'×'}[stat.unit]||''
+   value.append(unit)
+   card.querySelector('p').textContent=stat.headline
+   const scopeLabel={allMeets:'Uruguay y exterior · 7 torneos',weighed:'Solo resultados con pesaje · 6 torneos'}
+   card.querySelector('small').textContent=scopeLabel[stat.scope]||torneos(stat.scope).join(' · ')
+   if(stat.id==='records_summary'||stat.context.holders){
+    const link=document.createElement('a')
+    link.href=recordSourceUrl
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+    link.textContent='Fuente: FUP · Récords nacionales ↗'
+    card.querySelector('.meta span').replaceChildren(link)
+   }
+   if(stat.context.holders){
+    card.classList.add('record-card')
+
+    const list=document.createElement('div')
+    list.className='holders'
+    for(const athlete of stat.context.holders){
+     const item=document.createElement('div')
+     item.className='holder'
+     const name=document.createElement('h2')
+     name.textContent=athlete.name
+     item.append(name)
+     for(const line of athlete.lines){
+      const group=document.createElement('div')
+      group.className='group'
+      group.textContent=meetName(line.competitionId)+' · '+line.categories.map(c=>c.ageGroup+' '+c.category+' kg').join(' / ')
+      const marks=document.createElement('div')
+      marks.className='marks'
+      for(const result of line.results){
+       const lift=document.createElement('span')
+       const weight=document.createElement('b')
+       weight.textContent=result.kg+' kg'
+       lift.append(result.lift+' ',weight)
+       marks.append(lift)
+      }
+      item.append(group,marks)
+     }
+     list.append(item)
+    }
+    value.parentElement.replaceWith(list)
+   }
+   if(stat.context.podium){
+    const list=document.createElement('ol')
+    list.className='podium'
+    const ranking=stat.context.podium
+    ranking.forEach((r,index)=>{
+     const row=document.createElement('li')
+     row.innerHTML='<b></b><div><span></span><div></div></div><span></span>'
+     row.firstChild.textContent=index+1
+     row.querySelector('span').textContent=r.name
+     row.querySelector('div div').textContent=r.totalKg+' kg de total · '+r.bodyWeightKg.toLocaleString('es-UY')+' kg de peso'
+     row.lastChild.textContent=r.score.toLocaleString('es-UY',{minimumFractionDigits:2,maximumFractionDigits:2})
+     list.append(row)
+    })
+    value.replaceWith(list)
+    card.querySelector('small').textContent=(stat.unit==='gamx'?'GAMX ':'Sinclair ')+stat.context.edition+' · Solo con pesaje'
+   }
+   if(stat.id==='volume'){
+    card.querySelector('small').textContent='7 competencias nacionales e internacionales'
+    const toggle=document.createElement('button')
+    toggle.className='compare'
+    toggle.textContent='Comparar con discos de 25 kg'
+    card.querySelector('p').after(toggle)
+   }
+  }
+  track.append(card)
+  const dot=document.createElement('button')
+  dot.setAttribute('aria-label',labels[stat.id])
+  dot.onclick=()=>move(i-current())
+  nav.append(dot)
+  return card
+ })
+ deck.addEventListener('click',event=>{
+  if(!event.target.matches('.compare'))return
+  const stat=stats.find(s=>s.id==='volume')
+  const discs=event.target.getAttribute('aria-pressed')!=='true'
+  for(const button of track.querySelectorAll('.compare')){
+   button.setAttribute('aria-pressed',String(discs))
+   button.textContent=discs?'Comparar con un avión':'Comparar con discos de 25 kg'
+   button.previousElementSibling.textContent=discs
+    ? 'Como mínimo, levantamos el equivalente a '+Math.floor(stat.value/25).toLocaleString('es-UY')+' discos de 25 kg y '+stat.value%25+' kg más.'
+    :stat.headline
+  }
+ })
+ const renderFrame=animateGlass(track,deck)
+ const clamp=i=>Math.min(count-1,Math.max(0,i))
+ const stride=()=>cards[0].getBoundingClientRect().height+14
+ const current=()=>clamp(Math.round(deck.scrollTop/stride()))
+ const save=document.querySelector('#save')
+ const status=document.querySelector('aside [role=status]')
+ save.disabled=false
+ save.onclick=async()=>{
+  const index=current()
+  save.disabled=true
+  status.textContent='Preparando imagen…'
+  try{
+   const copy=cards[index].cloneNode(true)
+   const frame=renderFrame(copy,performance.now())
+   const still=frame.cloneNode()
+   still.getContext('2d').drawImage(frame,0,0)
+   const png=await cardPNG(copy,still,await exportAsset('fonts/manrope.ttf'))
+   const download=document.createElement('a')
+   download.href=URL.createObjectURL(png)
+   download.download='uruguay-'+year+'-'+String(index+1).padStart(2,'0')+'.png'
+   download.click()
+   setTimeout(()=>URL.revokeObjectURL(download.href),30000)
+   status.textContent=''
+  }catch(error){
+   console.error(error)
+   status.textContent='No se pudo preparar la descarga. Volvé a intentarlo.'
+  }finally{
+   save.disabled=false
+  }
+ }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const prev=document.querySelector('#prev')
+ const next=document.querySelector('#next')
+ let active=-1,drag=null
+ function update(){
+  const i=current()
+  if(i===active)return
+  active=i
+  prev.disabled=i===0
+  next.disabled=i===count-1
+  cards.forEach((card,n)=>{card.inert=n!==i})
+  Array.from(nav.children).forEach((dot,n)=>{
+   if(n===i)dot.setAttribute('aria-current','step')
+   else dot.removeAttribute('aria-current')
+  })
+ }
+ function move(delta){
+  deck.scrollTo({top:clamp(current()+delta)*stride(),behavior:reduced.matches?'instant':'smooth'})
+ }
+ deck.onscroll=update
+ prev.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ document.addEventListener('keydown',e=>{
+  if(document.querySelector('#welcome')||e.altKey||e.ctrlKey||e.metaKey)return
+  const delta={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key]
+  if(delta){e.preventDefault();move(delta)}
+ })
+ deck.onpointerdown=e=>{
+  if(e.target.closest('button,a')||!e.isPrimary||e.button!==0)return
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId,top:deck.scrollTop,mouse:e.pointerType==='mouse'}
+  if(drag.mouse)deck.classList.add('dragging')
+  deck.setPointerCapture(e.pointerId)
+ }
+ deck.onpointermove=e=>{
+  if(drag?.mouse&&drag.id===e.pointerId)deck.scrollTop=drag.top+drag.y-e.clientY
+ }
+ deck.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return
+  const dx=drag.x-e.clientX,dy=drag.y-e.clientY
+  const start=Math.round(drag.top/stride())
+  const mouse=drag.mouse
+  drag=null
+  deck.classList.remove('dragging')
+  if(Math.abs(dx)>Math.max(45,Math.abs(dy)))move(Math.sign(dx))
+  else if(Math.hypot(dx,dy)<6)move(e.clientY<deck.getBoundingClientRect().top+deck.clientHeight/2?-1:1)
+  else if(mouse)move(start+Math.sign(dy)*Math.max(Math.abs(dy)>35?1:0,Math.round(Math.abs(dy)/stride()))-current())
+ }
+ deck.onlostpointercapture=()=>{
+  drag=null
+  deck.classList.remove('dragging')
+ }
+ const initial=slides.findIndex(s=>s.id===location.hash.slice(1))
+ deck.scrollTo({top:Math.max(initial,0)*stride(),behavior:'instant'})
+ update()
+ const welcome=document.querySelector('#welcome')
+ const begin=document.querySelector('#begin')
+ const music=document.querySelector('#music')
+ const sound=document.querySelector('#sound')
+ let started=false
+ function updateSound(){
+  const quiet=music.muted||(started&&music.paused)
+  sound.classList.toggle('quiet',quiet)
+  sound.title=quiet?'Activar música':'Silenciar música'
+  sound.setAttribute('aria-label',sound.title)
+ }
+ function playMusic(){
+  music.play().catch(updateSound)
+ }
+ music.addEventListener('volumechange',updateSound)
+ music.addEventListener('playing',updateSound)
+ music.addEventListener('pause',updateSound)
+ sound.onclick=()=>{
+  if(started&&music.paused){
+   music.muted=false
+   playMusic()
+  }else music.muted=!music.muted
+  updateSound()
+ }
+ begin.disabled=false
+ begin.focus({preventScroll:true})
+ begin.onclick=async()=>{
+  begin.disabled=true
+  started=true
+  playMusic()
+  try{
+   if(!reduced.matches){
+    const fade=(element,duration)=>element.animate([{opacity:1},{opacity:0}],{
+     duration,easing:'ease-in-out',fill:'forwards'
+    }).finished
+    await fade(welcome.firstElementChild,350)
+    await fade(welcome,700)
+   }
+  }finally{
+   document.querySelector('header').prepend(sound)
+   welcome.remove()
+   document.querySelector('main').inert=false
+   deck.focus({preventScroll:true})
+  }
+ }
+}
+fetch('data/uruguay-wrapped-2026.json',{cache:'no-store'}).then(r=>r.json()).then(start).catch(()=>{
+ document.querySelector('#welcome p').textContent='No se pudieron cargar los resultados.'
+ const retry=document.querySelector('#begin')
+ retry.textContent='Volver a intentar'
+ retry.disabled=false
+ retry.onclick=()=>location.reload()
+})
+</script>
+</html>

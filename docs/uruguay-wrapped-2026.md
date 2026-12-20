@@ -1,6 +1,6 @@
 # Uruguay en cifras 2026 · Levantamiento de pesas
 
-[Datos originales](../data/uruguay-wrapped-2026.json) · [Presentación interactiva](../index.html)
+[Datos originales](../data/uruguay-wrapped-2026.json) · [Presentación interactiva](../uruguay/index.html)
 
 ## Formato
 
