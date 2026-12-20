@@ -4,11 +4,11 @@
 
 ## Formato
 
-El archivo JSON usa UTF-8. La versión del formato (`schemaVersion`) es 1, el país (`country`) es UY, el año (`year`) es 2026 y la fuente (`source`) combina PostgreSQL con las cuatro planillas de récords de la FUP.
+El archivo JSON usa UTF-8. La versión del formato (`schemaVersion`) es 1, el país (`country`) es UY, el año (`year`) es 2026 y la fuente (`source`) combina PostgreSQL con las dos planillas de récords de la FUP.
 
-La página presenta las 29 estadísticas de `stats` en orden. Cada tarjeta tiene un identificador único (`id`), una descripción (`headline`), un valor numérico (`value`), una unidad (`unit`), un alcance (`scope`) y datos complementarios (`context`). Los porcentajes ya están expresados sobre 100. Los múltiplos se muestran con ×.
+La página presenta las 26 estadísticas de `stats` en orden. Cada tarjeta tiene un identificador único (`id`), una descripción (`headline`), un valor numérico (`value`), una unidad (`unit`), un alcance (`scope`) y datos complementarios (`context`). Los porcentajes ya están expresados sobre 100. Los múltiplos se muestran con ×.
 
-El botón «Descargar datos» genera una versión en español para lectura. Incluye país, año, fuente y 29 estadísticas con título, descripción, valor, unidad y torneos. El archivo original conserva los identificadores técnicos y los datos complementarios para reproducir los cálculos.
+El botón «Descargar datos» genera una versión en español para lectura. Incluye país, año, fuente y 26 estadísticas con título, descripción, valor, unidad y torneos. El archivo original conserva los identificadores técnicos y los datos complementarios para reproducir los cálculos.
 
 ## Torneos incluidos
 
@@ -41,14 +41,16 @@ El total y el peso corporal provienen de `results.total_kg` y `results.body_weig
 
 ## Progresión y cierre
 
-La presentación incluye la portada «halterodb wrapped: Uruguay 2026», una introducción a las mejoras, 29 estadísticas y un agradecimiento final. El recorrido termina ahí y «Volver al inicio» lleva a la portada. Cada una de las 32 tarjetas se puede descargar como PNG sin botones. La tarjeta «¿A quiénes comparamos?» muestra cuántos atletas registraron un total válido en los dos torneos nacionales que se comparan. Ese grupo se usa para las dos tarjetas siguientes. Concordia tiene su propio grupo.
+La presentación incluye la portada «halterodb wrapped: Uruguay 2026», una introducción a las mejoras, 26 estadísticas y un agradecimiento final. El recorrido termina ahí y «Volver al inicio» lleva a la portada. Cada una de las 29 tarjetas se puede descargar como PNG sin botones. La tarjeta «¿A quiénes comparamos?» muestra cuántos atletas registraron un total válido en los dos torneos nacionales que se comparan. Ese grupo se usa para las dos tarjetas siguientes. Concordia tiene su propio grupo.
 
 Las tarjetas avanzan desde la participación y los mejores totales hasta los intentos, la fuerza relativa, las mejoras individuales y las comparaciones de peso.
 
 - **Mayor suba en kilos y mayor salto en porcentaje** (`domesticComparison`). Se comparan los 24 deportistas con total positivo tanto en el Apertura (28 de febrero) como en el Nacional (7 de noviembre). Se vinculan por identificador de deportista y se toma el mayor total de cada torneo. Santiago Diaz ganó 33 kg (221 − 188). Tatiana Bonilla lideró en porcentaje, con 100 × (66 − 45) / 45 = 46,7 % tras redondear.
 - **Cierre en Concordia**. El 24 de noviembre fue la última fecha registrada, en Argentina. De los tres deportistas con totales positivos en el Apertura y en Concordia, Magali Gatti tuvo el mayor aumento (156 − 135 = 21 kg). No se incluyen resultados intermedios.
 - **Kilos en total**. Los 28.572 kg de los siete torneos corresponden a los mejores levantamientos que forman cada total válido. Equivalen a 1.428 barras de 20 kg más 12 kg.
-- **¿Un avión entero?** Se suman todos los intentos positivos registrados, incluso los que no integran el total. El Apertura aportó 9.578 kg en 121 aciertos y el Nacional 24.859 kg en 311. En Santa Fe se sumaron 1.413 kg en 12 aciertos y en Concordia 1.913 kg en 23. Los 37.763 kg equivalen a 1.510 discos de 25 kg más 13 kg, o 1,148 veces el peso operativo en vacío de una configuración del [Boeing 737-300, sección 2.1.6](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REVD.pdf). La referencia de 32.904 kg varía según la configuración.
+- **¿Un avión entero?** El mínimo documentado de los siete torneos es **47.461 kg**. Se cuenta una participación por atleta y torneo. Los 467 aciertos con intentos registrados aportan 37.763 kg (Apertura 9.578, Nacional 24.859, Santa Fe 1.413 y Concordia 1.913). En los otros tres torneos se suma una vez la mejor marca positiva de cada prueba por participación, sin agregar el total. Son 110 marcas que aportan 9.698 kg (Federal 9.359, Panamericano 190 y Sudamericano juvenil 149). Se incluyen los levantamientos válidos aun sin total válido. Las marcas sin desglose no intervienen en el porcentaje de aciertos.
+
+El mínimo equivale a 1.898 discos de 25 kg más 11 kg. Supera en 14.557 kg el peso operativo en vacío de una configuración del [Boeing 737-300, sección 2.1.6](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REVD.pdf). La referencia de 32.904 kg varía según la configuración.
 
 ## Podios Sinclair
 
@@ -64,14 +66,10 @@ Se usaron los [coeficientes Sinclair 2025–2028](https://www.strengthacademy.ap
 En ambas tarjetas, el valor principal corresponde al primer puesto. El contexto incluye la edición y una lista ordenada de tres atletas con nombre, peso corporal, total, puntaje y torneo. La descarga en español incluye los tres puestos de cada rama.
 
 
-## Récords de 2026
+## Récords desde el 1.º de agosto de 2026
 
-La sección posterior a las mejoras reúne las planillas del Apertura (28 de febrero), el Federal (6 de junio), el Nacional (7 y 8 de noviembre) y FUP SR F (sénior femenino, incluidos el Sudamericano y ODESUR). La cobertura se limita a estas cuatro fuentes. No se incluyen los estándares sin titular.
+La fecha de corte inclusiva corresponde a la [entrada en vigor de las nuevas categorías de la IWF](https://iwf.sport/2025/11/03/bodyweight-categories-for-the-2028-olympics-in-los-angeles-are-defined/). Se aplica a todas las categorías de las planillas aportadas, incluso si el límite de peso no cambió. Se excluyen los récords del Apertura y del Federal. Las estadísticas de participación, resultados y logros individuales siguen cubriendo la temporada completa.
 
-De 76 registros originales, cinco aparecen tanto en el Nacional como en FUP SR F y otros doce tienen un peso inferior en la misma categoría y prueba. Se conserva el mayor peso por rama, grupo de edad, categoría de peso y prueba. Las categorías de distinto peso se mantienen separadas aunque hayan cambiado los límites durante el año. Los 59 récords resultantes cuentan cada categoría acreditada, no levantamientos únicos.
+El Nacional aporta 30 registros y la planilla FUP SR F aporta 12. Cinco se repiten entre las dos fuentes. Quedan 37 récords de 13 atletas. Las fechas abreviadas del Nacional se leen en formato mes/día/año. Las filas posteriores al cambio se conservan en `recordSources`.
 
-Cada atleta aparece en una sola tarjeta. En `context.holders`, cada línea reúne las categorías y las pruebas acreditadas en un mismo torneo. Si una marca corresponde a varias categorías se muestra una sola vez con todas ellas. Solo se muestran récords. La ausencia de una prueba no indica un fallo. El total es el oficial de la planilla y no se reconstruye a partir de los récords individuales.
-
-Por ejemplo, Agustina Vidal pasó de 68 a 73 kg en arranque en sub-20 y sénior de 53 kg. El envión de 84 kg del Sudamericano corresponde únicamente a sénior. Las filas originales se conservan en `recordSources` para consulta. La descarga en español contiene las marcas consolidadas en `titulares`.
-
-El Apertura de Montevideo aporta diez registros de seis atletas. Cuatro marcas quedan en la selección. En M40 de 110 kg, la planilla del Apertura acredita a Gonzalo Di Pascua 102 kg de arranque y la del Nacional indica 100 kg. Se conserva el mayor de ambos valores sin asumir que la federación haya ratificado o anulado una marca. En sub-17 se distinguen las categorías de más de 94 kg y más de 95 kg según cada planilla.
+Cada combinación de rama, grupo de edad, categoría de peso y prueba cuenta una vez. Si se superó una marca varias veces se conserva el mayor peso. Una misma actuación puede acreditar varios grupos. La tarjeta agrupa las marcas por atleta y torneo y solo muestra las pruebas con récord. El total se toma de la planilla. La ausencia de una prueba no indica un fallo.

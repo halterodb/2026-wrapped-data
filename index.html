@@ -407,7 +407,24 @@ async function cardPNG(copy,frame,font){
 }
 const labels={records_summary:'Récords de 2026',thanks:'¡Gracias!',cover:'halterodb wrapped: Uruguay 2026',returning_athletes:'La comunidad que vuelve',first_appearance:'La nueva generación',generation_gap:'De generación en generación',comparison_group:'¿A quiénes comparamos?',progress_intro:'¿Quiénes mejoraron más?',sinclair_f:'Sinclair femenino',sinclair_m:'Sinclair masculino',gain_kg:'Mayor suba en kilos',gain_pct:'Mayor salto en %',concordia:'Cierre en Concordia',volume:'¿Un avión entero?',"athletes":"Atletas en 2026","attendance_growth":"Más en la tarima","combined_total":"Kilos en total","double_bodyweight":"Doble peso","top_f":"Total más alto femenino","top_m":"Total más alto masculino","relative_total":"Fuerza relativa","success_rate":"Aciertos","perfect":"Seis de seis","third_try":"A la tercera"}
 const deck=document.querySelector('section'),nav=document.querySelector('nav')
+// Count record titles, independent of how often or where each was broken.
+function countRecords(stats){
+ const titles=new Set()
+ for(const {context} of stats){
+  for(const athlete of context.holders||[]){
+   for(const line of athlete.lines){
+    for(const {ageGroup,category} of line.categories){
+     for(const {lift} of line.results){
+      titles.add(JSON.stringify([context.gender,ageGroup,category,lift]))
+     }
+    }
+   }
+  }
+ }
+ return titles.size
+}
 function start({country,year,source,stats,scopes}){
+ stats.find(s=>s.id==='records_summary').value=countRecords(stats)
  const meets={'international-2026-pan-american-senior-championships-panama':'Panamericano de Panamá','international-2026-south-american-juniors':'Sudamericano juvenil','international-2026-odesur-santa-fe':'ODESUR Santa Fe','2026-fap-nacional-concordia-uy':'Concordia','2026-sudamericano':'Sudamericano','2026-odesur':'ODESUR'}
  const meetName=id=>meets[id]||id[5].toUpperCase()+id.slice(6)
  const torneos=scope=>scopes[scope].map(meetName)
@@ -419,6 +436,10 @@ function start({country,year,source,stats,scopes}){
   país:country,año:year,fuente:source,
   estadísticas:stats.map(s=>({
    título:labels[s.id],descripción:s.headline,valor:s.value,unidad:unidades[s.unit],torneos:torneos(s.scope),
+   mínimo:s.context.lowerBound,
+   kilosDeIntentosVálidos:s.context.recordedAttemptsKg,
+   kilosDeMejoresMarcasSinDesglose:s.context.bestLiftsKg,
+   desde:s.context.fromDate,
    edición:s.context.edition,
    torneoDeLaMarca:s.context.competitionId?meetName(s.context.competitionId):undefined,
    arranqueKg:s.context.snatchKg,enviónKg:s.context.cleanJerkKg,
@@ -476,6 +497,7 @@ function start({country,year,source,stats,scopes}){
   }else{
    const value=card.querySelector('strong')
    value.textContent=(['attendance_growth','gain_kg','gain_pct','concordia'].includes(stat.id)?'+':'')+stat.value.toLocaleString('es-UY')
+   if(stat.context.lowerBound)value.textContent='≥ '+value.textContent
    if(value.textContent.length>4)value.className='long'
    const unit=document.createElement('em')
    unit.textContent={years:' años',percent:' %',kg:' kg',multiple:'×'}[stat.unit]||''
@@ -485,7 +507,7 @@ function start({country,year,source,stats,scopes}){
    card.querySelector('small').textContent=scopeLabel[stat.scope]||torneos(stat.scope).join(' · ')
    if(stat.context.holders){
     card.classList.add('record-card')
-    card.querySelector('.meta span').textContent='Récords por categoría · 2026'
+    card.querySelector('.meta span').textContent='Récords · Desde agosto de 2026'
     const list=document.createElement('div')
     list.className='holders'
     for(const athlete of stat.context.holders){
@@ -529,6 +551,7 @@ function start({country,year,source,stats,scopes}){
     card.querySelector('small').textContent='Sinclair '+stat.context.edition+' · Solo con pesaje'
    }
    if(stat.id==='volume'){
+    card.querySelector('small').textContent='7 competencias nacionales e internacionales'
     const toggle=document.createElement('button')
     toggle.className='compare'
     toggle.textContent='Comparar con discos de 25 kg'
@@ -550,7 +573,7 @@ function start({country,year,source,stats,scopes}){
    button.setAttribute('aria-pressed',String(discs))
    button.textContent=discs?'Comparar con un avión':'Comparar con discos de 25 kg'
    button.previousElementSibling.textContent=discs
-    ? 'Los '+stat.context.successful+' aciertos equivalen a '+Math.floor(stat.value/25).toLocaleString('es-UY')+' discos de 25 kg y '+stat.value%25+' kg más.'
+    ? 'Como mínimo, levantamos el equivalente a '+Math.floor(stat.value/25).toLocaleString('es-UY')+' discos de 25 kg y '+stat.value%25+' kg más.'
     :stat.headline
   }
  })
