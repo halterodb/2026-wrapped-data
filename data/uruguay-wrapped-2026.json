@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "country": "UY",
+  "year": 2026,
+  "source": "PostgreSQL",
+  "scopes": {
+    "season": [
+      "2026-apertura",
+      "2026-federal",
+      "2026-nacional"
+    ],
+    "attempts": [
+      "2026-apertura",
+      "2026-nacional"
+    ],
+    "concordia": [
+      "2026-apertura",
+      "2026-fap-nacional-concordia-uy"
+    ],
+    "domesticComparison": [
+      "2026-apertura",
+      "2026-nacional"
+    ]
+  },
+  "stats": [
+    {
+      "id": "athletes",
+      "headline": "12 atletas menos que en 2025, cuando participaron 106.",
+      "value": 94,
+      "unit": "athletes",
+      "scope": "season",
+      "context": {
+        "previousYear": 2025,
+        "previousAthletes": 106,
+        "change": -12,
+        "changePercent": -11.3
+      }
+    },
+    {
+      "id": "returning_athletes",
+      "headline": "63 de los 94 atletas de 2026 también compitieron en 2025. ¡Dos de cada tres!",
+      "value": 63,
+      "unit": "athletes",
+      "scope": "season",
+      "context": {
+        "participants": 94,
+        "previousYear": 2025,
+        "previousAthletes": 106
+      }
+    },
+    {
+      "id": "first_appearance",
+      "headline": "De los 94 atletas de 2026, 23 aparecen por primera vez en nuestros registros. ¡Casi 1 de cada 4!",
+      "value": 23,
+      "unit": "athletes",
+      "scope": "season",
+      "context": {
+        "participants": 94,
+        "earliestRecordedYear": 1986
+      }
+    },
+    {
+      "id": "generation_gap",
+      "headline": "La persona de mayor edad nació en 1982 y la más joven, en 2015. Ambas compitieron en 2026.",
+      "value": 33,
+      "unit": "years",
+      "scope": "season",
+      "context": {
+        "oldestBirthYear": 1982,
+        "youngestBirthYear": 2015
+      }
+    },
+    {
+      "id": "attendance_growth",
+      "headline": "El Nacional tuvo 45 participaciones más que el Apertura.",
+      "value": 140.6,
+      "unit": "percent",
+      "scope": "season",
+      "context": {
+        "apertura": 32,
+        "nacional": 77
+      }
+    },
+    {
+      "id": "top_f",
+      "headline": "Emilia Sarraute lideró la rama femenina con 194 kg.",
+      "value": 194,
+      "unit": "kg",
+      "scope": "season",
+      "context": {
+        "resultId": "2026-nacional:3:43"
+      }
+    },
+    {
+      "id": "top_m",
+      "headline": "Facundo Asuaga lideró la rama masculina con 282 kg.",
+      "value": 282,
+      "unit": "kg",
+      "scope": "season",
+      "context": {
+        "resultId": "2026-nacional:2:61"
+      }
+    },
+    {
+      "id": "success_rate",
+      "headline": "De 646 intentos con resultado conocido, 432 fueron válidos.",
+      "value": 66.9,
+      "unit": "percent",
+      "scope": "attempts",
+      "context": {
+        "made": 432,
+        "known": 646
+      }
+    },
+    {
+      "id": "third_try",
+      "headline": "En 9 ocasiones, tras dos fallos, el tercer intento fue válido.",
+      "value": 9,
+      "unit": "lifts",
+      "scope": "attempts",
+      "context": {}
+    },
+    {
+      "id": "perfect",
+      "headline": "En 10 participaciones se lograron los seis levantamientos.",
+      "value": 10,
+      "unit": "starts",
+      "scope": "attempts",
+      "context": {}
+    },
+    {
+      "id": "double_bodyweight",
+      "headline": "En 102 participaciones, el total alcanzó o superó el doble del peso corporal.",
+      "value": 102,
+      "unit": "starts",
+      "scope": "season",
+      "context": {
+        "eligible": 158
+      }
+    },
+    {
+      "id": "relative_total",
+      "headline": "Bruno Hortiguera pesó 64,8 kg y sumó 261 kg. ¡Más de cuatro veces su peso!",
+      "value": 4.03,
+      "unit": "multiple",
+      "scope": "season",
+      "context": {
+        "resultId": "2026-federal:reviewed:7",
+        "totalKg": 261,
+        "bodyWeightKg": 64.8
+      }
+    },
+    {
+      "id": "sinclair_f",
+      "headline": "Las tres mejores marcas se lograron en el Nacional.",
+      "value": 237.47,
+      "unit": "points",
+      "scope": "season",
+      "context": {
+        "edition": "2025–2028",
+        "podium": [
+          {
+            "name": "Paola Marsicano",
+            "bodyWeightKg": 68.48,
+            "totalKg": 190,
+            "score": 237.47,
+            "competitionId": "2026-nacional"
+          },
+          {
+            "name": "Emilia Sarraute",
+            "bodyWeightKg": 76.05,
+            "totalKg": 194,
+            "score": 230.56,
+            "competitionId": "2026-nacional"
+          },
+          {
+            "name": "Agustina Vidal",
+            "bodyWeightKg": 52.59,
+            "totalKg": 154,
+            "score": 224.82,
+            "competitionId": "2026-nacional"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sinclair_m",
+      "headline": "Las tres mejores marcas se lograron en el Federal.",
+      "value": 385.7,
+      "unit": "points",
+      "scope": "season",
+      "context": {
+        "edition": "2025–2028",
+        "podium": [
+          {
+            "name": "Bruno Hortiguera",
+            "bodyWeightKg": 64.8,
+            "totalKg": 261,
+            "score": 385.7,
+            "competitionId": "2026-federal"
+          },
+          {
+            "name": "Lucas Olivera",
+            "bodyWeightKg": 73.89,
+            "totalKg": 260,
+            "score": 352.82,
+            "competitionId": "2026-federal"
+          },
+          {
+            "name": "Nicolas Pisano",
+            "bodyWeightKg": 87.38,
+            "totalKg": 277,
+            "score": 342.28,
+            "competitionId": "2026-federal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison_group",
+      "headline": "24 atletas lograron un total válido tanto en el Apertura como en el Nacional. Comparamos cuánto mejoró cada uno.",
+      "value": 24,
+      "unit": "athletes",
+      "scope": "domesticComparison",
+      "context": {}
+    },
+    {
+      "id": "gain_kg",
+      "headline": "Santiago Diaz fue quien más kilos sumó del Apertura al Nacional. Pasó de 188 a 221 kg.",
+      "value": 33,
+      "unit": "kg",
+      "scope": "domesticComparison",
+      "context": {
+        "fromKg": 188,
+        "toKg": 221,
+        "eligible": 24
+      }
+    },
+    {
+      "id": "gain_pct",
+      "headline": "Tatiana Bonilla logró la mayor mejora porcentual del Apertura al Nacional. Pasó de 45 a 66 kg.",
+      "value": 46.7,
+      "unit": "percent",
+      "scope": "domesticComparison",
+      "context": {
+        "fromKg": 45,
+        "toKg": 66,
+        "eligible": 24
+      }
+    },
+    {
+      "id": "concordia",
+      "headline": "Tres atletas lograron un total válido en el Apertura y en Concordia. Magali Gatti fue quien más kilos sumó, de 135 a 156 kg.",
+      "value": 21,
+      "unit": "kg",
+      "scope": "concordia",
+      "context": {
+        "fromKg": 135,
+        "toKg": 156,
+        "eligible": 3
+      }
+    },
+    {
+      "id": "combined_total",
+      "headline": "Los 158 totales válidos equivalen a 1.344 barras de 20 kg y 4 kg más.",
+      "value": 26884,
+      "unit": "kg",
+      "scope": "season",
+      "context": {
+        "validTotals": 158
+      }
+    },
+    {
+      "id": "volume",
+      "headline": "Los 432 aciertos sumaron más que un Boeing 737-300 vacío de 32.904 kg. ¡Y sobraron 1.533 kg!",
+      "value": 34437,
+      "unit": "kg",
+      "scope": "attempts",
+      "context": {
+        "aperturaKg": 9578,
+        "nacionalKg": 24859,
+        "successful": 432,
+        "aircraftKg": 32904,
+        "reference": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REVD.pdf"
+      }
+    }
+  ]
+}
