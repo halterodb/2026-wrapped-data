@@ -127,6 +127,26 @@ body:has(#welcome){overflow:hidden}
 .holder .group{margin-top:1.8cqw;color:#e2d7ff;font-size:3.25cqw;font-weight:700;line-height:1.35}
 .holder .marks{display:flex;flex-wrap:wrap;column-gap:3cqw;font-size:3.5cqw;line-height:1.5}
 .holder .marks b{font-weight:800}
+.intro .method{display:block;font:600 3.7cqw/1.4 Manrope,sans-serif;letter-spacing:0;text-transform:none}
+.award:after{background:linear-gradient(#080411ad,transparent 29%,#080411d9 52%,#080411fa)}
+.award h1{font-size:8.6cqw;text-transform:none;letter-spacing:-.04em}
+.award p{font-size:4cqw;margin:0 0 3cqw;text-shadow:0 1px 6px #000}
+.winners{display:grid;gap:1.6cqw;padding:0;margin:0 0 3cqw;list-style:none}
+.winners li{display:grid;align-items:center;grid-template-columns:5cqw 1fr auto;gap:1.8cqw;background:#151029f2;border:1px solid #ffffff25;padding:2.5cqw;border-radius:3.5cqw}
+.winners li:first-child{background:#d5ff71;color:#121024}
+.winners h2{font-size:4.1cqw;margin:0;line-height:1.2}
+.winners b{font-size:4.8cqw;letter-spacing:-.04em}
+.winners span,.winners div div{font-size:3.2cqw;font-weight:600}
+.winners span{display:block;opacity:.84;margin:.5cqw 0}
+.club-card h1{font-size:12cqw;letter-spacing:-.04em;margin:4cqw 0 2cqw}
+.club-card>div:last-child{background:#100c20eb;border-radius:4cqw;padding:4cqw}
+.club-card h2{font-size:4.3cqw;margin:0 0 3cqw;color:#d5ff71}
+.club-chart{display:grid;gap:1.05cqw;list-style:none;padding:0;margin:0}
+.club-chart li{display:grid;grid-template-columns:46% 1fr 6cqw;gap:2cqw;align-items:center;font-size:3.25cqw;font-weight:700;line-height:1.35}
+.club-chart b{text-align:right;font-size:3.55cqw;font-variant-numeric:tabular-nums}
+.club-chart div,.club-chart i{display:block;border-radius:1cqw;height:1.9cqw;background:#ffffff20}
+.club-chart i{background:#d5ff71}
+
 </style>
 <audio id="music" src="audio/neon-nostalgia.mp3" preload="metadata" loop></audio>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
@@ -405,7 +425,7 @@ async function cardPNG(copy,frame,font){
  output.getContext('2d').drawImage(image,0,0)
  return new Promise((resolve,reject)=>output.toBlob(blob=>blob?resolve(blob):reject(Error('PNG'))))
 }
-const labels={records_summary:'Récords de 2026',thanks:'¡Gracias!',cover:'halterodb wrapped: Uruguay 2026',returning_athletes:'La comunidad que vuelve',first_appearance:'La nueva generación',generation_gap:'De generación en generación',comparison_group:'¿A quiénes comparamos?',progress_intro:'¿Quiénes mejoraron más?',sinclair_f:'Sinclair femenino',sinclair_m:'Sinclair masculino',gain_kg:'Mayor suba en kilos',gain_pct:'Mayor salto en %',concordia:'Cierre en Concordia',volume:'¿Un avión entero?',"athletes":"Atletas en 2026","attendance_growth":"Más en la tarima","combined_total":"Kilos en total","double_bodyweight":"Doble peso","top_f":"Total más alto femenino","top_m":"Total más alto masculino","relative_total":"Fuerza relativa","success_rate":"Aciertos","perfect":"Seis de seis","third_try":"A la tercera"}
+const labels={clubs:'Clubes en la tarima',records_summary:'Récords nacionales',thanks:'¡Gracias!',cover:'halterodb wrapped: Uruguay 2026',returning_athletes:'La comunidad que vuelve',first_appearance:'La nueva generación',generation_gap:'De generación en generación',sinclair_f:'Sinclair femenino',sinclair_m:'Sinclair masculino',volume:'¿Un avión entero?',"athletes":"Atletas en 2026","attendance_growth":"Más en la tarima","combined_total":"Kilos en total","double_bodyweight":"Doble peso","top_f":"Total más alto femenino","top_m":"Total más alto masculino","relative_total":"Fuerza relativa","success_rate":"Aciertos","perfect":"Seis de seis","third_try":"A la tercera"}
 const deck=document.querySelector('section'),nav=document.querySelector('nav')
 // Count record titles, independent of how often or where each was broken.
 function countRecords(stats){
@@ -423,30 +443,81 @@ function countRecords(stats){
  }
  return titles.size
 }
-function start({country,year,source,stats,scopes}){
+function progressCards(progress){
+ const slides=[{id:'progress_intro',title:progress.title}]
+ for(const [metric,award] of Object.entries(progress.awards)){
+  for(const [sex,division] of [['M','Masculino'],['F','Femenino']]){
+   const leaders=progress.countries.UY[sex][metric]
+   if(!leaders.length)continue
+   slides.push({id:metric+'_'+sex,...award,metric,division,leaders})
+  }
+ }
+ return slides
+}
+function renderAward(card,slide){
+ const number=new Intl.NumberFormat('es-UY',{minimumFractionDigits:1,maximumFractionDigits:1})
+ card.classList.add('award')
+ card.querySelector('.meta span').textContent='UY / '+slide.division+' · 2025 → 2026'
+ const content=card.lastElementChild
+ const list=document.createElement('ol')
+ list.className='winners'
+ for(const r of slide.leaders){
+  const item=document.createElement('li')
+  item.innerHTML='<b></b><div><h2></h2><span></span><div></div></div><b></b>'
+  item.firstChild.textContent=r.position
+  item.querySelector('h2').textContent=r.name
+  item.querySelector('span').textContent=r.club||'Club sin informar'
+  item.querySelector('div div').textContent='2025: '+number.format(r.previous.score)+' → 2026: '+number.format(r.current.score)
+  item.lastChild.textContent='+'+number.format(r[slide.metric])+(slide.metric==='percent'?'%':' pts')
+  list.append(item)
+ }
+ const description=card.querySelector('p')
+ description.textContent=slide.description
+ const note=card.querySelector('small')
+ note.textContent='Mejor puntaje Sinclair de cada año'
+ content.replaceChildren(description,list,note)
+}
+function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
+ const awards=progressCards(progress)
+ for(const award of awards)labels[award.id]=award.title+(award.division?' · '+award.division:'')
+
  stats.find(s=>s.id==='records_summary').value=countRecords(stats)
- const meets={'international-2026-pan-american-senior-championships-panama':'Panamericano de Panamá','international-2026-south-american-juniors':'Sudamericano juvenil','international-2026-odesur-santa-fe':'ODESUR Santa Fe','2026-fap-nacional-concordia-uy':'Concordia','2026-sudamericano':'Sudamericano','2026-odesur':'ODESUR'}
+ const meets={'international-2025-bolivarian-games':'Juegos Bolivarianos','international-2025-pan-american-juniors':'Panamericano juvenil','international-2026-pan-american-senior-championships-panama':'Panamericano de Panamá','international-2026-south-american-juniors':'Sudamericano juvenil','international-2026-odesur-santa-fe':'ODESUR Santa Fe','2026-fap-nacional-concordia-uy':'Concordia','2026-sudamericano':'Sudamericano','2026-odesur':'ODESUR'}
  const meetName=id=>meets[id]||id[5].toUpperCase()+id.slice(6)
  const torneos=scope=>scopes[scope].map(meetName)
  for(const stat of stats){
   if(stat.context.holders)labels[stat.id]=stat.context.division
  }
- const unidades={records:'récords',years:'años',points:'puntos Sinclair',athletes:'atletas',starts:'participaciones',percent:'porcentaje',kg:'kg',multiple:'veces el peso corporal',lifts:'levantamientos'}
+ const unidades={clubs:'clubes',records:'récords',years:'años',points:'puntos Sinclair',athletes:'atletas',starts:'participaciones',percent:'porcentaje',kg:'kg',multiple:'veces el peso corporal',lifts:'levantamientos'}
  const datos={
-  país:country,año:year,fuente:source,
+  país:country,año:year,fuente:source,fuenteRécordsNacionales:recordSourceUrl,
+  progreso:{
+   título:progress.title,metodología:progress.method,ediciónSinclair:progress.edition,
+   premios:awards.slice(1).map(a=>({
+    premio:a.title,rama:a.division,descripción:a.description,
+    podio:a.leaders.map(r=>({
+     puesto:r.position,atleta:r.name,club:r.club,puntos2025:r.previous.score,puntos2026:r.current.score,
+     torneo2025:meetName(r.previous.competitionId),torneo2026:meetName(r.current.competitionId),
+     mejora:r[a.metric],unidad:a.metric==='percent'?'%':'pts'
+    }))
+   }))
+  },
   estadísticas:stats.map(s=>({
    título:labels[s.id],descripción:s.headline,valor:s.value,unidad:unidades[s.unit],torneos:torneos(s.scope),
    mínimo:s.context.lowerBound,
    kilosDeIntentosVálidos:s.context.recordedAttemptsKg,
    kilosDeMejoresMarcasSinDesglose:s.context.bestLiftsKg,
-   desde:s.context.fromDate,
+   atletasPorClub:s.context.clubs?.map(c=>({club:c.name,atletas:c.athletes})),
+   atletasÚnicos:s.context.uniqueAthletes,
+   atletasEnMásDeUnClub:s.context.multipleClubs,
+   atletasComparados:s.context.eligible,
    edición:s.context.edition,
    torneoDeLaMarca:s.context.competitionId?meetName(s.context.competitionId):undefined,
    arranqueKg:s.context.snatchKg,enviónKg:s.context.cleanJerkKg,
    rama:s.context.gender,
    titulares:s.context.holders?.map(a=>({
     atleta:a.name,marcas:a.lines.map(line=>({
-     torneo:meetName(line.competitionId),
+     torneo:meetName(line.competitionId),fechaOriginal:line.sourceDate,
      categorías:line.categories.map(c=>({grupo:c.ageGroup,categoríaKg:c.category})),
      récords:line.results.map(r=>({prueba:r.lift,kilos:r.kg}))
     }))
@@ -460,7 +531,7 @@ function start({country,year,source,stats,scopes}){
  enlace.href=URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:'application/json'}))
  enlace.hidden=false
  document.querySelector('#year').textContent=year
- const slides=stats.flatMap(stat=>stat.id==='comparison_group'?[{id:'progress_intro'},stat]:[stat])
+ const slides=stats.flatMap(stat=>stat.id==='records_summary'?[...awards,stat]:[stat])
  slides.unshift({id:'cover'})
  slides.push({id:'thanks'})
  const count=slides.length
@@ -489,14 +560,37 @@ function start({country,year,source,stats,scopes}){
     move(-current())
    }
    card.querySelector('small').after(home)
+  }else if(stat.id==='clubs'){
+   card.classList.add('club-card')
+   card.querySelector('h1').textContent=stat.value+' clubes'
+   const panel=card.lastElementChild
+   const chart=document.createElement('ol')
+   chart.className='club-chart'
+   chart.setAttribute('aria-label','Atletas por club en 2026')
+   const max=Math.max(...stat.context.clubs.map(c=>c.athletes))
+   for(const club of stat.context.clubs){
+    const row=document.createElement('li')
+    row.innerHTML='<span></span><div aria-hidden="true"><i></i></div><b></b>'
+    row.firstChild.textContent=club.name
+    row.querySelector('i').style.width=(100*club.athletes/max)+'%'
+    row.lastChild.textContent=club.athletes
+    chart.append(row)
+   }
+   const title=document.createElement('h2')
+   title.textContent='Atletas por club · 2026'
+   panel.replaceChildren(title,chart)
   }else if(stat.id==='progress_intro'){
    card.classList.add('intro')
    card.querySelector('strong').remove()
-   card.querySelector('p').textContent='Del Apertura al Nacional, ¿quién sumó más kilos y quién creció más en porcentaje? Después, viajamos a Concordia.'
-   card.querySelector('small').textContent='Deslizá para descubrirlo ↓'
+   card.querySelector('p').textContent='2025 → 2026 · Dos formas de celebrar el progreso: en porcentaje y en puntos.'
+   card.querySelector('small').className='method'
+   card.querySelector('small').textContent=progress.method
+  }else if(stat.leaders){
+   card.querySelector('h1').textContent=stat.title
+   renderAward(card,stat)
   }else{
    const value=card.querySelector('strong')
-   value.textContent=(['attendance_growth','gain_kg','gain_pct','concordia'].includes(stat.id)?'+':'')+stat.value.toLocaleString('es-UY')
+   value.textContent=(stat.id==='attendance_growth'?'+':'')+stat.value.toLocaleString('es-UY')
    if(stat.context.lowerBound)value.textContent='≥ '+value.textContent
    if(value.textContent.length>4)value.className='long'
    const unit=document.createElement('em')
@@ -505,9 +599,17 @@ function start({country,year,source,stats,scopes}){
    card.querySelector('p').textContent=stat.headline
    const scopeLabel={allMeets:'Uruguay y exterior · 7 torneos',weighed:'Solo resultados con pesaje · 6 torneos'}
    card.querySelector('small').textContent=scopeLabel[stat.scope]||torneos(stat.scope).join(' · ')
+   if(stat.id==='records_summary'||stat.context.holders){
+    const link=document.createElement('a')
+    link.href=recordSourceUrl
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+    link.textContent='Fuente: FUP · Récords nacionales ↗'
+    card.querySelector('.meta span').replaceChildren(link)
+   }
    if(stat.context.holders){
     card.classList.add('record-card')
-    card.querySelector('.meta span').textContent='Récords · Desde agosto de 2026'
+
     const list=document.createElement('div')
     list.className='holders'
     for(const athlete of stat.context.holders){
@@ -538,7 +640,8 @@ function start({country,year,source,stats,scopes}){
    if(stat.context.podium){
     const list=document.createElement('ol')
     list.className='podium'
-    stat.context.podium.forEach((r,index)=>{
+    const ranking=stat.context.podium
+    ranking.forEach((r,index)=>{
      const row=document.createElement('li')
      row.innerHTML='<b></b><div><span></span><div></div></div><span></span>'
      row.firstChild.textContent=index+1
@@ -635,7 +738,7 @@ function start({country,year,source,stats,scopes}){
   if(delta){e.preventDefault();move(delta)}
  })
  deck.onpointerdown=e=>{
-  if(e.target.closest('button')||!e.isPrimary||e.button!==0)return
+  if(e.target.closest('button,a')||!e.isPrimary||e.button!==0)return
   drag={x:e.clientX,y:e.clientY,id:e.pointerId,top:deck.scrollTop,mouse:e.pointerType==='mouse'}
   if(drag.mouse)deck.classList.add('dragging')
   deck.setPointerCapture(e.pointerId)

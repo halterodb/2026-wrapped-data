@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "country": "UY",
   "year": 2026,
-  "source": "PostgreSQL y FUP (Nacional 2026 y planilla FUP SR F)",
+  "source": "PostgreSQL y FUP (National Records 2026, todas las ramas y grupos de edad)",
   "scopes": {
     "season": [
       "2026-apertura",
@@ -15,18 +15,10 @@
       "2026-nacional",
       "2026-fap-nacional-concordia-uy"
     ],
-    "concordia": [
-      "2026-apertura",
-      "2026-fap-nacional-concordia-uy"
-    ],
-    "domesticComparison": [
-      "2026-apertura",
-      "2026-nacional"
-    ],
     "allRecords": [
+      "2026-nacional",
       "2026-sudamericano",
-      "2026-odesur",
-      "2026-nacional"
+      "2026-odesur"
     ],
     "allMeets": [
       "2026-apertura",
@@ -51,15 +43,21 @@
     ],
     "records_f2": [
       "2026-nacional",
-      "2026-odesur"
+      "2026-sudamericano"
     ],
     "records_f3": [
-      "2026-sudamericano"
+      "2026-odesur",
+      "2026-nacional"
     ],
     "records_m1": [
       "2026-nacional"
     ],
     "records_m2": [
+      "2026-sudamericano",
+      "2026-odesur",
+      "2026-nacional"
+    ],
+    "records_m3": [
       "2026-nacional"
     ]
   },
@@ -75,6 +73,63 @@
         "previousAthletes": 106,
         "change": -12,
         "changePercent": -11.3
+      }
+    },
+    {
+      "id": "clubs",
+      "headline": "Atletas por club · 2026",
+      "value": 11,
+      "unit": "clubs",
+      "scope": "season",
+      "context": {
+        "uniqueAthletes": 94,
+        "multipleClubs": 2,
+        "clubs": [
+          {
+            "name": "ENADE",
+            "athletes": 37
+          },
+          {
+            "name": "WL BY FEDE FRANÇA",
+            "athletes": 33
+          },
+          {
+            "name": "ACP Training Center",
+            "athletes": 5
+          },
+          {
+            "name": "GUMHA",
+            "athletes": 5
+          },
+          {
+            "name": "ALPHA",
+            "athletes": 4
+          },
+          {
+            "name": "L&M",
+            "athletes": 4
+          },
+          {
+            "name": "VIGGO BOX",
+            "athletes": 3
+          },
+          {
+            "name": "ESPARTA",
+            "athletes": 2
+          },
+          {
+            "name": "IM RIVERA",
+            "athletes": 1
+          },
+          {
+            "name": "INISA",
+            "athletes": 1
+          },
+          {
+            "name": "Ituzaingo",
+            "athletes": 1
+          }
+        ]
       }
     },
     {
@@ -264,82 +319,63 @@
       }
     },
     {
-      "id": "comparison_group",
-      "headline": "24 atletas lograron un total válido tanto en el Apertura como en el Nacional. Comparamos cuánto mejoró cada uno.",
-      "value": 24,
-      "unit": "athletes",
-      "scope": "domesticComparison",
-      "context": {}
-    },
-    {
-      "id": "gain_kg",
-      "headline": "Santiago Diaz fue quien más kilos sumó del Apertura al Nacional. Pasó de 188 a 221 kg.",
-      "value": 33,
-      "unit": "kg",
-      "scope": "domesticComparison",
-      "context": {
-        "fromKg": 188,
-        "toKg": 221,
-        "eligible": 24
-      }
-    },
-    {
-      "id": "gain_pct",
-      "headline": "Tatiana Bonilla logró la mayor mejora porcentual del Apertura al Nacional. Pasó de 45 a 66 kg.",
-      "value": 46.7,
-      "unit": "percent",
-      "scope": "domesticComparison",
-      "context": {
-        "fromKg": 45,
-        "toKg": 66,
-        "eligible": 24
-      }
-    },
-    {
-      "id": "concordia",
-      "headline": "Tres atletas lograron un total válido en el Apertura y en Concordia. Magali Gatti fue quien más kilos sumó, de 135 a 156 kg.",
-      "value": 21,
-      "unit": "kg",
-      "scope": "concordia",
-      "context": {
-        "fromKg": 135,
-        "toKg": 156,
-        "eligible": 3
-      }
-    },
-    {
       "id": "records_summary",
-      "headline": "Desde el cambio de categorías del 1.º de agosto, 13 atletas lograron 37 récords. Cada prueba cuenta una sola vez por categoría.",
-      "value": 37,
       "scope": "allRecords",
       "unit": "records",
+      "value": 44,
+      "headline": "15 atletas lograron 44 récords nacionales en 2026. Cada prueba cuenta una vez por rama, grupo de edad y categoría de peso.",
       "context": {
-        "athletes": 13,
-        "fromDate": "2026-08-01"
+        "athletes": 15
       }
     },
     {
       "id": "records_f1",
-      "headline": "Femenino · 8 récords por categoría.",
-      "value": 8,
       "scope": "records_f1",
       "unit": "records",
+      "value": 8,
+      "headline": "8 récords nacionales · femenino.",
       "context": {
         "division": "Femenino · 1/3",
         "gender": "F",
         "holders": [
           {
+            "name": "Kiara Scasso",
+            "lines": [
+              {
+                "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
+                "categories": [
+                  {
+                    "ageGroup": "SUB15",
+                    "category": "69"
+                  }
+                ],
+                "results": [
+                  {
+                    "lift": "Envión",
+                    "kg": 67
+                  },
+                  {
+                    "lift": "Total",
+                    "kg": 119
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "name": "Agustina Vidal",
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
-                    "ageGroup": "SR",
+                    "ageGroup": "SUB20",
                     "category": "53"
                   },
                   {
-                    "ageGroup": "SUB20",
+                    "ageGroup": "SR",
                     "category": "53"
                   }
                 ],
@@ -356,7 +392,12 @@
               },
               {
                 "competitionId": "2026-sudamericano",
+                "sourceDate": "2026-08-26",
                 "categories": [
+                  {
+                    "ageGroup": "SUB20",
+                    "category": "53"
+                  },
                   {
                     "ageGroup": "SR",
                     "category": "53"
@@ -370,36 +411,26 @@
                 ]
               }
             ]
-          },
-          {
-            "name": "Alison Cabrera",
-            "lines": [
-              {
-                "competitionId": "2026-nacional",
-                "categories": [
-                  {
-                    "ageGroup": "F35",
-                    "category": ">86"
-                  }
-                ],
-                "results": [
-                  {
-                    "lift": "Arranque",
-                    "kg": 70
-                  },
-                  {
-                    "lift": "Total",
-                    "kg": 147
-                  }
-                ]
-              }
-            ]
-          },
+          }
+        ]
+      }
+    },
+    {
+      "id": "records_f2",
+      "scope": "records_f2",
+      "unit": "records",
+      "value": 6,
+      "headline": "6 récords nacionales · femenino.",
+      "context": {
+        "division": "Femenino · 2/3",
+        "gender": "F",
+        "holders": [
           {
             "name": "Carmela Rodriguez",
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
                     "ageGroup": "SR",
@@ -414,25 +445,13 @@
                 ]
               }
             ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "records_f2",
-      "headline": "Femenino · 7 récords por categoría.",
-      "value": 7,
-      "scope": "records_f2",
-      "unit": "records",
-      "context": {
-        "division": "Femenino · 2/3",
-        "gender": "F",
-        "holders": [
+          },
           {
             "name": "Carolina Roman",
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
                     "ageGroup": "SR",
@@ -453,75 +472,11 @@
             ]
           },
           {
-            "name": "Emilia Sarraute",
-            "lines": [
-              {
-                "competitionId": "2026-odesur",
-                "categories": [
-                  {
-                    "ageGroup": "SR",
-                    "category": "77"
-                  }
-                ],
-                "results": [
-                  {
-                    "lift": "Arranque",
-                    "kg": 90
-                  },
-                  {
-                    "lift": "Envión",
-                    "kg": 111
-                  },
-                  {
-                    "lift": "Total",
-                    "kg": 201
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "name": "Kiara Scasso",
-            "lines": [
-              {
-                "competitionId": "2026-nacional",
-                "categories": [
-                  {
-                    "ageGroup": "SUB15",
-                    "category": "69"
-                  }
-                ],
-                "results": [
-                  {
-                    "lift": "Envión",
-                    "kg": 67
-                  },
-                  {
-                    "lift": "Total",
-                    "kg": 119
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "records_f3",
-      "headline": "Femenino · 3 récords por categoría.",
-      "value": 3,
-      "scope": "records_f3",
-      "unit": "records",
-      "context": {
-        "division": "Femenino · 3/3",
-        "gender": "F",
-        "holders": [
-          {
             "name": "Paola Marsicano",
             "lines": [
               {
                 "competitionId": "2026-sudamericano",
+                "sourceDate": "2026-08-28",
                 "categories": [
                   {
                     "ageGroup": "SR",
@@ -549,13 +504,80 @@
       }
     },
     {
+      "id": "records_f3",
+      "scope": "records_f3",
+      "unit": "records",
+      "value": 5,
+      "headline": "5 récords nacionales · femenino.",
+      "context": {
+        "division": "Femenino · 3/3",
+        "gender": "F",
+        "holders": [
+          {
+            "name": "Emilia Sarraute",
+            "lines": [
+              {
+                "competitionId": "2026-odesur",
+                "sourceDate": "2026-09-16",
+                "categories": [
+                  {
+                    "ageGroup": "SR",
+                    "category": "77"
+                  }
+                ],
+                "results": [
+                  {
+                    "lift": "Arranque",
+                    "kg": 90
+                  },
+                  {
+                    "lift": "Envión",
+                    "kg": 111
+                  },
+                  {
+                    "lift": "Total",
+                    "kg": 201
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Alison Cabrera",
+            "lines": [
+              {
+                "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
+                "categories": [
+                  {
+                    "ageGroup": "F35",
+                    "category": ">86"
+                  }
+                ],
+                "results": [
+                  {
+                    "lift": "Arranque",
+                    "kg": 70
+                  },
+                  {
+                    "lift": "Total",
+                    "kg": 147
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "records_m1",
-      "headline": "Masculino · 13 récords por categoría.",
-      "value": 13,
       "scope": "records_m1",
       "unit": "records",
+      "value": 10,
+      "headline": "10 récords nacionales · masculino.",
       "context": {
-        "division": "Masculino · 1/2",
+        "division": "Masculino · 1/3",
         "gender": "M",
         "holders": [
           {
@@ -563,6 +585,7 @@
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
                     "ageGroup": "SUB17",
@@ -586,17 +609,18 @@
               },
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
-                  {
-                    "ageGroup": "SR",
-                    "category": "110"
-                  },
                   {
                     "ageGroup": "SUB17",
                     "category": ">95"
                   },
                   {
                     "ageGroup": "SUB20",
+                    "category": "110"
+                  },
+                  {
+                    "ageGroup": "SR",
                     "category": "110"
                   }
                 ],
@@ -614,6 +638,7 @@
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
                     "ageGroup": "SR",
@@ -636,12 +661,84 @@
                 ]
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "records_m2",
+      "scope": "records_m2",
+      "unit": "records",
+      "value": 9,
+      "headline": "9 récords nacionales · masculino.",
+      "context": {
+        "division": "Masculino · 2/3",
+        "gender": "M",
+        "holders": [
+          {
+            "name": "Lucas Olivera",
+            "lines": [
+              {
+                "competitionId": "2026-sudamericano",
+                "sourceDate": "2026-08-28",
+                "categories": [
+                  {
+                    "ageGroup": "SR",
+                    "category": "75"
+                  }
+                ],
+                "results": [
+                  {
+                    "lift": "Arranque",
+                    "kg": 117
+                  },
+                  {
+                    "lift": "Envión",
+                    "kg": 147
+                  },
+                  {
+                    "lift": "Total",
+                    "kg": 264
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Nicolas Pisano",
+            "lines": [
+              {
+                "competitionId": "2026-odesur",
+                "sourceDate": "2026-09-16",
+                "categories": [
+                  {
+                    "ageGroup": "SR",
+                    "category": "85"
+                  }
+                ],
+                "results": [
+                  {
+                    "lift": "Arranque",
+                    "kg": 126
+                  },
+                  {
+                    "lift": "Envión",
+                    "kg": 160
+                  },
+                  {
+                    "lift": "Total",
+                    "kg": 286
+                  }
+                ]
+              }
+            ]
           },
           {
             "name": "Federico França",
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
                     "ageGroup": "M35",
@@ -669,30 +766,39 @@
       }
     },
     {
-      "id": "records_m2",
-      "headline": "Masculino · 6 récords por categoría.",
-      "value": 6,
-      "scope": "records_m2",
+      "id": "records_m3",
+      "scope": "records_m3",
       "unit": "records",
+      "value": 6,
+      "headline": "6 récords nacionales · masculino.",
       "context": {
-        "division": "Masculino · 2/2",
+        "division": "Masculino · 3/3",
         "gender": "M",
         "holders": [
           {
-            "name": "Gonzalo Di Pascua",
+            "name": "Jorge Nailor",
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
-                    "ageGroup": "M40",
-                    "category": "110"
+                    "ageGroup": "M35",
+                    "category": "75"
                   }
                 ],
                 "results": [
                   {
                     "lift": "Arranque",
-                    "kg": 100
+                    "kg": 93
+                  },
+                  {
+                    "lift": "Envión",
+                    "kg": 120
+                  },
+                  {
+                    "lift": "Total",
+                    "kg": 213
                   }
                 ]
               }
@@ -703,6 +809,7 @@
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
                     "ageGroup": "M35",
@@ -723,28 +830,21 @@
             ]
           },
           {
-            "name": "Jorge Nailor",
+            "name": "Gonzalo Di Pascua",
             "lines": [
               {
                 "competitionId": "2026-nacional",
+                "sourceDate": "2026-08-11",
                 "categories": [
                   {
-                    "ageGroup": "M35",
-                    "category": "75"
+                    "ageGroup": "M40",
+                    "category": "110"
                   }
                 ],
                 "results": [
                   {
                     "lift": "Arranque",
-                    "kg": 93
-                  },
-                  {
-                    "lift": "Envión",
-                    "kg": 120
-                  },
-                  {
-                    "lift": "Total",
-                    "kg": 213
+                    "kg": 100
                   }
                 ]
               }
@@ -787,273 +887,268 @@
       }
     }
   ],
-  "recordSources": [
-    {
-      "id": "nacional_f",
-      "gender": "F",
-      "division": "Femenino",
-      "marks": [
-        {
-          "name": "Kiara Scasso",
-          "ageGroup": "SUB15",
-          "category": "69",
-          "date": "2026-11-08",
-          "snatchKg": null,
-          "cleanJerkKg": 67,
-          "totalKg": 119
-        },
-        {
-          "name": "Agustina Vidal",
-          "ageGroup": "SUB20",
-          "category": "53",
-          "date": "2026-11-07",
-          "snatchKg": 73,
-          "cleanJerkKg": null,
-          "totalKg": 154
-        },
-        {
-          "name": "Agustina Vidal",
-          "ageGroup": "SR",
-          "category": "53",
-          "date": "2026-11-07",
-          "snatchKg": 73,
-          "cleanJerkKg": null,
-          "totalKg": 154
-        },
-        {
-          "name": "Carmela Rodriguez",
-          "ageGroup": "SR",
-          "category": "57",
-          "date": "2026-11-07",
-          "snatchKg": 71,
-          "cleanJerkKg": null,
-          "totalKg": null
-        },
-        {
-          "name": "Carolina Roman",
-          "ageGroup": "SR",
-          "category": "57",
-          "date": "2026-11-07",
-          "snatchKg": null,
-          "cleanJerkKg": 90,
-          "totalKg": 160
-        },
-        {
-          "name": "Alison Cabrera",
-          "ageGroup": "F35",
-          "category": ">86",
-          "date": "2026-11-08",
-          "snatchKg": 70,
-          "cleanJerkKg": null,
-          "totalKg": 147
-        }
-      ]
+  "recordSourceUrl": "https://docs.google.com/spreadsheets/d/1HRZ2LghM5_z9m1QPpRMV3zrjMkgVpn-X/edit?ouid=115450695044408163234&rtpof=true&sd=true&usp=sharing",
+  "progress": {
+    "title": "El progreso del año",
+    "edition": "2025–2028",
+    "method": "El rendimiento se compara teniendo en cuenta el peso corporal de cada atleta, para permitir una comparación más justa entre distintas categorías.",
+    "awards": {
+      "percent": {
+        "title": "Revelaciones del año",
+        "description": "Los atletas que más crecieron respecto a su propio rendimiento del año anterior."
+      },
+      "points": {
+        "title": "Grandes avances del año",
+        "description": "Los atletas que lograron el mayor aumento en su rendimiento deportivo."
+      }
     },
-    {
-      "id": "nacional_m",
-      "gender": "M",
-      "division": "Masculino · Sub 17 a sénior",
-      "marks": [
-        {
-          "name": "Facundo Asuaga",
-          "ageGroup": "SUB17",
-          "category": ">95",
-          "date": "2026-11-08",
-          "snatchKg": 125,
-          "cleanJerkKg": 157,
-          "totalKg": 282
+    "countries": {
+      "UY": {
+        "M": {
+          "comparable": 36,
+          "improved": 26,
+          "percent": [
+            {
+              "position": 1,
+              "name": "Mateo Rondan",
+              "club": "ENADE",
+              "previous": {
+                "score": 126.3,
+                "totalKg": 75,
+                "bodyWeightKg": 54.35,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 156.5,
+                "totalKg": 90,
+                "bodyWeightKg": 52.25,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 23.9,
+              "points": 30.2
+            },
+            {
+              "position": 2,
+              "name": "Manuel Fierro",
+              "club": "ACP Training Center",
+              "previous": {
+                "score": 222.3,
+                "totalKg": 172,
+                "bodyWeightKg": 80.35,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 261.8,
+                "totalKg": 205,
+                "bodyWeightKg": 82.05,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 17.8,
+              "points": 39.6
+            },
+            {
+              "position": 3,
+              "name": "Santiago Diaz",
+              "club": "WL BY FEDE FRANÇA",
+              "previous": {
+                "score": 228.2,
+                "totalKg": 183,
+                "bodyWeightKg": 85.84,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 268,
+                "totalKg": 221,
+                "bodyWeightKg": 90.73,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 17.5,
+              "points": 39.8
+            }
+          ],
+          "points": [
+            {
+              "position": 1,
+              "name": "Santiago Diaz",
+              "club": "WL BY FEDE FRANÇA",
+              "previous": {
+                "score": 228.2,
+                "totalKg": 183,
+                "bodyWeightKg": 85.84,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 268,
+                "totalKg": 221,
+                "bodyWeightKg": 90.73,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 17.5,
+              "points": 39.8
+            },
+            {
+              "position": 2,
+              "name": "Manuel Fierro",
+              "club": "ACP Training Center",
+              "previous": {
+                "score": 222.3,
+                "totalKg": 172,
+                "bodyWeightKg": 80.35,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 261.8,
+                "totalKg": 205,
+                "bodyWeightKg": 82.05,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 17.8,
+              "points": 39.6
+            },
+            {
+              "position": 3,
+              "name": "Facundo Asuaga",
+              "club": "ENADE",
+              "previous": {
+                "score": 287,
+                "totalKg": 246,
+                "bodyWeightKg": 98.74,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 318.6,
+                "totalKg": 282,
+                "bodyWeightKg": 106.75,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 11,
+              "points": 31.7
+            }
+          ]
         },
-        {
-          "name": "Facundo Asuaga",
-          "ageGroup": "SUB20",
-          "category": "110",
-          "date": "2026-11-08",
-          "snatchKg": 125,
-          "cleanJerkKg": 157,
-          "totalKg": 282
-        },
-        {
-          "name": "Federico Arias",
-          "ageGroup": "SR",
-          "category": "70",
-          "date": "2026-11-07",
-          "snatchKg": 111,
-          "cleanJerkKg": 126,
-          "totalKg": 237
-        },
-        {
-          "name": "Facundo Asuaga",
-          "ageGroup": "SR",
-          "category": "110",
-          "date": "2026-11-08",
-          "snatchKg": null,
-          "cleanJerkKg": 157,
-          "totalKg": null
+        "F": {
+          "comparable": 26,
+          "improved": 20,
+          "percent": [
+            {
+              "position": 1,
+              "name": "Agustina Vidal",
+              "club": "ENADE",
+              "previous": {
+                "score": 195.8,
+                "totalKg": 140,
+                "bodyWeightKg": 56.18,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 224.8,
+                "totalKg": 154,
+                "bodyWeightKg": 52.59,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 14.8,
+              "points": 29
+            },
+            {
+              "position": 2,
+              "name": "Camila Insua",
+              "club": "WL BY FEDE FRANÇA",
+              "previous": {
+                "score": 134.2,
+                "totalKg": 112,
+                "bodyWeightKg": 74.67,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 153,
+                "totalKg": 127,
+                "bodyWeightKg": 73.81,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 14,
+              "points": 18.8
+            },
+            {
+              "position": 3,
+              "name": "Ximena Martinez",
+              "club": "ENADE",
+              "previous": {
+                "score": 150,
+                "totalKg": 110,
+                "bodyWeightKg": 58.59,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 170.9,
+                "totalKg": 124,
+                "bodyWeightKg": 57.55,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 14,
+              "points": 20.9
+            }
+          ],
+          "points": [
+            {
+              "position": 1,
+              "name": "Agustina Vidal",
+              "club": "ENADE",
+              "previous": {
+                "score": 195.8,
+                "totalKg": 140,
+                "bodyWeightKg": 56.18,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 224.8,
+                "totalKg": 154,
+                "bodyWeightKg": 52.59,
+                "competitionId": "2026-nacional"
+              },
+              "percent": 14.8,
+              "points": 29
+            },
+            {
+              "position": 2,
+              "name": "Carmela Rodriguez",
+              "club": "ENADE",
+              "previous": {
+                "score": 200.3,
+                "totalKg": 144,
+                "bodyWeightKg": 56.68,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 224.1,
+                "totalKg": 160,
+                "bodyWeightKg": 56.05,
+                "competitionId": "2026-fap-nacional-concordia-uy"
+              },
+              "percent": 11.9,
+              "points": 23.8
+            },
+            {
+              "position": 3,
+              "name": "Magali Gatti",
+              "club": "ENADE",
+              "previous": {
+                "score": 189.8,
+                "totalKg": 137,
+                "bodyWeightKg": 57.04,
+                "competitionId": "2025-nacional"
+              },
+              "current": {
+                "score": 211.9,
+                "totalKg": 156,
+                "bodyWeightKg": 58.95,
+                "competitionId": "2026-fap-nacional-concordia-uy"
+              },
+              "percent": 11.6,
+              "points": 22
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "nacional_masters",
-      "gender": "M",
-      "division": "Masculino · Máster",
-      "marks": [
-        {
-          "name": "Federico França",
-          "ageGroup": "M35",
-          "category": "70",
-          "date": "2026-11-07",
-          "snatchKg": 100,
-          "cleanJerkKg": 120,
-          "totalKg": 220
-        },
-        {
-          "name": "Jorge Nailor",
-          "ageGroup": "M35",
-          "category": "75",
-          "date": "2026-11-07",
-          "snatchKg": 93,
-          "cleanJerkKg": 120,
-          "totalKg": 213
-        },
-        {
-          "name": "Ivan Acosta",
-          "ageGroup": "M35",
-          "category": "95",
-          "date": "2026-11-08",
-          "snatchKg": 106,
-          "cleanJerkKg": null,
-          "totalKg": 235
-        },
-        {
-          "name": "Gonzalo Di Pascua",
-          "ageGroup": "M40",
-          "category": "110",
-          "date": "2026-11-08",
-          "snatchKg": 100,
-          "cleanJerkKg": null,
-          "totalKg": null
-        }
-      ]
-    },
-    {
-      "id": "records_53",
-      "categoryKg": 53,
-      "records": [
-        {
-          "name": "Agustina Vidal",
-          "lift": "Arranque",
-          "kg": 73,
-          "competitionId": "2026-nacional",
-          "city": "Montevideo",
-          "sourceDate": "11/08/26"
-        },
-        {
-          "name": "Agustina Vidal",
-          "lift": "Envión",
-          "kg": 84,
-          "competitionId": "2026-sudamericano",
-          "city": "Guayaquil",
-          "sourceDate": "2026-08-26"
-        },
-        {
-          "name": "Agustina Vidal",
-          "lift": "Total",
-          "kg": 154,
-          "competitionId": "2026-nacional",
-          "city": "Montevideo",
-          "sourceDate": "11/08/26"
-        }
-      ]
-    },
-    {
-      "id": "records_57",
-      "categoryKg": 57,
-      "records": [
-        {
-          "name": "Carmela Rodriguez",
-          "lift": "Arranque",
-          "kg": 71,
-          "competitionId": "2026-nacional",
-          "city": "Montevideo",
-          "sourceDate": "11/08/26"
-        },
-        {
-          "name": "Carolina Roman",
-          "lift": "Envión",
-          "kg": 90,
-          "competitionId": "2026-nacional",
-          "city": "Montevideo",
-          "sourceDate": "11/08/26"
-        },
-        {
-          "name": "Carolina Roman",
-          "lift": "Total",
-          "kg": 160,
-          "competitionId": "2026-nacional",
-          "city": "Montevideo",
-          "sourceDate": "11/08/26"
-        }
-      ]
-    },
-    {
-      "id": "records_69",
-      "categoryKg": 69,
-      "records": [
-        {
-          "name": "Paola Marsicano",
-          "lift": "Arranque",
-          "kg": 87,
-          "competitionId": "2026-sudamericano",
-          "city": "Guayaquil",
-          "sourceDate": "2026-08-28"
-        },
-        {
-          "name": "Paola Marsicano",
-          "lift": "Envión",
-          "kg": 106,
-          "competitionId": "2026-sudamericano",
-          "city": "Guayaquil",
-          "sourceDate": "2026-08-28"
-        },
-        {
-          "name": "Paola Marsicano",
-          "lift": "Total",
-          "kg": 193,
-          "competitionId": "2026-sudamericano",
-          "city": "Guayaquil",
-          "sourceDate": "2026-08-28"
-        }
-      ]
-    },
-    {
-      "id": "records_77",
-      "categoryKg": 77,
-      "records": [
-        {
-          "name": "Emilia Sarraute",
-          "lift": "Arranque",
-          "kg": 90,
-          "competitionId": "2026-odesur",
-          "city": "Santa Fe",
-          "sourceDate": "2026-09-16"
-        },
-        {
-          "name": "Emilia Sarraute",
-          "lift": "Envión",
-          "kg": 111,
-          "competitionId": "2026-odesur",
-          "city": "Santa Fe",
-          "sourceDate": "2026-09-16"
-        },
-        {
-          "name": "Emilia Sarraute",
-          "lift": "Total",
-          "kg": 201,
-          "competitionId": "2026-odesur",
-          "city": "Santa Fe",
-          "sourceDate": "2026-09-16"
-        }
-      ]
+      }
     }
-  ]
+  }
 }
