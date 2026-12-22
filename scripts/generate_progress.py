@@ -17,7 +17,7 @@ SELECT row_to_json(t) FROM (
  SELECT r.country_id AS country, r.gender AS sex, r.athlete_id AS athlete,
         c.year, a.name, r.id, r.competition_id AS meet,
         r.total_kg AS total, r.body_weight_kg AS weight,
-        NULLIF(trim(cl.name), '') AS club
+        r.club_id AS club_id, NULLIF(trim(cl.name), '') AS club
  FROM results r
  JOIN competitions c ON c.id = r.competition_id
  JOIN athletes a ON a.id = r.athlete_id
@@ -106,9 +106,68 @@ def generate(rows):
     return countries
 
 
+def update_participation(report, rows):
+    season = report["scopes"]["season"]
+    groups = {"F": set(), "M": set()}
+    for row in rows:
+        if row["country"] == "UY" and row["year"] == 2026 and row["meet"] in season:
+            if row["athlete"] is None or row["sex"] not in groups:
+                raise ValueError("Missing athlete or sex in season results")
+            groups[row["sex"]].add(row["athlete"])
+    stats = [s for s in report["stats"] if s["id"] != "participation"]
+    index = next(i for i, s in enumerate(stats) if s["id"] == "athletes")
+    total = stats[index]["value"]
+    women, men = groups["F"], groups["M"]
+    if not total or women & men or len(women | men) != total:
+        raise ValueError("Participation breakdown disagrees with athlete count")
+    stats.insert(index + 1, {
+        "id": "participation",
+        "headline": "Cada atleta cuenta una sola vez, aunque haya competido en varios torneos.",
+        "value": total,
+        "unit": "athletes",
+        "scope": "season",
+        "context": {"women": len(women), "men": len(men)},
+    })
+    report["stats"] = stats
+
+
+def update_clubs(report, rows):
+    season = report["scopes"]["season"]
+    members = defaultdict(set)
+    meets = defaultdict(set)
+    represented = defaultdict(set)
+    names = {}
+    for row in rows:
+        if row["country"] != "UY" or row["year"] != 2026 or row["meet"] not in season:
+            continue
+        club, athlete = row["club_id"], row["athlete"]
+        if club is None or athlete is None or not row["club"]:
+            continue
+        names[club] = row["club"]
+        members[club].add(athlete)
+        meets[club].add(row["meet"])
+        represented[athlete].add(club)
+    if not members:
+        raise ValueError("No 2026 Uruguay club entries")
+    chart = next(stat for stat in report["stats"] if stat["id"] == "clubs")
+    chart["value"] = len(members)
+    chart["context"] = {
+        "uniqueAthletes": len(represented),
+        "multipleClubs": sum(len(ids) > 1 for ids in represented.values()),
+        "clubs": [
+            dict(name=names[k], athletes=len(members[k]),
+                 competitionIds=[meet for meet in season if meet in meets[k]])
+            for k in sorted(members, key=lambda k: (-len(members[k]), names[k]))
+        ],
+    }
+
+
 if __name__ == "__main__":
     report = json.loads(REPORT.read_text(encoding="utf-8"))
-    countries = generate(read_results())
+    rows = read_results()
+    countries = generate(rows)
+    update_participation(report, rows)
+    update_clubs(report, rows)
     if report["country"] != "UY" or set(countries) != {"UY"}:
         raise SystemExit("Missing country in results")
     report["progress"] = {

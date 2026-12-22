@@ -26,7 +26,8 @@ El total y el peso corporal provienen de `results.total_kg` y `results.body_weig
 | Tarjeta | Unidad | Cálculo |
 | --- | --- | --- |
 | Atletas en 2026 | Atletas | Se cuenta cada atleta una sola vez por año según su identificador en el Apertura, el Federal y el Nacional, incluso sin total válido. En 2026 participaron 94 y en 2025, 106. La diferencia fue de −12 atletas (−11,3 % respecto de 2025). |
-| Clubes en la tarima | Clubes | El gráfico cuenta los identificadores de atleta distintos por club en el Apertura, el Federal y el Nacional de 2026. Club L&M y L&M comparten identificador. Los 11 clubes suman 96 representaciones de 94 atletas porque dos atletas representaron a dos clubes. |
+| En la tarima en 2026 | Atletas | La barra muestra mujeres y hombres según los resultados del Apertura, Federal y Nacional. Cada atleta cuenta una vez por identificador, incluso sin total válido. Los porcentajes usan el total de participantes únicos. |
+| Clubes en la tarima | Clubes | El gráfico cuenta los identificadores de atleta distintos por club en el Apertura, el Federal y el Nacional de 2026. El generador agrupa por el club registrado en cada resultado y guarda sus torneos en `competitionIds`. Club L&M y L&M comparten identificador. Los 11 clubes suman 96 representaciones de 94 atletas porque dos atletas representaron a dos clubes. |
 | La comunidad que vuelve | Atletas | Se cuentan los identificadores únicos presentes en ambos años, con al menos una participación en el Apertura, el Federal o el Nacional de cada año. Son 63 de los 94 atletas de 2026 (67,0 %). |
 | La nueva generación | Atletas | De los 94 atletas de los tres torneos, 23 (24,5 %) tienen 2026 como primer año de competencia registrado. Se toma el menor año de todas las competencias vinculadas al mismo identificador, incluidas las internacionales. El historial uruguayo comienza en 1986 y puede tener lagunas. La primera aparición en la base no confirma un debut deportivo. |
 | De generación en generación | Años | Se resta el menor año de nacimiento del mayor entre los 94 atletas. La diferencia es 2015 − 1982 = 33 años calendario. No se conocen las fechas completas. Una discrepancia de un año entre registros de un atleta no modifica los extremos. |
@@ -63,14 +64,6 @@ Para regenerar solo esta sección, configurá DATABASE_URL en el entorno y ejecu
 - **¿Un avión entero?** El mínimo documentado de los siete torneos es **47.461 kg**. Se cuenta una participación por atleta y torneo. Los 467 aciertos con intentos registrados aportan 37.763 kg (Apertura 9.578, Nacional 24.859, Santa Fe 1.413 y Concordia 1.913). En los otros tres torneos se suma una vez la mejor marca positiva de cada prueba por participación, sin agregar el total. Son 110 marcas que aportan 9.698 kg (Federal 9.359, Panamericano 190 y Sudamericano juvenil 149). Se incluyen los levantamientos válidos aun sin total válido. Las marcas sin desglose no intervienen en el porcentaje de aciertos.
 
 El mínimo equivale a 1.898 discos de 25 kg más 11 kg. Supera en 14.557 kg el peso operativo en vacío de una configuración del [Boeing 737-300, sección 2.1.6](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REVD.pdf). La referencia de 32.904 kg varía según la configuración.
-
-## Podios GAMX
-
-La tarjeta introductoria `gamx_intro` explica el puntaje antes de los dos podios y enlaza al [comunicado oficial de la IWF del 22 de abril de 2026](https://iwf.sport/2026/04/22/iwf-introduces-gamx-as-a-new-official-points-system/).
-
-Las tarjetas `gamx_f` y `gamx_m` muestran los tres mejores puntajes individuales de Uruguay en 2026. Se toma el mejor total puntuado por atleta en competencias nacionales e internacionales con total y pesaje positivos. Se usa GAMX Total Senior para todas las edades, sin ajuste por edad. El pesaje se redondea a la décima más cercana (mitades hacia arriba) para consultar la tabla de cada rama. La tarjeta conserva el pesaje original. Se ordena antes de redondear los puntos a dos decimales.
-
-Para regenerar los podios con `DATABASE_URL` configurada, descargá la [calculadora de totales](https://osf.io/download/96hav/) del [proyecto GAMX](https://osf.io/wy5mr/) y ejecutá `python scripts/generate_gamx.py GAMX_calculator_allages_v1.xlsx`. El generador comprueba los dos ejemplos Senior de la planilla y guarda los resultados en el JSON.
 
 ## Podios Sinclair
 

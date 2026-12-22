@@ -76,6 +76,17 @@
       }
     },
     {
+      "id": "participation",
+      "headline": "Cada atleta cuenta una sola vez, aunque haya competido en varios torneos.",
+      "value": 94,
+      "unit": "athletes",
+      "scope": "season",
+      "context": {
+        "women": 41,
+        "men": 53
+      }
+    },
+    {
       "id": "clubs",
       "headline": "Atletas por club · 2026",
       "value": 11,
@@ -87,47 +98,87 @@
         "clubs": [
           {
             "name": "ENADE",
-            "athletes": 37
+            "athletes": 37,
+            "competitionIds": [
+              "2026-apertura",
+              "2026-federal",
+              "2026-nacional"
+            ]
           },
           {
             "name": "WL BY FEDE FRANÇA",
-            "athletes": 33
+            "athletes": 33,
+            "competitionIds": [
+              "2026-apertura",
+              "2026-federal",
+              "2026-nacional"
+            ]
           },
           {
             "name": "ACP Training Center",
-            "athletes": 5
+            "athletes": 5,
+            "competitionIds": [
+              "2026-nacional"
+            ]
           },
           {
             "name": "GUMHA",
-            "athletes": 5
+            "athletes": 5,
+            "competitionIds": [
+              "2026-apertura",
+              "2026-federal",
+              "2026-nacional"
+            ]
           },
           {
             "name": "ALPHA",
-            "athletes": 4
+            "athletes": 4,
+            "competitionIds": [
+              "2026-federal",
+              "2026-nacional"
+            ]
           },
           {
             "name": "L&M",
-            "athletes": 4
+            "athletes": 4,
+            "competitionIds": [
+              "2026-federal"
+            ]
           },
           {
             "name": "VIGGO BOX",
-            "athletes": 3
+            "athletes": 3,
+            "competitionIds": [
+              "2026-nacional"
+            ]
           },
           {
             "name": "ESPARTA",
-            "athletes": 2
+            "athletes": 2,
+            "competitionIds": [
+              "2026-apertura"
+            ]
           },
           {
             "name": "IM RIVERA",
-            "athletes": 1
+            "athletes": 1,
+            "competitionIds": [
+              "2026-federal"
+            ]
           },
           {
             "name": "INISA",
-            "athletes": 1
+            "athletes": 1,
+            "competitionIds": [
+              "2026-nacional"
+            ]
           },
           {
             "name": "Ituzaingo",
-            "athletes": 1
+            "athletes": 1,
+            "competitionIds": [
+              "2026-federal"
+            ]
           }
         ]
       }
@@ -313,74 +364,6 @@
             "bodyWeightKg": 87.38,
             "totalKg": 277,
             "score": 342.28,
-            "competitionId": "2026-federal"
-          }
-        ]
-      }
-    },
-    {
-      "id": "gamx_f",
-      "headline": "El mejor puntaje de cada atleta según su total y su peso corporal.",
-      "value": 898.38,
-      "unit": "gamx",
-      "scope": "weighed",
-      "context": {
-        "edition": "Senior",
-        "sourceUrl": "https://osf.io/download/96hav/",
-        "podium": [
-          {
-            "name": "Paola Marsicano",
-            "bodyWeightKg": 68.48,
-            "totalKg": 190,
-            "score": 898.38,
-            "competitionId": "2026-nacional"
-          },
-          {
-            "name": "Emilia Sarraute",
-            "bodyWeightKg": 76.05,
-            "totalKg": 194,
-            "score": 877.24,
-            "competitionId": "2026-nacional"
-          },
-          {
-            "name": "Agustina Vidal",
-            "bodyWeightKg": 52.59,
-            "totalKg": 154,
-            "score": 866.01,
-            "competitionId": "2026-nacional"
-          }
-        ]
-      }
-    },
-    {
-      "id": "gamx_m",
-      "headline": "El mejor puntaje de cada atleta según su total y su peso corporal.",
-      "value": 883.38,
-      "unit": "gamx",
-      "scope": "weighed",
-      "context": {
-        "edition": "Senior",
-        "sourceUrl": "https://osf.io/download/96hav/",
-        "podium": [
-          {
-            "name": "Bruno Hortiguera",
-            "bodyWeightKg": 64.8,
-            "totalKg": 261,
-            "score": 883.38,
-            "competitionId": "2026-federal"
-          },
-          {
-            "name": "Lucas Olivera",
-            "bodyWeightKg": 73.89,
-            "totalKg": 260,
-            "score": 829.66,
-            "competitionId": "2026-federal"
-          },
-          {
-            "name": "Nicolas Pisano",
-            "bodyWeightKg": 87.38,
-            "totalKg": 277,
-            "score": 824.49,
             "competitionId": "2026-federal"
           }
         ]

@@ -1,8 +1,32 @@
 import unittest
-from generate_progress import generate, sinclair
+from generate_progress import generate, sinclair, update_clubs, update_participation
 
 
 class ProgressTests(unittest.TestCase):
+    def test_unique_season_participation(self):
+        report = {"scopes": {"season": ["a", "b"]}, "stats": [{"id": "athletes", "value": 2}]}
+        row = dict(country="UY", year=2026, meet="a", athlete=1, sex="F")
+        rows = [row, dict(row, meet="b"), dict(row, athlete=2, sex="M"),
+                dict(row, athlete=3, year=2025), dict(row, athlete=4, meet="other")]
+        for _ in range(2):
+            update_participation(report, rows)
+        self.assertEqual(len(report["stats"]), 2)
+        self.assertEqual(report["stats"][1]["context"], {"women": 1, "men": 1})
+        with self.assertRaises(ValueError):
+            update_participation(report, rows + [dict(row, sex="M")])
+
+    def test_only_2026_season_clubs(self):
+        report = {"scopes": {"season": ["a", "b"]}, "stats": [{"id": "clubs"}]}
+        row = dict(country="UY", year=2026, meet="a", athlete=1, club_id=10, club="A")
+        update_clubs(report, [row, row, dict(row, meet="b"), dict(row, athlete=2),
+                              dict(row, year=2025, club_id=11, club="Old"),
+                              dict(row, country="AR", club_id=12, club="Foreign"),
+                              dict(row, meet="other", club_id=13, club="Other")])
+        chart = report["stats"][0]
+        self.assertEqual(chart["value"], 1)
+        self.assertEqual(chart["context"]["clubs"], [
+            dict(name="A", athletes=2, competitionIds=["a", "b"])])
+
     def test_selection_and_ranking(self):
         rows = []
         def result(name, year, total, sex="M", weight=210, country="UY"):
