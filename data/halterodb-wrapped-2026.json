@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "subject": "HalteroDB",
   "year": 2026,
   "source": "PostgreSQL de HalteroDB",
@@ -10,101 +10,144 @@
   "stats": [
     {
       "id": "athletes",
-      "headline": "Son personas distintas con resultados en HalteroDB. Ya descontamos 232 perfiles que parecen repetidos.",
-      "value": 2364,
       "unit": "athletes",
       "scope": "allTime",
+      "headline": "Atletas de 4 países con su historia en HalteroDB.",
+      "value": 2364,
       "context": {
         "profiles": 2596,
-        "repeated": 232
+        "repeated": 232,
+        "activeThisYear": 1074
+      }
+    },
+    {
+      "id": "countries",
+      "unit": "countries",
+      "scope": "both",
+      "periods": {
+        "year": {
+          "headline": "Chile, Argentina, Brasil y Uruguay, en la tarima de 2026.",
+          "value": 4,
+          "context": {
+            "chart": "4 países",
+            "groups": [
+              {
+                "name": "Chile",
+                "count": 520
+              },
+              {
+                "name": "Argentina",
+                "count": 268
+              },
+              {
+                "name": "Brasil",
+                "count": 192
+              },
+              {
+                "name": "Uruguay",
+                "count": 94
+              }
+            ]
+          }
+        },
+        "allTime": {
+          "headline": "Chile, Uruguay, Argentina y Brasil, juntos en un mismo lugar.",
+          "value": 4,
+          "context": {
+            "chart": "4 países",
+            "groups": [
+              {
+                "name": "Chile",
+                "count": 1564
+              },
+              {
+                "name": "Uruguay",
+                "count": 340
+              },
+              {
+                "name": "Argentina",
+                "count": 268
+              },
+              {
+                "name": "Brasil",
+                "count": 192
+              }
+            ]
+          }
+        }
       }
     },
     {
       "id": "participation",
-      "headline": "Todos los atletas de la base.",
-      "value": 2364,
       "unit": "athletes",
-      "scope": "allTime",
-      "context": {
-        "women": 1005,
-        "men": 1359,
-        "unknown": 0
-      }
-    },
-    {
-      "id": "competitions",
-      "headline": "Competencias de 2026 con resultados",
-      "value": 18,
-      "unit": "competitions",
-      "scope": "year",
-      "context": {
-        "records": 19,
-        "groups": [
-          {
-            "name": "Chile",
-            "count": 8
-          },
-          {
-            "name": "Internacionales",
-            "count": 4
-          },
-          {
-            "name": "Uruguay",
-            "count": 3
-          },
-          {
-            "name": "Brasil",
-            "count": 2
-          },
-          {
-            "name": "Argentina",
-            "count": 1
+      "scope": "both",
+      "periods": {
+        "year": {
+          "headline": "Mujeres y hombres que compitieron en 2026.",
+          "value": 1074,
+          "context": {
+            "women": 502,
+            "men": 572,
+            "unknown": 0
           }
-        ]
+        },
+        "allTime": {
+          "headline": "Mujeres y hombres que hacen la historia de este deporte.",
+          "value": 2364,
+          "context": {
+            "women": 1005,
+            "men": 1359,
+            "unknown": 0
+          }
+        }
       }
     },
     {
-      "id": "active",
-      "headline": "Compitieron al menos una vez en 2026. Son el 45,4 % de los atletas de la base.",
-      "value": 1074,
+      "id": "ages",
       "unit": "athletes",
       "scope": "year",
-      "context": {}
-    },
-    {
-      "id": "countries",
-      "headline": "Atletas por país",
-      "value": 4,
-      "unit": "countries",
-      "scope": "allTime",
+      "headline": "Atletas de 10 a 79 años compitieron en 2026.",
+      "value": 1073,
       "context": {
+        "chart": "Grupos de edad en 2026",
+        "unknown": 1,
         "groups": [
           {
-            "name": "Chile",
-            "count": 1564
+            "name": "Sub-15",
+            "range": "hasta 15",
+            "count": 100
           },
           {
-            "name": "Uruguay",
-            "count": 340
+            "name": "Sub-17",
+            "range": "16–17",
+            "count": 167
           },
           {
-            "name": "Argentina",
-            "count": 268
+            "name": "Juvenil",
+            "range": "18–20",
+            "count": 162
           },
           {
-            "name": "Brasil",
-            "count": 192
+            "name": "Adulto",
+            "range": "21–34",
+            "count": 463
+          },
+          {
+            "name": "Máster",
+            "range": "35+",
+            "count": 181
           }
         ]
       }
     },
     {
       "id": "clubs",
-      "headline": "Clubes y asociaciones con resultados en 2026",
-      "value": 167,
       "unit": "clubs",
       "scope": "year",
+      "headline": "Los equipos detrás de los levantamientos de 2026.",
+      "value": 167,
       "context": {
+        "chart": "Clubes y asociaciones con resultados en 2026",
         "publishedNames": 193,
         "groups": [
           {
@@ -127,35 +170,484 @@
       }
     },
     {
+      "id": "competitions",
+      "unit": "competitions",
+      "scope": "both",
+      "periods": {
+        "year": {
+          "headline": "Torneos nacionales e internacionales que marcaron el año.",
+          "value": 18,
+          "context": {
+            "chart": "Competencias de 2026",
+            "records": 19,
+            "groups": [
+              {
+                "name": "Chile",
+                "count": 8
+              },
+              {
+                "name": "Internacionales",
+                "count": 4
+              },
+              {
+                "name": "Uruguay",
+                "count": 3
+              },
+              {
+                "name": "Brasil",
+                "count": 2
+              },
+              {
+                "name": "Argentina",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "allTime": {
+          "headline": "Torneos nacionales e internacionales de 1986 a 2026.",
+          "value": 133,
+          "context": {
+            "chart": "Competencias desde 1986",
+            "records": 153,
+            "groups": [
+              {
+                "name": "Internacionales",
+                "count": 58
+              },
+              {
+                "name": "Chile",
+                "count": 48
+              },
+              {
+                "name": "Uruguay",
+                "count": 24
+              },
+              {
+                "name": "Brasil",
+                "count": 2
+              },
+              {
+                "name": "Argentina",
+                "count": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "results",
-      "headline": "Son los registros de atletas en competencias que guarda la base. 1.368 corresponden a 2026.",
-      "value": 5950,
       "unit": "results",
-      "scope": "allTime",
-      "context": {
-        "currentYear": 1368
+      "scope": "both",
+      "periods": {
+        "year": {
+          "headline": "Resultados de 2026 para volver a encontrarlos cuando quieras.",
+          "value": 1368,
+          "context": {}
+        },
+        "allTime": {
+          "headline": "Resultados guardados para volver a encontrarlos cuando quieras.",
+          "value": 5950,
+          "context": {}
+        }
       }
     },
     {
       "id": "attempts",
-      "headline": "Tenemos el detalle de cada uno: 15.644 válidos y 8.617 fallidos.",
-      "value": 24261,
       "unit": "attempts",
-      "scope": "allTime",
-      "context": {
-        "made": 15644,
-        "missed": 8617
+      "scope": "both",
+      "periods": {
+        "year": {
+          "headline": "4.456 válidos y 2.748 fallidos: cada intento cuenta.",
+          "value": 7204,
+          "context": {
+            "made": 4456,
+            "missed": 2748
+          }
+        },
+        "allTime": {
+          "headline": "15.634 válidos y 8.615 fallidos: cada intento cuenta.",
+          "value": 24249,
+          "context": {
+            "made": 15634,
+            "missed": 8615
+          }
+        }
       }
     },
     {
-      "id": "history",
-      "headline": "Nuestro resultado más antiguo es de 1986 y los más recientes, de 2026.",
-      "value": 40,
-      "unit": "years",
-      "scope": "allTime",
+      "id": "kilos",
+      "unit": "kg",
+      "scope": "both",
+      "periods": {
+        "year": {
+          "headline": "Como levantar más de 60 elefantes africanos de 6 toneladas.",
+          "value": 377473,
+          "context": {
+            "elephants": 60,
+            "elephantKg": 6000
+          }
+        },
+        "allTime": {
+          "headline": "Como levantar más de 190 elefantes africanos de 6 toneladas.",
+          "value": 1164240,
+          "context": {
+            "elephants": 190,
+            "elephantKg": 6000
+          }
+        }
+      }
+    },
+    {
+      "id": "compare",
+      "unit": "athletes",
+      "scope": "year",
+      "headline": "Escribe tus mejores marcas y descubre a cuántos atletas de 2026 superarías.",
+      "value": 998,
       "context": {
-        "firstYear": 1986,
-        "yearsWithResults": 14
+        "totals": {
+          "F": {
+            "43": 1,
+            "53": 1,
+            "56": 1,
+            "57": 1,
+            "61": 2,
+            "62": 2,
+            "64": 1,
+            "65": 1,
+            "66": 3,
+            "67": 1,
+            "70": 2,
+            "73": 4,
+            "75": 2,
+            "77": 2,
+            "78": 1,
+            "79": 1,
+            "80": 3,
+            "82": 2,
+            "83": 1,
+            "85": 6,
+            "86": 2,
+            "88": 3,
+            "89": 1,
+            "90": 2,
+            "91": 3,
+            "92": 2,
+            "93": 2,
+            "94": 3,
+            "95": 4,
+            "96": 2,
+            "97": 3,
+            "98": 6,
+            "99": 2,
+            "100": 3,
+            "101": 4,
+            "102": 1,
+            "103": 4,
+            "104": 5,
+            "105": 2,
+            "106": 7,
+            "107": 1,
+            "108": 4,
+            "109": 3,
+            "110": 4,
+            "111": 9,
+            "112": 5,
+            "113": 12,
+            "114": 2,
+            "115": 4,
+            "117": 2,
+            "118": 7,
+            "119": 4,
+            "120": 7,
+            "121": 4,
+            "122": 9,
+            "123": 6,
+            "124": 3,
+            "125": 8,
+            "126": 3,
+            "127": 8,
+            "128": 9,
+            "129": 4,
+            "130": 6,
+            "131": 7,
+            "132": 1,
+            "133": 4,
+            "134": 3,
+            "135": 2,
+            "136": 4,
+            "137": 5,
+            "138": 5,
+            "139": 2,
+            "140": 5,
+            "141": 5,
+            "142": 4,
+            "143": 2,
+            "144": 4,
+            "145": 5,
+            "146": 8,
+            "147": 3,
+            "148": 11,
+            "149": 6,
+            "150": 6,
+            "151": 2,
+            "152": 11,
+            "153": 5,
+            "154": 5,
+            "155": 6,
+            "156": 7,
+            "157": 1,
+            "158": 7,
+            "159": 3,
+            "160": 3,
+            "161": 4,
+            "162": 3,
+            "163": 1,
+            "165": 3,
+            "166": 2,
+            "167": 4,
+            "168": 4,
+            "169": 2,
+            "170": 1,
+            "171": 2,
+            "172": 2,
+            "173": 4,
+            "174": 2,
+            "175": 3,
+            "176": 2,
+            "177": 1,
+            "178": 6,
+            "179": 4,
+            "180": 4,
+            "181": 3,
+            "182": 2,
+            "183": 3,
+            "184": 3,
+            "185": 4,
+            "186": 2,
+            "188": 1,
+            "190": 3,
+            "191": 2,
+            "195": 1,
+            "196": 1,
+            "197": 1,
+            "199": 1,
+            "201": 2,
+            "203": 2,
+            "206": 1,
+            "207": 1,
+            "208": 1,
+            "209": 1,
+            "210": 1,
+            "213": 1,
+            "215": 1,
+            "217": 2,
+            "220": 1,
+            "221": 1,
+            "224": 1,
+            "232": 1,
+            "235": 1,
+            "240": 1,
+            "258": 1
+          },
+          "M": {
+            "54": 1,
+            "58": 1,
+            "66": 1,
+            "75": 1,
+            "80": 1,
+            "85": 1,
+            "86": 1,
+            "90": 1,
+            "92": 1,
+            "96": 2,
+            "100": 1,
+            "105": 1,
+            "109": 1,
+            "110": 1,
+            "111": 2,
+            "114": 2,
+            "115": 1,
+            "116": 1,
+            "117": 4,
+            "120": 4,
+            "122": 1,
+            "125": 3,
+            "126": 3,
+            "128": 2,
+            "130": 2,
+            "131": 1,
+            "132": 1,
+            "135": 2,
+            "136": 6,
+            "137": 2,
+            "139": 1,
+            "140": 2,
+            "141": 1,
+            "142": 2,
+            "143": 1,
+            "144": 1,
+            "145": 3,
+            "146": 3,
+            "148": 3,
+            "149": 1,
+            "150": 1,
+            "151": 3,
+            "152": 2,
+            "153": 1,
+            "154": 2,
+            "155": 9,
+            "156": 2,
+            "158": 2,
+            "159": 2,
+            "160": 4,
+            "161": 2,
+            "162": 3,
+            "163": 1,
+            "164": 3,
+            "165": 2,
+            "167": 1,
+            "168": 5,
+            "169": 2,
+            "170": 1,
+            "171": 2,
+            "172": 2,
+            "173": 1,
+            "174": 2,
+            "175": 2,
+            "176": 10,
+            "177": 1,
+            "178": 2,
+            "179": 1,
+            "180": 4,
+            "181": 1,
+            "182": 7,
+            "183": 3,
+            "185": 5,
+            "186": 3,
+            "187": 4,
+            "188": 3,
+            "189": 3,
+            "190": 6,
+            "191": 4,
+            "192": 4,
+            "193": 4,
+            "194": 1,
+            "195": 4,
+            "196": 2,
+            "197": 2,
+            "198": 4,
+            "200": 12,
+            "201": 1,
+            "202": 4,
+            "203": 2,
+            "204": 2,
+            "205": 7,
+            "206": 5,
+            "207": 4,
+            "208": 1,
+            "209": 1,
+            "210": 5,
+            "211": 3,
+            "212": 5,
+            "213": 7,
+            "214": 4,
+            "215": 6,
+            "216": 4,
+            "217": 1,
+            "218": 3,
+            "219": 1,
+            "220": 9,
+            "221": 6,
+            "222": 4,
+            "223": 1,
+            "224": 1,
+            "225": 5,
+            "226": 4,
+            "227": 1,
+            "228": 3,
+            "229": 2,
+            "230": 7,
+            "231": 2,
+            "232": 9,
+            "233": 4,
+            "234": 2,
+            "235": 7,
+            "236": 4,
+            "237": 5,
+            "238": 7,
+            "239": 4,
+            "240": 5,
+            "241": 7,
+            "242": 3,
+            "243": 1,
+            "244": 3,
+            "245": 6,
+            "246": 4,
+            "247": 6,
+            "248": 1,
+            "249": 1,
+            "250": 3,
+            "251": 3,
+            "252": 2,
+            "253": 2,
+            "254": 1,
+            "255": 7,
+            "256": 3,
+            "257": 4,
+            "258": 1,
+            "260": 4,
+            "261": 2,
+            "262": 2,
+            "263": 1,
+            "264": 1,
+            "265": 4,
+            "266": 3,
+            "267": 4,
+            "268": 5,
+            "270": 7,
+            "271": 1,
+            "272": 3,
+            "273": 1,
+            "275": 1,
+            "276": 3,
+            "277": 2,
+            "278": 2,
+            "279": 2,
+            "280": 3,
+            "282": 5,
+            "283": 2,
+            "284": 2,
+            "285": 4,
+            "286": 2,
+            "287": 2,
+            "288": 1,
+            "290": 1,
+            "295": 1,
+            "297": 1,
+            "299": 1,
+            "301": 1,
+            "302": 2,
+            "303": 2,
+            "305": 2,
+            "306": 2,
+            "307": 1,
+            "308": 1,
+            "310": 3,
+            "315": 1,
+            "319": 1,
+            "320": 2,
+            "328": 1,
+            "331": 1,
+            "338": 1,
+            "340": 1,
+            "355": 1,
+            "360": 1,
+            "370": 1,
+            "374": 1
+          }
+        }
       }
     }
   ]

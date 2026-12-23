@@ -66,7 +66,7 @@ aside{margin-top:6px}
 aside [role=status]{font-size:12px}
 @media(max-width:410px){aside button{font-size:12px;padding:0 9px}}
 .cover{justify-content:flex-end;padding-bottom:10cqw}
-.cover .brand{position:absolute;top:-6cqw;left:6%;width:88%;margin:0;filter:drop-shadow(0 2cqw 3cqw #08041899)}
+.cover .brand{position:absolute;top:18cqw;left:18cqw;width:64cqw;margin:0;border-radius:4cqw;box-shadow:0 2cqw 6cqw #08041899}
 .cover h1{margin:0;text-transform:none;font-size:16cqw;line-height:1.08;letter-spacing:-.035em}
 .cover h1 span{display:block;margin-top:5cqw;font-size:9cqw;letter-spacing:0;color:#d5ff71}
 .thanks h1{font-size:15cqw;text-transform:none}
@@ -96,10 +96,9 @@ nav button:focus-visible:after{background:white}
 }
 .track article:last-child{margin-bottom:0}
 body:has(#welcome){overflow:hidden}
-#welcome{position:fixed;inset:0;z-index:10;background:#000;overflow:auto;display:flex;text-align:center}
-#welcome>div{width:100%;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px 20px;background:radial-gradient(ellipse at 50% 35%,#201434 0%,#09080f 48%,#000 85%)}
-#welcome img{width:clamp(126px,23vmin,200px);margin:-30px 0 -20px}
-#welcome span{font-size:12px;font-weight:800;letter-spacing:.18em;color:#d5ff71;text-transform:uppercase}
+#welcome{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 34%,#39205c,transparent 65%),#09090d;overflow:auto;display:flex;text-align:center}
+#welcome>div{width:100%;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px 20px}
+#welcome img{width:clamp(114px,18vmin,168px);margin:0 0 10px;border-radius:12px;box-shadow:0 8px 28px #0009}
 #welcome h1{font-size:clamp(38px,8vmin,78px);line-height:1.07;text-transform:none;letter-spacing:-.045em;word-spacing:normal;margin:22px 0}
 #welcome p{font-size:clamp(15px,2.2vmin,19px);font-weight:500;line-height:1.5;color:#d1cadc;max-width:34ch;margin:0 0 32px}
 #begin{display:flex;align-items:center;justify-content:center;gap:18px;width:auto;height:56px;flex:none;border:none;border-radius:32px;background:#d5ff71;color:#100c20;padding:0 34px;font-size:18px;font-weight:800}
@@ -179,8 +178,7 @@ try{
 <audio id="music" src="audio/neon-nostalgia.mp3" preload="metadata" loop></audio>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
  <div>
-  <img src="images/halterodb-wrapped.png" alt="HalteroDB">
-  <span>Uruguay · 2026</span>
+  <img src="flags/uy.svg" alt="Bandera de Uruguay">
   <h1 id="welcome-title">halterodb<br>wrapped</h1>
   <p>Reviví el año del levantamiento de pesas uruguayo, torneo a torneo.</p>
   <button id="begin" disabled>Empezar <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
@@ -578,7 +576,7 @@ function start({country,year,source,stats,scopes,recordSourceUrl,progress}){
   card.querySelector('h1').textContent=labels[stat.id]
   if(stat.id==='cover'){
    card.classList.add('cover')
-   card.innerHTML='<img class="brand" src="images/halterodb-wrapped.png" alt=""><h1>halterodb<br>wrapped: <span>Uruguay 2026</span></h1>'
+   card.innerHTML='<img class="brand" src="flags/uy.svg" alt="Bandera de Uruguay"><h1>halterodb<br>wrapped: <span>Uruguay 2026</span></h1>'
   }else if(stat.id==='thanks'){
    card.classList.add('thanks')
    card.querySelector('strong').remove()

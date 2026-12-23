@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <base href="/">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
 <title>HalteroDB en cifras 2026</title>
 <style>
 *{box-sizing:border-box}
@@ -85,8 +85,8 @@ nav button:focus-visible:after{background:white}
 }
 .track article:last-child{margin-bottom:0}
 body:has(#welcome){overflow:hidden}
-#welcome{position:fixed;inset:0;z-index:10;background:#000;overflow:auto;display:flex;text-align:center}
-#welcome>div{width:100%;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px 20px;background:radial-gradient(ellipse at 50% 35%,#201434 0%,#09080f 48%,#000 85%)}
+#welcome{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 34%,#39205c,transparent 65%),#09090d;overflow:auto;display:flex;text-align:center}
+#welcome>div{width:100%;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px 20px}
 #welcome img{width:clamp(126px,23vmin,200px);margin:-30px 0 -20px}
 #welcome span{font-size:12px;font-weight:800;letter-spacing:.18em;color:#d5ff71;text-transform:uppercase}
 #welcome h1{font-size:clamp(38px,8vmin,78px);line-height:1.07;text-transform:none;letter-spacing:-.045em;word-spacing:normal;margin:22px 0}
@@ -110,6 +110,36 @@ body:has(#welcome){overflow:hidden}
  header #datos{font-size:10px}
  main{--size:min(86vw,calc((100dvh - 245px)/1.35),440px)}
 }
+.now{margin-top:5cqw;padding-top:4cqw;border-top:1px solid #ffffff40}
+.now b{display:block;font-size:15cqw;font-weight:800;line-height:1.1;letter-spacing:-.05em;color:#d5ff71}
+.now small{display:block}
+.meta:has(.toggle) .period{display:none}
+.meta .toggle{display:flex;flex:none;margin:-9px 0;padding:3px;border-radius:20px;background:#0a0614b8;border:1px solid #ffffff38;cursor:default}
+.toggle button{position:relative;width:auto;height:28px;padding:0 11px;border:0;border-radius:16px;font-size:12px;font-weight:800;letter-spacing:0;color:#fff}
+.toggle button:after{content:"";position:absolute;inset:-9px 0}
+.toggle button:hover{background:#ffffff26}
+.toggle [aria-pressed=true],.toggle [aria-pressed=true]:hover{background:#d5ff71;color:#100c20}
+.toggle button:focus-visible{outline:2px solid white;outline-offset:2px}
+.toggle button:not([aria-pressed=true]):focus-visible{background:#ffffff26;color:#fff}
+.fields{display:flex;gap:3cqw;cursor:default}
+.fields label{flex:1;min-width:0;font-size:3.6cqw;font-weight:800;color:#d5ff71}
+.fields span{display:flex;align-items:baseline;gap:1.5cqw;margin-top:1.2cqw;padding:0 3cqw;border:1px solid #ffffff45;border-radius:3.5cqw;background:#0a0614c4;color:#d6cfe6}
+.fields span:focus-within{border-color:#d5ff71;box-shadow:0 0 0 1px #d5ff71}
+.fields span:has([aria-invalid=true]){border-color:#ff8d8d}
+.fields input{width:100%;min-width:0;min-height:48px;padding:0;border:0;outline:0;background:none;color:#fff;font:800 max(16px,8cqw) Manrope,sans-serif;letter-spacing:-.04em;user-select:text;-webkit-user-select:text}
+.fields input::placeholder{color:#ffffff50}
+.compare .toggle{width:max-content;margin:0 0 4cqw;padding:3px;display:flex;border-radius:20px;background:#0a0614b8;border:1px solid #ffffff38;cursor:default}
+.compare strong{margin-top:4cqw;font-size:19cqw}
+.compare .toggle button{padding:0 min(11px,3.3cqw);font-size:min(12px,3.9cqw)}
+.compare p{min-height:3.36em;margin:3cqw 0 2cqw}
+.compare .scale{height:2.6cqw;border-radius:1.3cqw;background:#ffffff26;overflow:hidden}
+.compare .scale i{display:block;height:100%;border-radius:1.3cqw;background:#d5ff71}
+.compare .private{display:block;margin-top:3cqw;color:#d6cfe6;text-transform:none;letter-spacing:0;font-size:3.2cqw}
+.compare .entered{font-size:4.6cqw;font-weight:800;color:#d5ff71}
+.fields~.entered{display:none}
+@media(prefers-reduced-motion:no-preference){.compare .scale i{transition:width .35s ease-out}}
+strong.longest{font-size:15.5cqw}
+.club-chart em{font-size:.76em;font-style:normal;font-weight:600;letter-spacing:0;white-space:nowrap;color:#d6cfe6}
 .participation{background:#100c20ed;padding:5cqw;border-radius:5cqw}
 .participation .split{display:flex;justify-content:space-between}
 .participation .split>div{font-size:4cqw;font-weight:800;color:#d5ff71}
@@ -118,7 +148,9 @@ body:has(#welcome){overflow:hidden}
 .participation .bar{display:flex;gap:1cqw;margin:4cqw 0;height:6cqw;border-radius:3cqw;overflow:hidden}
 .participation .bar i{background:#d5ff71}
 .participation .bar i+i{background:#85eaff}
-.participation small{display:block;color:#eee;font-size:3.4cqw;line-height:1.4;text-transform:none;letter-spacing:0}
+.club-card>div:last-child small{margin-top:3cqw}
+.now+p{margin:4cqw 0 0}
+.participation small,.club-card>div:last-child small{display:block;color:#eee;font-size:3.4cqw;line-height:1.4;text-transform:none;letter-spacing:0}
 .club-card h1{font-size:11cqw;letter-spacing:-.04em;margin:4cqw 0 2cqw}
 .club-card>div:last-child{background:#100c20eb;border-radius:4cqw;padding:4cqw}
 .club-card h2{font-size:4.3cqw;margin:0 0 3cqw;color:#d5ff71}
@@ -147,7 +179,7 @@ try{
  }
 }catch{}
 </script>
-<audio id="music" src="audio/neon-nostalgia.mp3" preload="metadata" loop></audio>
+<audio id="music" src="audio/hypnotic-bass-loop.mp3" preload="metadata" loop></audio>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
  <div>
   <img src="images/halterodb-wrapped.png" alt="HalteroDB">
@@ -408,6 +440,7 @@ async function cardPNG(copy,frame,font){
  const logo=copy.querySelector('.brand')
  if(logo)logo.src=await exportAsset(logo.src)
  copy.querySelector('.home')?.remove()
+ for(const control of copy.querySelectorAll('.toggle,.fields,.private'))control.remove()
  const layout=document.createElement('div')
  layout.className='track'
  layout.style.cssText='--size:1080px;font-family:Manrope,sans-serif;color:white'
@@ -424,19 +457,25 @@ async function cardPNG(copy,frame,font){
  output.getContext('2d').drawImage(image,0,0)
  return new Promise((resolve,reject)=>output.toBlob(blob=>blob?resolve(blob):reject(Error('PNG'))))
 }
-const labels={cover:'halterodb wrapped: 2026',athletes:'Atletas en HalteroDB',participation:'Mujeres y hombres',competitions:'Competencias en 2026',active:'En la tarima en 2026',countries:'Países',clubs:'Clubes en 2026',results:'Resultados',attempts:'Intento por intento',history:'Años de historia',thanks:'¡Gracias!'}
+const labels={cover:'halterodb wrapped: 2026',athletes:'Atletas en HalteroDB',participation:'Mujeres y hombres',competitions:'Competencias',countries:'Atletas por país',clubs:'Clubes en 2026',results:'Resultados',attempts:'Intentos registrados',kilos:'Kilos levantados',compare:'¿Dónde estarías tú?',ages:'Atletas por edad',thanks:'¡Gracias!'}
 const deck=document.querySelector('section'),nav=document.querySelector('nav')
 // Same thousands separator as the other Wrapped pages.
 const locale='es-CL'
 function start({subject,year,source,stats,scopes}){
- const unidades={athletes:'atletas',competitions:'competencias',countries:'países',clubs:'clubes',results:'resultados',attempts:'intentos',years:'años'}
+ const unidades={athletes:'atletas',competitions:'competencias',countries:'países',clubs:'clubes',results:'resultados',attempts:'intentos',kg:'kg'}
+ const periods={year:String(year),allTime:'Histórico'}
+ const fila=s=>({
+  descripción:s.headline,valor:s.value,
+  ['en '+year]:s.context.activeThisYear,
+  mujeres:s.context.women,hombres:s.context.men,
+  desglose:s.context.groups?.map(g=>({nombre:g.name,edades:g.range,cantidad:g.count})),
+  válidos:s.context.made,fallidos:s.context.missed
+ })
  const datos={
   sitio:subject,año:year,fuente:source,
-  estadísticas:stats.map(s=>({
-   título:labels[s.id],descripción:s.headline,valor:s.value,unidad:unidades[s.unit],alcance:scopes[s.scope],
-   mujeres:s.context.women,hombres:s.context.men,
-   desglose:s.context.groups?.map(g=>({nombre:g.name,cantidad:g.count})),
-   válidos:s.context.made,fallidos:s.context.missed
+  estadísticas:stats.filter(s=>!s.context?.totals).map(s=>({
+   título:labels[s.id],unidad:unidades[s.unit],
+   ...(s.periods?{períodos:Object.entries(s.periods).map(([key,data])=>({alcance:scopes[key],...fila(data)}))}:{alcance:scopes[s.scope],...fila(s)})
   }))
  }
  const enlace=document.querySelector('#datos')
@@ -450,12 +489,167 @@ function start({subject,year,source,stats,scopes}){
  const track=document.createElement('div')
  track.className='track'
  deck.append(track)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let period='year'
+ const toggles=[]
+ function fill(card,stat){
+  const data=stat.periods?.[period]??stat
+  const {context}=data
+  const heading=card.querySelector('h1')
+  const old=card.lastElementChild
+  const body=document.createElement('div')
+  if(stat.periods)card.querySelector('.period').textContent=' / '+(period==='year'?year:scopes.allTime)
+  if(stat.id==='participation'){
+   body.className='participation'
+   const split=document.createElement('div')
+   split.className='split'
+   const bar=document.createElement('div')
+   bar.className='bar'
+   bar.setAttribute('aria-hidden','true')
+   const percent=new Intl.NumberFormat(locale,{style:'percent',maximumFractionDigits:1})
+   for(const [label,n] of [['Mujeres',context.women],['Hombres',context.men]]){
+    const item=document.createElement('div')
+    const count=document.createElement('b')
+    count.textContent=n.toLocaleString(locale)
+    item.append(label,count,percent.format(n/data.value))
+    split.append(item)
+    const segment=document.createElement('i')
+    segment.style.flex=n+' 1 0'
+    bar.append(segment)
+   }
+   const note=document.createElement('small')
+   note.textContent=data.headline
+   body.append(split,bar,note)
+  }else if(context.totals){
+   compare(body,data)
+  }else if(context.groups){
+   card.classList.add('club-card')
+   if(stat.id==='clubs')heading.textContent=data.value+' '+unidades[stat.unit]+' en '+year
+   if(stat.id==='competitions')heading.textContent=data.value+' '+unidades[stat.unit]
+   const chart=document.createElement('ol')
+   chart.className='club-chart'
+   chart.setAttribute('aria-label',context.chart)
+   const max=Math.max(...context.groups.map(g=>g.count))
+   for(const group of context.groups){
+    const row=document.createElement('li')
+    row.innerHTML='<span></span><div aria-hidden="true"><i></i></div><b></b>'
+    row.firstChild.textContent=group.name
+    if(group.range){
+     const range=document.createElement('em')
+     range.textContent=' '+group.range
+     row.firstChild.append(range)
+    }
+    row.querySelector('i').style.width=(100*group.count/max)+'%'
+    row.lastChild.textContent=group.count.toLocaleString(locale)
+    chart.append(row)
+   }
+   const title=document.createElement('h2')
+   title.textContent=context.chart
+   const note=document.createElement('small')
+   note.textContent=data.headline
+   body.append(title,chart,note)
+  }else{
+   body.innerHTML='<strong></strong><p></p>'
+   const [value,text]=body.children
+   value.textContent=data.value.toLocaleString(locale)
+   if(value.textContent.length>4)value.className='long'
+   if(value.textContent.length>8)value.className='long longest'
+   if(stat.unit==='kg'){
+    const unit=document.createElement('em')
+    unit.textContent=' '+unidades[stat.unit]
+    value.append(unit)
+   }
+   text.textContent=data.headline
+   if(!stat.periods){
+    const scope=document.createElement('small')
+    scope.textContent=scopes[stat.scope]
+    body.append(scope)
+   }
+   if(context.activeThisYear){
+    const now=document.createElement('div')
+    now.className='now'
+    now.innerHTML='<b></b><small></small>'
+    now.firstChild.textContent=context.activeThisYear.toLocaleString(locale)
+    now.lastChild.textContent='En '+year
+    body.append(now,text)
+   }
+  }
+  old.replaceWith(body)
+  return [heading,body]
+ }
+ // Places the visitor's total among the best totals of the year. What they type stays on this page.
+ function compare(body,data){
+  body.className='compare'
+  body.innerHTML='<div class="toggle" role="group" aria-label="Comparar con"></div><div class="fields"><label>Arranque<span><input id="arranque"> kg</span></label><label>Envión<span><input id="envion"> kg</span></label></div><div class="entered"></div><div aria-live="polite"><strong></strong><p></p></div><div class="scale" aria-hidden="true"><i></i></div><small class="private">Lo que escribes no se guarda.</small>'
+  const inputs=[...body.querySelectorAll('input')]
+  const [value,text]=body.querySelector('[aria-live]').children
+  const {totals}=data.context
+  const groups={F:['Mujeres','las mujeres'],M:['Hombres','los hombres']}
+  let group='F'
+  const buttons=Object.entries(groups).map(([key,[label]])=>{
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent=label
+   button.setAttribute('aria-pressed',key===group)
+   button.onclick=()=>{
+    group=key
+    for(const other of buttons)other.setAttribute('aria-pressed',other===button)
+    show()
+   }
+   return button
+  })
+  body.querySelector('.toggle').append(...buttons)
+  const kg=n=>n.toLocaleString(locale)+' kg'
+  function show(){
+   const marks=inputs.map(input=>/^\d+([.,]\d*)?$/.test(input.value.trim())?Number(input.value.trim().replace(',','.')):NaN)
+   const typed=inputs.map(input=>input.value.trim()!=='')
+   const wrong=marks.map((n,i)=>typed[i]&&!(n>0&&n<=300))
+   inputs.forEach((input,i)=>input.setAttribute('aria-invalid',wrong[i]))
+   const ready=marks.every(n=>n>0&&n<=300)
+   body.classList.toggle('ready',ready)
+   body.querySelector('.entered').textContent=ready?'Arranque '+kg(marks[0])+' · Envión '+kg(marks[1]):''
+   if(!ready){
+    value.textContent='?%'
+    text.textContent=wrong.includes(true)?'Escribe cada marca en kilos, entre 1 y 300.':data.headline
+    body.querySelector('i').style.width=0
+    return
+   }
+   const total=marks[0]+marks[1]
+   let below=0,count=0
+   for(const [mark,n] of Object.entries(totals[group])){
+    count+=n
+    if(Number(mark)<total)below+=n
+   }
+   const share=100*below/count
+   value.textContent=!below?'¡Arriba!':share<1?'<1%':Math.floor(share)+'%'
+   body.querySelector('i').style.width=share+'%'
+   text.textContent=!below?'Todos empezamos por algún lado: tus '+kg(total)+' ya son un gran comienzo.':
+    below===count?'¡Tus '+kg(total)+' superan todos los totales de '+groups[group][1]+' en '+year+'!':
+    'de '+groups[group][1]+' con total en '+year+' quedarían detrás de tus '+kg(total)+'.'
+  }
+  for(const input of inputs){
+   Object.assign(input,{type:'text',inputMode:'decimal',maxLength:5,autocomplete:'off',placeholder:'0',oninput:show})
+   input.onkeydown=e=>{if(e.key==='Enter')input===inputs[0]?inputs[1].focus():input.blur()}
+  }
+  show()
+ }
+ function choose(value){
+  if(value===period)return
+  period=value
+  for(const {card,stat,buttons} of toggles){
+   for(const button of buttons)button.setAttribute('aria-pressed',button.value===period)
+   for(const element of fill(card,stat)){
+    if(!reduced.matches)element.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})
+   }
+  }
+ }
  const cards=slides.map((stat,i)=>{
   const card=document.createElement('article')
   card.dataset.slide=i
   card.innerHTML='<div><div class="meta"><span></span><span></span></div><h1></h1></div><div><strong></strong><p></p><small></small></div>'
-  card.querySelector('.meta span').textContent='HalteroDB / '+(scopes[stat.scope]||year)
-  card.querySelector('.meta span:last-child').textContent=String(i+1).padStart(2,'0')+' / '+count
+  card.querySelector('.meta span').innerHTML='HalteroDB<span class="period"></span>'
+  card.querySelector('.period').textContent=' / '+(stat.context?.activeThisYear?year:scopes[stat.scope]||year)
+  card.querySelector('.meta>span:last-child').textContent=String(i+1).padStart(2,'0')+' / '+count
   card.querySelector('h1').textContent=labels[stat.id]
   if(stat.id==='cover'){
    card.classList.add('cover')
@@ -473,58 +667,26 @@ function start({subject,year,source,stats,scopes}){
     move(-current())
    }
    card.querySelector('small').after(home)
-  }else if(stat.id==='participation'){
-   const panel=card.lastElementChild
-   panel.className='participation'
-   const split=document.createElement('div')
-   split.className='split'
-   const bar=document.createElement('div')
-   bar.className='bar'
-   bar.setAttribute('aria-hidden','true')
-   const percent=new Intl.NumberFormat(locale,{style:'percent',maximumFractionDigits:1})
-   for(const [label,n] of [['Mujeres',stat.context.women],['Hombres',stat.context.men]]){
-    const item=document.createElement('div')
-    const count=document.createElement('b')
-    count.textContent=n.toLocaleString(locale)
-    item.append(label,count,percent.format(n/stat.value))
-    split.append(item)
-    const segment=document.createElement('i')
-    segment.style.flex=n+' 1 0'
-    bar.append(segment)
-   }
-   const note=document.createElement('small')
-   note.textContent=stat.headline
-   panel.replaceChildren(split,bar,note)
-  }else if(stat.context.groups){
-   card.classList.add('club-card')
-   card.querySelector('h1').textContent=stat.value+' '+unidades[stat.unit]+(stat.scope==='year'?' en '+year:'')
-   const panel=card.lastElementChild
-   const chart=document.createElement('ol')
-   chart.className='club-chart'
-   chart.setAttribute('aria-label',stat.headline)
-   const max=Math.max(...stat.context.groups.map(g=>g.count))
-   for(const group of stat.context.groups){
-    const row=document.createElement('li')
-    row.innerHTML='<span></span><div aria-hidden="true"><i></i></div><b></b>'
-    row.firstChild.textContent=group.name
-    row.querySelector('i').style.width=(100*group.count/max)+'%'
-    row.lastChild.textContent=group.count.toLocaleString(locale)
-    chart.append(row)
-   }
-   const title=document.createElement('h2')
-   title.textContent=stat.headline
-   panel.replaceChildren(title,chart)
   }else{
-   const value=card.querySelector('strong')
-   value.textContent=stat.value.toLocaleString(locale)
-   if(value.textContent.length>4)value.className='long'
-   if(stat.unit==='years'){
-    const unit=document.createElement('em')
-    unit.textContent=' años'
-    value.append(unit)
+   if(stat.periods){
+    const toggle=document.createElement('div')
+    toggle.className='toggle'
+    toggle.setAttribute('role','group')
+    toggle.setAttribute('aria-label','Período')
+    const buttons=Object.entries(periods).map(([key,label])=>{
+     const button=document.createElement('button')
+     button.type='button'
+     button.value=key
+     button.textContent=label
+     button.setAttribute('aria-pressed',key===period)
+     button.onclick=()=>choose(key)
+     return button
+    })
+    toggle.append(...buttons)
+    card.querySelector('.meta>span:last-child').before(toggle)
+    toggles.push({card,stat,buttons})
    }
-   card.querySelector('p').textContent=stat.headline
-   card.querySelector('small').textContent=scopes[stat.scope]
+   fill(card,stat)
   }
   track.append(card)
   const dot=document.createElement('button')
@@ -552,7 +714,7 @@ function start({subject,year,source,stats,scopes}){
    const png=await cardPNG(copy,still,await exportAsset('fonts/manrope.ttf'))
    const download=document.createElement('a')
    download.href=URL.createObjectURL(png)
-   download.download='halterodb-'+year+'-'+String(index+1).padStart(2,'0')+'.png'
+   download.download='halterodb-'+year+'-'+String(index+1).padStart(2,'0')+(slides[index].periods&&period==='allTime'?'-historico':'')+'.png'
    download.click()
    setTimeout(()=>URL.revokeObjectURL(download.href),30000)
    status.textContent=''
@@ -563,7 +725,6 @@ function start({subject,year,source,stats,scopes}){
    save.disabled=false
   }
  }
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const prev=document.querySelector('#prev')
  const next=document.querySelector('#next')
  let active=-1,drag=null
@@ -586,12 +747,12 @@ function start({subject,year,source,stats,scopes}){
  prev.onclick=()=>move(-1)
  next.onclick=()=>move(1)
  document.addEventListener('keydown',e=>{
-  if(document.querySelector('#welcome')||e.altKey||e.ctrlKey||e.metaKey)return
+  if(document.querySelector('#welcome')||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input'))return
   const delta={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key]
   if(delta){e.preventDefault();move(delta)}
  })
  deck.onpointerdown=e=>{
-  if(e.target.closest('button,a')||!e.isPrimary||e.button!==0)return
+  if(e.target.closest('button,a,input,.toggle,.fields')||!e.isPrimary||e.button!==0)return
   drag={x:e.clientX,y:e.clientY,id:e.pointerId,top:deck.scrollTop,mouse:e.pointerType==='mouse'}
   if(drag.mouse)deck.classList.add('dragging')
   deck.setPointerCapture(e.pointerId)
