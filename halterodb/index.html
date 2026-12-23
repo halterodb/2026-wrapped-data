@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at center,#281938,#09090d 74%);color:white;font:16px Arial,sans-serif;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
-main{--size:min(86vw,calc((100dvh - 180px)/1.35),440px);min-width:0;width:100%;overflow:hidden;padding:12px 0;text-align:center}
+main{--size:min(86vw,calc((var(--page,100dvh) - 180px)/1.35),440px);min-width:0;width:100%;overflow:hidden;padding:12px 0;text-align:center}
 header,footer,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
 header,footer{width:min(92%,540px);margin:auto}
 header,small,.meta,footer{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1px}
@@ -108,12 +108,19 @@ body:has(#welcome){overflow:hidden}
  header{gap:5px;letter-spacing:0}
  header img{width:20px;margin-right:4px}
  header #datos{font-size:10px}
- main{--size:min(86vw,calc((100dvh - 245px)/1.35),440px)}
+ main{--size:min(86vw,calc((var(--page,100dvh) - 245px)/1.35),440px)}
+}
+/* Short screens, such as browsers inside other apps, give the space around the card to the card. */
+@media(max-width:680px) and (max-height:700px){
+ main{--size:min(86vw,calc((var(--page,100dvh) - 178px)/1.35),440px);padding:6px 0}
+ section{margin:4px auto;padding:14px 0;height:calc(var(--size)*1.35 + 28px)}
+ aside{margin-top:4px}
 }
 .now{margin-top:5cqw;padding-top:4cqw;border-top:1px solid #ffffff40}
 .now b{display:block;font-size:15cqw;font-weight:800;line-height:1.1;letter-spacing:-.05em;color:#d5ff71}
 .now small{display:block}
 .meta:has(.toggle) .period{display:none}
+.meta>span{white-space:nowrap}
 .meta .toggle{display:flex;flex:none;margin:-9px 0;padding:3px;border-radius:20px;background:#0a0614b8;border:1px solid #ffffff38;cursor:default}
 .toggle button{position:relative;width:auto;height:28px;padding:0 11px;border:0;border-radius:16px;font-size:12px;font-weight:800;letter-spacing:0;color:#fff}
 .toggle button:after{content:"";position:absolute;inset:-9px 0}
@@ -138,6 +145,38 @@ body:has(#welcome){overflow:hidden}
 .compare .entered{font-size:4.6cqw;font-weight:800;color:#d5ff71}
 .fields~.entered{display:none}
 @media(prefers-reduced-motion:no-preference){.compare .scale i{transition:width .35s ease-out}}
+@container (max-width:325px){
+ .compare .toggle{margin-bottom:2.5cqw}
+ .compare .fields input{min-height:42px}
+ .compare strong{margin-top:2.5cqw;font-size:16cqw}
+ .compare p{margin:2cqw 0 1.5cqw}
+ .compare .private{margin-top:2cqw}
+}
+/* While the phone's keyboard is open, the card fills the space above it. */
+.typing body{overflow:hidden}
+.typing main{--size:100%;position:fixed;top:var(--top);left:0;z-index:5;height:var(--view);padding:0;background:#09090d}
+.typing :is(header,footer,aside,.meta,.private){display:none}
+.typing section{height:100%;margin:0;padding:0;overflow:hidden;scroll-snap-type:none;mask-image:none}
+.typing article{height:var(--view);aspect-ratio:auto;justify-content:flex-start;padding:12px 16px;border-radius:0;overflow:hidden auto}
+.typing .glass{object-fit:cover}
+.typing article:after{background:#080411a6}
+.typing article h1{margin:0 0 10px;font-size:20px;white-space:nowrap}
+.typing .compare .toggle{margin:0 0 8px}
+.typing .compare .toggle button{padding:0 14px;font-size:13px}
+.typing .fields{gap:12px}
+.typing .fields label{font-size:13px}
+.typing .fields span{margin-top:4px;padding:0 12px;border-radius:12px}
+.typing .fields input{min-height:44px;font-size:26px}
+.typing .compare [aria-live]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:10px 0 8px}
+.typing .compare strong{margin:0;font-size:46px}
+.typing .compare p{margin:0;font-size:15px;line-height:1.2;min-height:3.6em;display:flex;align-items:center}
+.typing .compare .scale{height:8px;border-radius:4px}
+.typing.tight article{padding:8px 14px}
+.typing.tight article h1{display:none}
+.typing.flat .compare{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:center}
+.typing.flat .compare :is(.toggle,.fields){grid-column:1}
+.typing.flat .compare [aria-live]{grid-area:1/2/3/3}
+.typing.flat .compare .scale{display:none}
 strong.longest{font-size:15.5cqw}
 .club-chart em{font-size:.76em;font-style:normal;font-weight:600;letter-spacing:0;white-space:nowrap;color:#d6cfe6}
 .participation{background:#100c20ed;padding:5cqw;border-radius:5cqw}
@@ -600,6 +639,8 @@ function start({subject,year,source,stats,scopes}){
    return button
   })
   body.querySelector('.toggle').append(...buttons)
+  // Changing group while typing keeps the keyboard open.
+  body.querySelector('.toggle').onmousedown=e=>{if(inputs.includes(document.activeElement))e.preventDefault()}
   const kg=n=>n.toLocaleString(locale)+' kg'
   function show(){
    const marks=inputs.map(input=>/^\d+([.,]\d*)?$/.test(input.value.trim())?Number(input.value.trim().replace(',','.')):NaN)
@@ -728,8 +769,9 @@ function start({subject,year,source,stats,scopes}){
  }
  const prev=document.querySelector('#prev')
  const next=document.querySelector('#next')
- let active=-1,drag=null
+ let active=-1,drag=null,typing=false
  function update(){
+  if(typing)return
   const i=current()
   if(i===active)return
   active=i
@@ -753,7 +795,7 @@ function start({subject,year,source,stats,scopes}){
   if(delta){e.preventDefault();move(delta)}
  })
  deck.onpointerdown=e=>{
-  if(e.target.closest('button,a,input,.toggle,.fields')||!e.isPrimary||e.button!==0)return
+  if(typing||e.target.closest('button,a,input,.toggle,.fields')||!e.isPrimary||e.button!==0)return
   drag={x:e.clientX,y:e.clientY,id:e.pointerId,top:deck.scrollTop,mouse:e.pointerType==='mouse'}
   if(drag.mouse)deck.classList.add('dragging')
   deck.setPointerCapture(e.pointerId)
@@ -776,6 +818,66 @@ function start({subject,year,source,stats,scopes}){
   drag=null
   deck.classList.remove('dragging')
  }
+ // Some browsers shrink the page when the keyboard opens and others draw it on top.
+ // Both reduce the visible height, so compare it with the height from before typing.
+ const page=document.documentElement
+ const view=window.visualViewport
+ const keyboard=120
+ const visibleHeight=()=>Math.round(view?view.height*view.scale:innerHeight)
+ const editing=()=>Boolean(document.activeElement?.matches('.fields input'))
+ let held=null,release
+ function fit(){
+  if(!held)return
+  const height=visibleHeight()
+  if(innerWidth!==held.width){
+   // After turning the phone, the old width is close to the new full height.
+   held={...held,width:innerWidth,height:typing?Math.max(height,held.width):height,lowest:typing?height:null}
+   page.style.setProperty('--page',Math.max(innerHeight,held.height)+'px')
+  }
+  if(held.lowest!==null){
+   held.lowest=Math.min(held.lowest,height)
+   if(height-held.lowest>keyboard)Object.assign(held,{height,lowest:null})
+  }
+  const open=navigator.maxTouchPoints>0&&editing()&&held.height-height>keyboard
+  if(open){
+   page.style.setProperty('--view',height+'px')
+   page.style.setProperty('--top',(view?.offsetTop||0)+'px')
+   page.classList.toggle('flat',height<250&&innerWidth>=480)
+   page.classList.toggle('tight',height<270)
+  }
+  if(open||typing){
+   page.classList.toggle('typing',open)
+   deck.scrollTo({top:active*stride(),behavior:'instant'})
+   if(!open)scrollTo(0,held.scroll)
+   typing=open
+  }
+  if(!editing()&&held.height-height<=keyboard)letGo()
+ }
+ function letGo(){
+  clearTimeout(release)
+  held=null
+  page.style.removeProperty('--page')
+  page.classList.remove('flat','tight')
+ }
+ deck.addEventListener('focusin',()=>{
+  if(!editing())return
+  clearTimeout(release)
+  if(held)return
+  held={width:innerWidth,height:visibleHeight(),scroll:scrollY,lowest:null}
+  page.style.setProperty('--page',innerHeight+'px')
+ })
+ deck.addEventListener('focusout',()=>{
+  // Wait, because moving to the other field also leaves this one.
+  setTimeout(()=>{
+   if(!held||editing())return
+   clearTimeout(release)
+   release=setTimeout(letGo,1000)
+   fit()
+  },80)
+ })
+ view?.addEventListener('resize',fit)
+ view?.addEventListener('scroll',fit)
+ addEventListener('resize',fit)
  const initial=slides.findIndex(s=>s.id===location.hash.slice(1))
  deck.scrollTo({top:Math.max(initial,0)*stride(),behavior:'instant'})
  update()

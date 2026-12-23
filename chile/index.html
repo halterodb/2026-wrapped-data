@@ -117,6 +117,12 @@ body:has(#welcome){overflow:hidden}
  header #datos{font-size:10px}
  main{--size:min(86vw,calc((100dvh - 245px)/1.35),440px)}
 }
+/* Short screens, such as browsers inside other apps, give the space around the card to the card. */
+@media(max-width:680px) and (max-height:700px){
+ main{--size:min(86vw,calc((100dvh - 178px)/1.35),440px);padding:6px 0}
+ section{margin:4px auto;padding:14px 0;height:calc(var(--size)*1.35 + 28px)}
+ aside{margin-top:4px}
+}
 .record-card h1{font-size:7.1cqw}
 .holders{display:grid;gap:2cqw;text-align:left}
 .holder{background:#100c20ed;border-radius:4cqw;padding:3cqw 4cqw}
