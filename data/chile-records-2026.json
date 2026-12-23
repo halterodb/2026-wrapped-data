@@ -1,0 +1,19 @@
+{
+  "source": "FECHIPE, récords nacionales",
+  "year": 2026,
+  "dateFormat": "DD-MM-AAAA, unificado a partir de las planillas",
+  "sheets": ["Damas Adulto", "Varones Adulto", "Damas Juvenil", "Varones Juvenil"],
+  "marks": [
+    {"sex": "F", "ageGroup": "Adulto", "category": "49", "lift": "Total", "kg": 169, "athlete": "Macarena García Suárez", "birthYear": 2001, "club": "Cañete", "place": "Santiago", "date": "07-08-2026"},
+    {"sex": "F", "ageGroup": "Adulto", "category": "69", "lift": "Arranque", "kg": 96, "athlete": "Constanza Celis", "birthYear": 2004, "club": "Metropolitana", "place": "Santiago", "date": "07-08-2026"},
+    {"sex": "M", "ageGroup": "Adulto", "category": "110", "lift": "Total", "kg": 342, "athlete": "Nicolás Cuevas Iborra", "birthYear": 2002, "club": "La Serena", "place": "Santa Fe (Argentina)", "date": "17-09-2026"},
+    {"sex": "M", "ageGroup": "Adulto", "category": "+110", "lift": "Arranque", "kg": 170, "athlete": "Alonso Bizama Conejero", "birthYear": 2004, "club": "Cañete", "place": "Santa Fe (Argentina)", "date": "17-09-2026"},
+    {"sex": "M", "ageGroup": "Adulto", "category": "+110", "lift": "Envión", "kg": 210, "athlete": "Alonso Bizama Conejero", "birthYear": 2004, "club": "Cañete", "place": "Ciudad de Panamá", "date": "21-04-2026"},
+    {"sex": "M", "ageGroup": "Adulto", "category": "+110", "lift": "Total", "kg": 377, "athlete": "Alonso Bizama Conejero", "birthYear": 2004, "club": "Cañete", "place": "Santa Fe (Argentina)", "date": "17-09-2026"},
+    {"sex": "F", "ageGroup": "Juvenil", "category": "86", "lift": "Total", "kg": 217, "athlete": "Giuliana Navarro Mc Farlan", "birthYear": 2010, "club": "Valparaíso", "place": "Vicuña", "date": "06-09-2026"},
+    {"sex": "M", "ageGroup": "Juvenil", "category": "75", "lift": "Envión", "kg": 158, "athlete": "Álvaro Torres Vásquez", "birthYear": 2009, "club": "Dynamis", "place": "Tepic (México)", "date": "04-10-2026"},
+    {"sex": "M", "ageGroup": "Juvenil", "category": "75", "lift": "Total", "kg": 279, "athlete": "Álvaro Torres Vásquez", "birthYear": 2009, "club": "Dynamis", "place": "Vicuña", "date": "04-09-2026"},
+    {"sex": "M", "ageGroup": "Juvenil", "category": "95", "lift": "Envión", "kg": 183, "athlete": "Matías Moreno Bahamondes", "birthYear": 2009, "club": "La Serena", "place": "Santiago", "date": "07-08-2026"},
+    {"sex": "M", "ageGroup": "Juvenil", "category": "95", "lift": "Total", "kg": 324, "athlete": "Matías Moreno Bahamondes", "birthYear": 2009, "club": "La Serena", "place": "Santiago", "date": "07-08-2026"}
+  ]
+}

@@ -1,0 +1,1428 @@
+{
+  "schemaVersion": 1,
+  "country": "CL",
+  "year": 2026,
+  "source": "PostgreSQL de HalteroDB, con resultados publicados por FECHIPE y los organizadores",
+  "scopes": {
+    "season": [
+      "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+      "cl-2026-open-puerto-montt",
+      "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+      "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+      "cl-2026-campeonato-nacional-sub-17",
+      "cl-2026-campeonato-nacional-de-clubes",
+      "cl-2026-campeonato-nacional-master",
+      "cl-2026-campeonato-guerreros-sakura"
+    ],
+    "attempts": [
+      "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+      "cl-2026-open-puerto-montt",
+      "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+      "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+      "cl-2026-campeonato-nacional-sub-17",
+      "cl-2026-campeonato-nacional-de-clubes",
+      "cl-2026-campeonato-nacional-master",
+      "cl-2026-campeonato-guerreros-sakura"
+    ],
+    "allMeets": [
+      "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+      "cl-2026-open-puerto-montt",
+      "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+      "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+      "cl-2026-campeonato-nacional-sub-17",
+      "cl-2026-campeonato-nacional-de-clubes",
+      "cl-2026-campeonato-nacional-master",
+      "cl-2026-campeonato-guerreros-sakura"
+    ],
+    "weighed": [
+      "cl-2026-open-puerto-montt",
+      "cl-2026-campeonato-nacional-sub-17",
+      "cl-2026-campeonato-nacional-de-clubes",
+      "cl-2026-campeonato-nacional-master",
+      "cl-2026-campeonato-guerreros-sakura"
+    ],
+    "records": []
+  },
+  "recordSource": "FECHIPE, récords nacionales",
+  "meets": {
+    "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile": "Open Zona Centro",
+    "cl-2026-open-puerto-montt": "Open Puerto Montt",
+    "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile": "Open Zona Sur",
+    "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile": "Open Zona Norte",
+    "cl-2026-campeonato-nacional-sub-17": "Nacional Sub-17",
+    "cl-2026-campeonato-nacional-de-clubes": "Nacional de Clubes",
+    "cl-2026-campeonato-nacional-master": "Nacional Máster",
+    "cl-2026-campeonato-guerreros-sakura": "Guerreros Sakura"
+  },
+  "repeatedPerformances": 5,
+  "stats": [
+    {
+      "id": "athletes",
+      "headline": "Compitieron en 8 torneos realizados en Chile, de marzo a noviembre.",
+      "value": 534,
+      "unit": "athletes",
+      "scope": "season",
+      "context": {
+        "entries": 654
+      }
+    },
+    {
+      "id": "participation",
+      "headline": "Cada atleta cuenta una sola vez, aunque haya competido en varios torneos.",
+      "value": 534,
+      "unit": "athletes",
+      "scope": "season",
+      "context": {
+        "women": 254,
+        "men": 280
+      }
+    },
+    {
+      "id": "clubs",
+      "headline": "Atletas por club · 2026",
+      "value": 85,
+      "unit": "clubs",
+      "scope": "season",
+      "context": {
+        "uniqueAthletes": 525,
+        "withoutClub": 9,
+        "multipleClubs": 31,
+        "clubs": [
+          {
+            "name": "Dynamis",
+            "athletes": 44,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-open-puerto-montt",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-de-clubes",
+              "cl-2026-campeonato-nacional-master",
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "DYNAMIS"
+            ]
+          },
+          {
+            "name": "Metropolitana",
+            "athletes": 39,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-de-clubes",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "METROPOLITANA"
+            ]
+          },
+          {
+            "name": "El Cautín",
+            "athletes": 29,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-open-puerto-montt",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "ASOCIACION EL CAUTIN",
+              "CAUTIN",
+              "EL CAUTÍN"
+            ]
+          },
+          {
+            "name": "La Serena",
+            "athletes": 22,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-de-clubes",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "LA SERENA"
+            ]
+          },
+          {
+            "name": "Santuario",
+            "athletes": 21,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-master",
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "ASOC. SANTUARIO",
+              "SANTUARIO"
+            ]
+          },
+          {
+            "name": "Focus",
+            "athletes": 19,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-master",
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "FOCUS"
+            ]
+          },
+          {
+            "name": "Ñuble",
+            "athletes": 19,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "ÑUBLE"
+            ]
+          },
+          {
+            "name": "Melipilla",
+            "athletes": 18,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-master",
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Asociación Halterofilia Melipilla",
+              "MELIPILLA"
+            ]
+          },
+          {
+            "name": "Northern Wolves",
+            "athletes": 18,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "CLUB NORTHERN WOLVES \"EQUIPO A\"",
+              "CLUB NORTHERN WOLVES \"EQUIPO B\""
+            ]
+          },
+          {
+            "name": "LCM Iquique",
+            "athletes": 17,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "ASOC. LCM IQUIQUE",
+              "LUIS CRUZ MARTINEZ IQUIQUE"
+            ]
+          },
+          {
+            "name": "LP Raise",
+            "athletes": 16,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-master",
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "LP RAISE"
+            ]
+          },
+          {
+            "name": "Vicuña",
+            "athletes": 16,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "VICUÑA"
+            ]
+          },
+          {
+            "name": "Cañete",
+            "athletes": 14,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-open-puerto-montt",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "ASOC. CAÑETE",
+              "CAÑETE"
+            ]
+          },
+          {
+            "name": "Libertador",
+            "athletes": 13,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "LIBERTADOR"
+            ]
+          },
+          {
+            "name": "Chicahual",
+            "athletes": 12,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-de-clubes",
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "C. CHICAHUAL",
+              "CLUB CHICAHUAL",
+              "CLUB CHIHUAHUAL"
+            ]
+          },
+          {
+            "name": "LCM",
+            "athletes": 11,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "ASOC. LCM"
+            ]
+          },
+          {
+            "name": "PR Lift",
+            "athletes": 11,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "PR LIFT"
+            ]
+          },
+          {
+            "name": "Valparaíso",
+            "athletes": 11,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-sub-17",
+              "cl-2026-campeonato-nacional-de-clubes",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "VALPARAISO"
+            ]
+          },
+          {
+            "name": "Halteros Puerto Montt",
+            "athletes": 9,
+            "competitionIds": [
+              "cl-2026-open-puerto-montt",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "HALTEROS PTO",
+              "HALTEROS PTO MONTT",
+              "HALTEROS PUERTO MONTT"
+            ]
+          },
+          {
+            "name": "Kratos",
+            "athletes": 9,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-open-puerto-montt"
+            ],
+            "publishedNames": [
+              "KRATOS"
+            ]
+          },
+          {
+            "name": "UNAP",
+            "athletes": 9,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "UNAP"
+            ]
+          },
+          {
+            "name": "Bio Bio",
+            "athletes": 8,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "BIO BIO"
+            ]
+          },
+          {
+            "name": "Coquimbo",
+            "athletes": 8,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "COQUIMBO"
+            ]
+          },
+          {
+            "name": "Gaman",
+            "athletes": 8,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "CLUB GAMAN",
+              "Gaman Ñuñoa"
+            ]
+          },
+          {
+            "name": "LCM Pozo Almonte",
+            "athletes": 7,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "LCM POZO ALMONTE"
+            ]
+          },
+          {
+            "name": "Ñuñoa Raise",
+            "athletes": 7,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "ÑUÑOA RAISE"
+            ]
+          },
+          {
+            "name": "Ryoiki Tenkai",
+            "athletes": 7,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Ryoiki Tenkai"
+            ]
+          },
+          {
+            "name": "Alfa",
+            "athletes": 6,
+            "competitionIds": [
+              "cl-2026-open-puerto-montt",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "ALFA",
+              "CLUB ALFA"
+            ]
+          },
+          {
+            "name": "Kame House",
+            "athletes": 6,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "KAME HOUSE"
+            ]
+          },
+          {
+            "name": "Olympia",
+            "athletes": 6,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "OLYMPIA"
+            ]
+          },
+          {
+            "name": "Provi. Raise",
+            "athletes": 6,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "PROVI. RAISE"
+            ]
+          },
+          {
+            "name": "Sakura Fitness Box",
+            "athletes": 6,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Sakura Box",
+              "Sakura Fitness Box"
+            ]
+          },
+          {
+            "name": "San Joaquin",
+            "athletes": 6,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "SAN JOAQUIN"
+            ]
+          },
+          {
+            "name": "Condor de Plata",
+            "athletes": 5,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "CONDOR DE PLATA"
+            ]
+          },
+          {
+            "name": "Curanilahue",
+            "athletes": 5,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "CURANILAHUE"
+            ]
+          },
+          {
+            "name": "Jacques Oliger",
+            "athletes": 5,
+            "competitionIds": [
+              "cl-2026-open-puerto-montt"
+            ],
+            "publishedNames": [
+              "JACQUES OLIGER"
+            ]
+          },
+          {
+            "name": "Not Fit",
+            "athletes": 5,
+            "competitionIds": [
+              "cl-2026-open-puerto-montt"
+            ],
+            "publishedNames": [
+              "NOT FIT"
+            ]
+          },
+          {
+            "name": "P. Janequeo",
+            "athletes": 5,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "ASOCIACION P. JANEQUEO"
+            ]
+          },
+          {
+            "name": "Box Fit 311",
+            "athletes": 4,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Box Fit 311"
+            ]
+          },
+          {
+            "name": "Bullbox",
+            "athletes": 4,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "BullBox Lift Club",
+              "Bullbox",
+              "Bullbox Fit",
+              "Bullbox líft box"
+            ]
+          },
+          {
+            "name": "Kutral",
+            "athletes": 4,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Kutral",
+              "Kutral Box"
+            ]
+          },
+          {
+            "name": "Pesas FYF",
+            "athletes": 4,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes",
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "CLUB DE PESAS FYF"
+            ]
+          },
+          {
+            "name": "AYC",
+            "athletes": 3,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "AYC"
+            ]
+          },
+          {
+            "name": "Carahue Sport Live",
+            "athletes": 3,
+            "competitionIds": [
+              "cl-2026-open-puerto-montt",
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "CARAHUE SPORT LIVE",
+              "SPORTLIVE CARAHUE"
+            ]
+          },
+          {
+            "name": "Alto Hospicio",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "ALTO HOSPICIO"
+            ]
+          },
+          {
+            "name": "Atletico Cordillera",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "CLUB ATLETICO CORDILLERA"
+            ]
+          },
+          {
+            "name": "Carlos Roberto Mondaca",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "CARLOS ROBERTO MONDACA"
+            ]
+          },
+          {
+            "name": "Centro de entrenamiento Newen",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Centro de entrenamiento Newen"
+            ]
+          },
+          {
+            "name": "Efubox",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "EFUBOX"
+            ]
+          },
+          {
+            "name": "Halterofilia Aconcagua",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Halterofilia Aconcagua"
+            ]
+          },
+          {
+            "name": "La Oficina",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "La Oficina"
+            ]
+          },
+          {
+            "name": "Mariquna",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-open-puerto-montt"
+            ],
+            "publishedNames": [
+              "MARIQUNA"
+            ]
+          },
+          {
+            "name": "Metropolitana J.G.",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "METROPOLITANA J.G."
+            ]
+          },
+          {
+            "name": "Social de Pesas Puerto Montt",
+            "athletes": 2,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "CLUB SOCIAL DE PESAS PUERTO MONTT"
+            ]
+          },
+          {
+            "name": "Araucania",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "ARAUCANIA"
+            ]
+          },
+          {
+            "name": "Araucaria Angol",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "CLUB ARAUCARIA ANGOL"
+            ]
+          },
+          {
+            "name": "ATC",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "ATC"
+            ]
+          },
+          {
+            "name": "Atlas Melipilla",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "ATLAS MELIPILLA"
+            ]
+          },
+          {
+            "name": "Box Central Fit",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Box Central Fit"
+            ]
+          },
+          {
+            "name": "Cocobox",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Cocobox"
+            ]
+          },
+          {
+            "name": "DNT Weightlifting",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "DNT WEIGHTLIFTING"
+            ]
+          },
+          {
+            "name": "Elementfitness",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "ELEMENTFITNESS"
+            ]
+          },
+          {
+            "name": "Elite Fitness San Miguel",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Elite Fitness San Miguel"
+            ]
+          },
+          {
+            "name": "Empower",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Empower"
+            ]
+          },
+          {
+            "name": "Fuerza del Desierto",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "FUERZA DEL DESIERTO"
+            ]
+          },
+          {
+            "name": "Halterofilia Argos",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "CLUB DE HALTEROFILIA ARGOS"
+            ]
+          },
+          {
+            "name": "Halteros",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "HALTEROS"
+            ]
+          },
+          {
+            "name": "Melipilla / Team Yet",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Melipilla / Team Yet"
+            ]
+          },
+          {
+            "name": "Metropolitana IND",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "METROPOLITANA IND"
+            ]
+          },
+          {
+            "name": "Neyun",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile"
+            ],
+            "publishedNames": [
+              "NEYUN"
+            ]
+          },
+          {
+            "name": "Ñuñoa",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "ÑUÑOA"
+            ]
+          },
+          {
+            "name": "Olimpico Valdivia",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-open-puerto-montt"
+            ],
+            "publishedNames": [
+              "OLIMPICO VALDIVIA"
+            ]
+          },
+          {
+            "name": "Ovalle",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-sub-17"
+            ],
+            "publishedNames": [
+              "OVALLE"
+            ]
+          },
+          {
+            "name": "Plathon",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "PLATHON"
+            ]
+          },
+          {
+            "name": "Power Training Peñalolén",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Power Training Peñalolén"
+            ]
+          },
+          {
+            "name": "Puerto Montt",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-master"
+            ],
+            "publishedNames": [
+              "PUERTO MONTT"
+            ]
+          },
+          {
+            "name": "Rhino",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Rhino"
+            ]
+          },
+          {
+            "name": "Sequoia Box",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Sequoia Box"
+            ]
+          },
+          {
+            "name": "Team Yet/Gessport",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "TEAM YET/GESSPORT"
+            ]
+          },
+          {
+            "name": "UnderFit CF",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "UnderFit CF"
+            ]
+          },
+          {
+            "name": "V-Training",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "V-Training"
+            ]
+          },
+          {
+            "name": "Vicuña Centro",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-nacional-de-clubes"
+            ],
+            "publishedNames": [
+              "VICUÑA CENTRO"
+            ]
+          },
+          {
+            "name": "Vitale Gimnasio",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-open-puerto-montt"
+            ],
+            "publishedNames": [
+              "VITALE GIMNASIO"
+            ]
+          },
+          {
+            "name": "Wolf program",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "Wolf program"
+            ]
+          },
+          {
+            "name": "YAFUN barbell",
+            "athletes": 1,
+            "competitionIds": [
+              "cl-2026-campeonato-guerreros-sakura"
+            ],
+            "publishedNames": [
+              "YAFUN barbell"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "first_appearance",
+      "headline": "De los 534 atletas de 2026, 217 aparecen por primera vez en nuestros registros.",
+      "value": 217,
+      "unit": "athletes",
+      "scope": "season",
+      "context": {
+        "participants": 534,
+        "earliestRecordedYear": 2017,
+        "newProfiles": 245,
+        "likelyKnown": 28
+      }
+    },
+    {
+      "id": "generation_gap",
+      "headline": "La persona de mayor edad nació en 1947 y la más joven, en 2016. Ambas compitieron en 2026.",
+      "value": 69,
+      "unit": "years",
+      "scope": "season",
+      "context": {
+        "oldestBirthYear": 1947,
+        "youngestBirthYear": 2016,
+        "unknownBirthYear": 1
+      }
+    },
+    {
+      "id": "top_f",
+      "headline": "Arantzazu Elizabeth Alejandra Pavez sumó 116 kg de arranque y 142 kg de envión en el Open Zona Centro. Es el mayor total de los 8 torneos incluidos.",
+      "value": 258,
+      "unit": "kg",
+      "scope": "allMeets",
+      "context": {
+        "resultId": "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile:p8:l12",
+        "competitionId": "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+        "snatchKg": 116,
+        "cleanJerkKg": 142
+      }
+    },
+    {
+      "id": "top_m",
+      "headline": "Alonso Bizama Conejero sumó 165 kg de arranque y 205 kg de envión en el Open Zona Centro. Es el mayor total de los 8 torneos incluidos.",
+      "value": 370,
+      "unit": "kg",
+      "scope": "allMeets",
+      "context": {
+        "resultId": "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile:p13:l5",
+        "competitionId": "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
+        "snatchKg": 165,
+        "cleanJerkKg": 205
+      }
+    },
+    {
+      "id": "success_rate",
+      "headline": "De 3.823 intentos con resultado conocido, 2.343 fueron válidos.",
+      "value": 61.3,
+      "unit": "percent",
+      "scope": "attempts",
+      "context": {
+        "made": 2343,
+        "known": 3823
+      }
+    },
+    {
+      "id": "third_try",
+      "headline": "En 56 ocasiones, tras dos fallos, el tercer intento fue válido.",
+      "value": 56,
+      "unit": "lifts",
+      "scope": "attempts",
+      "context": {}
+    },
+    {
+      "id": "perfect",
+      "headline": "En 35 participaciones se lograron los seis levantamientos.",
+      "value": 35,
+      "unit": "starts",
+      "scope": "attempts",
+      "context": {}
+    },
+    {
+      "id": "double_bodyweight",
+      "headline": "En 171 de las 309 participaciones con total y pesaje registrados se alcanzó al menos el doble del peso corporal.",
+      "value": 171,
+      "unit": "starts",
+      "scope": "weighed",
+      "context": {
+        "eligible": 309
+      }
+    },
+    {
+      "id": "relative_total",
+      "headline": "Benjamin Aranis Aranis pesó 65 kg y sumó 270 kg. ¡Más de 4 veces su peso!",
+      "value": 4.15,
+      "unit": "multiple",
+      "scope": "weighed",
+      "context": {
+        "resultId": "cl-2026-campeonato-nacional-de-clubes:p6:l6",
+        "competitionId": "cl-2026-campeonato-nacional-de-clubes",
+        "totalKg": 270,
+        "bodyWeightKg": 65.0
+      }
+    },
+    {
+      "id": "sinclair_f",
+      "headline": "Las mejores marcas de los 5 torneos incluidos con pesaje.",
+      "value": 245.38,
+      "unit": "points",
+      "scope": "weighed",
+      "context": {
+        "edition": "2025–2028",
+        "podium": [
+          {
+            "name": "Giuliana Navarro Mc Farlan",
+            "bodyWeightKg": 85.75,
+            "totalKg": 217,
+            "score": 245.38,
+            "competitionId": "cl-2026-campeonato-nacional-sub-17",
+            "resultId": "cl-2026-campeonato-nacional-sub-17:p7:l8"
+          },
+          {
+            "name": "Valeria Silva Henriquez",
+            "bodyWeightKg": 76.0,
+            "totalKg": 203,
+            "score": 241.33,
+            "competitionId": "cl-2026-campeonato-nacional-de-clubes",
+            "resultId": "cl-2026-campeonato-nacional-de-clubes:p5:l5"
+          },
+          {
+            "name": "Isidora Moreno Farias",
+            "bodyWeightKg": 69.0,
+            "totalKg": 188,
+            "score": 234.07,
+            "competitionId": "cl-2026-campeonato-guerreros-sakura",
+            "resultId": "cl-2026-campeonato-guerreros-sakura:p2:l12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sinclair_m",
+      "headline": "Las mejores marcas de los 5 torneos incluidos con pesaje.",
+      "value": 398.15,
+      "unit": "points",
+      "scope": "weighed",
+      "context": {
+        "edition": "2025–2028",
+        "podium": [
+          {
+            "name": "Benjamin Aranis Aranis",
+            "bodyWeightKg": 65.0,
+            "totalKg": 270,
+            "score": 398.15,
+            "competitionId": "cl-2026-campeonato-nacional-de-clubes",
+            "resultId": "cl-2026-campeonato-nacional-de-clubes:p6:l6"
+          },
+          {
+            "name": "Matias Renato Moreno Bahamondes",
+            "bodyWeightKg": 94.25,
+            "totalKg": 320,
+            "score": 381.17,
+            "competitionId": "cl-2026-campeonato-nacional-sub-17",
+            "resultId": "cl-2026-campeonato-nacional-sub-17:p9:l14"
+          },
+          {
+            "name": "Alvaro Torres Vasquez",
+            "bodyWeightKg": 74.95,
+            "totalKg": 279,
+            "score": 375.35,
+            "competitionId": "cl-2026-campeonato-nacional-sub-17",
+            "resultId": "cl-2026-campeonato-nacional-sub-17:p8:l24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "records_summary",
+      "headline": "7 atletas lograron 11 récords nacionales en 2026. Incluye solo las categorías adulto y juvenil.",
+      "value": 11,
+      "unit": "records",
+      "scope": "records",
+      "context": {
+        "athletes": 7,
+        "ageGroups": [
+          "Adulto",
+          "Juvenil"
+        ],
+        "source": "FECHIPE, récords nacionales"
+      }
+    },
+    {
+      "id": "records_f1",
+      "headline": "3 récords nacionales · femenino.",
+      "value": 3,
+      "unit": "records",
+      "scope": "records",
+      "context": {
+        "division": "Femenino",
+        "gender": "F",
+        "holders": [
+          {
+            "name": "Macarena García Suárez",
+            "lines": [
+              {
+                "ageGroup": "Adulto",
+                "category": "49",
+                "place": "Santiago",
+                "date": "07-08-2026",
+                "results": [
+                  {
+                    "lift": "Total",
+                    "kg": 169
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Constanza Celis",
+            "lines": [
+              {
+                "ageGroup": "Adulto",
+                "category": "69",
+                "place": "Santiago",
+                "date": "07-08-2026",
+                "results": [
+                  {
+                    "lift": "Arranque",
+                    "kg": 96
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Giuliana Navarro Mc Farlan",
+            "lines": [
+              {
+                "ageGroup": "Juvenil",
+                "category": "86",
+                "place": "Vicuña",
+                "date": "06-09-2026",
+                "results": [
+                  {
+                    "lift": "Total",
+                    "kg": 217
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "records_m1",
+      "headline": "4 récords nacionales · masculino.",
+      "value": 4,
+      "unit": "records",
+      "scope": "records",
+      "context": {
+        "division": "Masculino · 1/2",
+        "gender": "M",
+        "holders": [
+          {
+            "name": "Nicolás Cuevas Iborra",
+            "lines": [
+              {
+                "ageGroup": "Adulto",
+                "category": "110",
+                "place": "Santa Fe (Argentina)",
+                "date": "17-09-2026",
+                "results": [
+                  {
+                    "lift": "Total",
+                    "kg": 342
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Alonso Bizama Conejero",
+            "lines": [
+              {
+                "ageGroup": "Adulto",
+                "category": "+110",
+                "place": "Santa Fe (Argentina)",
+                "date": "17-09-2026",
+                "results": [
+                  {
+                    "lift": "Arranque",
+                    "kg": 170
+                  },
+                  {
+                    "lift": "Total",
+                    "kg": 377
+                  }
+                ]
+              },
+              {
+                "ageGroup": "Adulto",
+                "category": "+110",
+                "place": "Ciudad de Panamá",
+                "date": "21-04-2026",
+                "results": [
+                  {
+                    "lift": "Envión",
+                    "kg": 210
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "records_m2",
+      "headline": "4 récords nacionales · masculino.",
+      "value": 4,
+      "unit": "records",
+      "scope": "records",
+      "context": {
+        "division": "Masculino · 2/2",
+        "gender": "M",
+        "holders": [
+          {
+            "name": "Álvaro Torres Vásquez",
+            "lines": [
+              {
+                "ageGroup": "Juvenil",
+                "category": "75",
+                "place": "Tepic (México)",
+                "date": "04-10-2026",
+                "results": [
+                  {
+                    "lift": "Envión",
+                    "kg": 158
+                  }
+                ]
+              },
+              {
+                "ageGroup": "Juvenil",
+                "category": "75",
+                "place": "Vicuña",
+                "date": "04-09-2026",
+                "results": [
+                  {
+                    "lift": "Total",
+                    "kg": 279
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Matías Moreno Bahamondes",
+            "lines": [
+              {
+                "ageGroup": "Juvenil",
+                "category": "95",
+                "place": "Santiago",
+                "date": "07-08-2026",
+                "results": [
+                  {
+                    "lift": "Envión",
+                    "kg": 183
+                  },
+                  {
+                    "lift": "Total",
+                    "kg": 324
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "combined_total",
+      "headline": "Los 596 totales válidos equivalen a 4.899 barras de 20 kg y 15 kg más.",
+      "value": 97995,
+      "unit": "kg",
+      "scope": "allMeets",
+      "context": {
+        "validTotals": 596
+      }
+    },
+    {
+      "id": "volume",
+      "headline": "Levantamos más que El Gigante, el moái más grande de Rapa Nui, que pesaría hasta 182 toneladas.",
+      "value": 185227,
+      "unit": "kg",
+      "scope": "allMeets",
+      "context": {
+        "recordedSuccesses": 2343,
+        "moai": "El Gigante",
+        "moaiKg": 182000,
+        "reference": "https://www.pbs.org/wgbh/nova/easter/civilization/giants.html"
+      }
+    }
+  ]
+}

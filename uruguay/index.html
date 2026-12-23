@@ -157,7 +157,25 @@ body:has(#welcome){overflow:hidden}
 .club-chart div,.club-chart i{display:block;border-radius:1cqw;height:1.9cqw;background:#ffffff20}
 .club-chart i{background:#d5ff71}
 
+@media(prefers-reduced-motion:no-preference){
+ .entering:after{content:"";position:fixed;inset:0;z-index:20;background:#fff;pointer-events:none;animation:reveal .7s .1s ease both}
+ @keyframes reveal{to{opacity:0}}
+}
 </style>
+<script>
+// Continue the homepage's fade to white, once, when arriving from its link.
+try{
+ const entry=sessionStorage.getItem('wrapped-entry')
+ if(entry===location.pathname.replace(/\/$/,'')){
+  sessionStorage.removeItem('wrapped-entry')
+  const page=document.documentElement
+  const reveal=()=>page.classList.remove('entering')
+  page.classList.add('entering')
+  page.addEventListener('animationend',event=>{if(event.animationName==='reveal')reveal()})
+  setTimeout(reveal,3000)
+ }
+}catch{}
+</script>
 <audio id="music" src="audio/neon-nostalgia.mp3" preload="metadata" loop></audio>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
  <div>

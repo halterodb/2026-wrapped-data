@@ -4,6 +4,10 @@
     {
       "source": "/uruguay",
       "destination": "/uruguay/index.html"
+    },
+    {
+      "source": "/chile",
+      "destination": "/chile/index.html"
     }
   ]
 }
