@@ -88,6 +88,20 @@ class ChileTests(unittest.TestCase):
                          [("El Cautín", 1), ("Ñuble", 1)])
         self.assertEqual(clubs["context"]["withoutClub"], 2)
 
+    def test_profiles_of_one_person_are_unified(self):
+        profile = lambda key, year: dict(athlete=key, name=f"Persona {key}", birth_year=1980 + key, sex="F", first_year=year)
+        history = [profile(1, 2026), profile(4, 2023), profile(2, 2026), profile(3, 2026)]
+        rows = [row(1), row(4, CLUBS, birth_year=1984, weight=59), row(2, CLUBS, "M"), row(3, MASTER)]
+        rows, history = chile.unify(rows, history, [[1, 4, 999]])
+        self.assertEqual({h["athlete"]: h["first_year"] for h in history}, {1: 2023, 2: 2026, 3: 2026})
+        stats = self.report(rows, history)[1]
+        self.assertEqual(stats["athletes"]["value"], 3)
+        self.assertEqual(stats["first_appearance"]["context"]["newProfiles"], 2)
+        self.assertEqual(stats["generation_gap"]["context"]["youngestBirthYear"], 1983)
+        self.assertEqual(len(stats["sinclair_f"]["context"]["podium"]), 2)
+        with self.assertRaises(ValueError):
+            self.report(rows + [row(1, CLUBS)], history)
+
     def test_likely_known_athlete_is_not_new(self):
         old = dict(athlete=9, name="PEREZ SOTO Ana Maria", birth_year=2001, sex="F", first_year=2024)
         new = dict(athlete=1, name="Ana Pérez", birth_year=2000, sex="F", first_year=2026)

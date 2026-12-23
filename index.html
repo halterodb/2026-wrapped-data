@@ -9,12 +9,15 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:radial-gradient(ellipse at 50% 34%,#39205c,transparent 65%),#09090d;color:#fff;font:600 1rem/1.5 Manrope,sans-serif;text-align:center}
 main{width:min(100%,34rem)}
-.logo{display:block;width:clamp(136px,26vh,240px);margin:auto}
+.logo{position:relative;width:clamp(136px,26vh,240px);aspect-ratio:1;margin:auto}
+.logo img,.logo canvas{position:absolute;inset:0;width:100%;height:100%}
 h1{margin:0;font-size:clamp(2.45rem,10vw,4.6rem);font-weight:800;line-height:1.06;letter-spacing:-.06em}
 h1 span{display:block;font-size:1.15rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.8rem}
 h1 em{font-style:normal;color:#d5ff71}
 a,button{font:inherit;display:flex;align-items:center;justify-content:center;gap:.75rem;margin:2rem auto 0;width:min(100%,21rem);padding:1rem .75rem;border-radius:3rem;background:#d5ff71;color:#110c1c;text-decoration:none;font-weight:800}
-a+a{margin:.75rem auto 1.5rem}
+a+a{margin-top:.75rem}
+a:last-of-type{margin-bottom:1.5rem}
+a[href="/halterodb"] img{width:2.6rem;height:auto;margin:-.5rem 0}
 a:hover{background:white}
 a:focus-visible{outline:3px solid white;outline-offset:5px}
 button:disabled{margin:.75rem auto 1.5rem;background:#ffffff0d;color:#d9d2e7;border:1px solid #ffffff35;cursor:not-allowed;flex-wrap:wrap;row-gap:.25rem}
@@ -27,8 +30,9 @@ p{max-width:32ch;margin:auto;color:#d9d2e7;text-wrap:balance}
 </head>
 <body>
 <main>
-  <img class="logo" src="/images/halterodb-wrapped.png" alt="">
+  <div class="logo"><img src="/images/halterodb-wrapped.png" alt=""></div>
   <h1><span>HalteroDB</span>Wrapped <em>2026</em></h1>
+  <a href="/halterodb"><img src="/images/halterodb-wrapped.png" alt="">Ver Wrapped de HalteroDB <span aria-hidden="true">→</span></a>
   <a href="/uruguay"><img src="/flags/uy.svg" alt="">Ver Wrapped de Uruguay <span aria-hidden="true">→</span></a>
   <a href="/chile"><img src="/flags/cl.svg" alt="">Ver Wrapped de Chile <span aria-hidden="true">→</span></a>
   <p>¡Se vienen más países! Volvé pronto para descubrir sus Wrapped de 2026.</p>
@@ -51,5 +55,6 @@ for(const link of document.querySelectorAll('main a')){
 // Going back can restore this page exactly as it was left.
 addEventListener('pageshow',()=>page.classList.remove('leaving'))
 </script>
+<script type="module" src="/logo-3d.js"></script>
 </body>
 </html>

@@ -59,7 +59,7 @@
     {
       "id": "athletes",
       "headline": "Compitieron en 8 torneos realizados en Chile, de marzo a noviembre.",
-      "value": 534,
+      "value": 520,
       "unit": "athletes",
       "scope": "season",
       "context": {
@@ -69,12 +69,12 @@
     {
       "id": "participation",
       "headline": "Cada atleta cuenta una sola vez, aunque haya competido en varios torneos.",
-      "value": 534,
+      "value": 520,
       "unit": "athletes",
       "scope": "season",
       "context": {
-        "women": 254,
-        "men": 280
+        "women": 247,
+        "men": 273
       }
     },
     {
@@ -84,13 +84,13 @@
       "unit": "clubs",
       "scope": "season",
       "context": {
-        "uniqueAthletes": 525,
+        "uniqueAthletes": 511,
         "withoutClub": 9,
-        "multipleClubs": 31,
+        "multipleClubs": 40,
         "clubs": [
           {
             "name": "Dynamis",
-            "athletes": 44,
+            "athletes": 42,
             "competitionIds": [
               "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
               "cl-2026-open-puerto-montt",
@@ -121,7 +121,7 @@
           },
           {
             "name": "El Cautín",
-            "athletes": 29,
+            "athletes": 28,
             "competitionIds": [
               "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
               "cl-2026-open-puerto-montt",
@@ -151,7 +151,7 @@
           },
           {
             "name": "Santuario",
-            "athletes": 21,
+            "athletes": 20,
             "competitionIds": [
               "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
               "cl-2026-campeonato-nacional-ii-open-zona-sur-somos-la-fuerza-de-chile",
@@ -239,7 +239,7 @@
           },
           {
             "name": "Vicuña",
-            "athletes": 16,
+            "athletes": 15,
             "competitionIds": [
               "cl-2026-campeonato-nacional-open-zona-centro-somos-la-fuerza-de-chile",
               "cl-2026-campeonato-nacional-iii-open-zona-norte-somos-la-fuerza-de-chile",
@@ -1025,15 +1025,15 @@
     },
     {
       "id": "first_appearance",
-      "headline": "De los 534 atletas de 2026, 217 aparecen por primera vez en nuestros registros.",
-      "value": 217,
+      "headline": "De los 520 atletas de 2026, 203 aparecen por primera vez en nuestros registros.",
+      "value": 203,
       "unit": "athletes",
       "scope": "season",
       "context": {
-        "participants": 534,
+        "participants": 520,
         "earliestRecordedYear": 2017,
-        "newProfiles": 245,
-        "likelyKnown": 28
+        "newProfiles": 203,
+        "likelyKnown": 0
       }
     },
     {

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "subject": "HalteroDB",
+  "year": 2026,
+  "source": "PostgreSQL de HalteroDB",
+  "scopes": {
+    "allTime": "Todo el historial",
+    "year": "Solo 2026"
+  },
+  "stats": [
+    {
+      "id": "athletes",
+      "headline": "Son personas distintas con resultados en HalteroDB. Ya descontamos 232 perfiles que parecen repetidos.",
+      "value": 2364,
+      "unit": "athletes",
+      "scope": "allTime",
+      "context": {
+        "profiles": 2596,
+        "repeated": 232
+      }
+    },
+    {
+      "id": "participation",
+      "headline": "Todos los atletas de la base.",
+      "value": 2364,
+      "unit": "athletes",
+      "scope": "allTime",
+      "context": {
+        "women": 1005,
+        "men": 1359,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "competitions",
+      "headline": "Competencias de 2026 con resultados",
+      "value": 18,
+      "unit": "competitions",
+      "scope": "year",
+      "context": {
+        "records": 19,
+        "groups": [
+          {
+            "name": "Chile",
+            "count": 8
+          },
+          {
+            "name": "Internacionales",
+            "count": 4
+          },
+          {
+            "name": "Uruguay",
+            "count": 3
+          },
+          {
+            "name": "Brasil",
+            "count": 2
+          },
+          {
+            "name": "Argentina",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "active",
+      "headline": "Compitieron al menos una vez en 2026. Son el 45,4 % de los atletas de la base.",
+      "value": 1074,
+      "unit": "athletes",
+      "scope": "year",
+      "context": {}
+    },
+    {
+      "id": "countries",
+      "headline": "Atletas por país",
+      "value": 4,
+      "unit": "countries",
+      "scope": "allTime",
+      "context": {
+        "groups": [
+          {
+            "name": "Chile",
+            "count": 1564
+          },
+          {
+            "name": "Uruguay",
+            "count": 340
+          },
+          {
+            "name": "Argentina",
+            "count": 268
+          },
+          {
+            "name": "Brasil",
+            "count": 192
+          }
+        ]
+      }
+    },
+    {
+      "id": "clubs",
+      "headline": "Clubes y asociaciones con resultados en 2026",
+      "value": 167,
+      "unit": "clubs",
+      "scope": "year",
+      "context": {
+        "publishedNames": 193,
+        "groups": [
+          {
+            "name": "Chile",
+            "count": 85
+          },
+          {
+            "name": "Brasil",
+            "count": 38
+          },
+          {
+            "name": "Argentina",
+            "count": 33
+          },
+          {
+            "name": "Uruguay",
+            "count": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "results",
+      "headline": "Son los registros de atletas en competencias que guarda la base. 1.368 corresponden a 2026.",
+      "value": 5950,
+      "unit": "results",
+      "scope": "allTime",
+      "context": {
+        "currentYear": 1368
+      }
+    },
+    {
+      "id": "attempts",
+      "headline": "Tenemos el detalle de cada uno: 15.644 válidos y 8.617 fallidos.",
+      "value": 24261,
+      "unit": "attempts",
+      "scope": "allTime",
+      "context": {
+        "made": 15644,
+        "missed": 8617
+      }
+    },
+    {
+      "id": "history",
+      "headline": "Nuestro resultado más antiguo es de 1986 y los más recientes, de 2026.",
+      "value": 40,
+      "unit": "years",
+      "scope": "allTime",
+      "context": {
+        "firstYear": 1986,
+        "yearsWithResults": 14
+      }
+    }
+  ]
+}

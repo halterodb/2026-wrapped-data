@@ -17,6 +17,8 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 REPORT = DATA / "chile-wrapped-2026.json"
 # Transcribed by hand from the FECHIPE record sheets: the only figures not taken from the database.
 RECORDS = DATA / "chile-records-2026.json"
+# Reviewed groups of profiles of the same person, main profile first; see docs/halterodb-wrapped-2026.md.
+SAME_ATHLETES = RECORDS.with_name("halterodb-same-athletes.json")
 YEAR = 2026
 MONTHS = ("enero febrero marzo abril mayo junio julio agosto septiembre octubre "
           "noviembre diciembre").split()
@@ -160,6 +162,30 @@ def same_person(a, b):
         return True
     pair = SequenceMatcher(None, "".join(first), "".join(second))
     return pair.real_quick_ratio() > .86 and pair.quick_ratio() > .86 and pair.ratio() > .86
+
+
+def merge(athletes, groups):
+    """Return one profile per person and the person behind every profile. Ids that no longer exist are skipped."""
+    ids = {a["id"] for a in athletes}
+    listed = [i for group in groups for i in group]
+    if len(set(listed)) != len(listed):
+        raise ValueError("A profile is in two groups")
+    person = {i: i for i in ids}
+    for group in groups:
+        group = [i for i in group if i in ids]
+        person.update((i, group[0]) for i in group)
+    return [a for a in athletes if person[a["id"]] == a["id"]], person
+
+
+def unify(rows, history, groups):
+    """Give every result to the person behind its profile and join the history of that person."""
+    people, person = merge([dict(h, id=h["athlete"]) for h in history], groups)
+    people = {p["id"]: p for p in people}
+    for h in history:
+        main = people[person[h["athlete"]]]
+        main["first_year"] = min(main["first_year"], h["first_year"])
+    rows = [dict(r, athlete=person[r["athlete"]], birth_year=people[person[r["athlete"]]]["birth_year"]) for r in rows]
+    return rows, list(people.values())
 
 
 def attempts(row):
@@ -375,7 +401,8 @@ def generate(rows, history, records):
 
 
 if __name__ == "__main__":
-    report = generate(query(ROWS), query(HISTORY), json.loads(RECORDS.read_text(encoding="utf-8")))
+    rows, history = unify(query(ROWS), query(HISTORY), json.loads(SAME_ATHLETES.read_text(encoding="utf-8")))
+    report = generate(rows, history, json.loads(RECORDS.read_text(encoding="utf-8")))
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     for stat in report["stats"]:
         print(stat["id"], stat["value"], stat["unit"], "|", stat["headline"])

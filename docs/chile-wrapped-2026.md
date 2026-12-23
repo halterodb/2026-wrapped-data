@@ -37,10 +37,10 @@ El Nacional de Clubes y el Nacional Máster se disputaron en las mismas fechas y
 
 | Tarjeta | Cálculo |
 | --- | --- |
-| Atletas en 2026 | Identificadores de atleta distintos, incluso sin total válido. |
+| Atletas en 2026 | Personas distintas, incluso sin total válido, después de unir los perfiles repetidos. |
 | En la tarima en 2026 | Los mismos atletas, por sexo según los resultados. |
 | Clubes en la tarima | Clubes distintos después de unir variantes del nombre. La tarjeta muestra los 10 con más atletas y la descarga, los 85. |
-| La nueva generación | Atletas cuyo primer año registrado es 2026, menos los perfiles que parecen corresponder a alguien ya registrado (ver abajo). |
+| La nueva generación | Personas cuyo primer año registrado es 2026 (ver abajo). |
 | De generación en generación | Mayor año de nacimiento menos el menor. Un atleta no tiene año publicado. |
 | Total más alto | Mayor total de cada rama en los ocho torneos. |
 | Aciertos | 100 × intentos válidos / intentos con resultado conocido. Las 71 casillas sin intento no cuentan. |
@@ -60,7 +60,7 @@ Los totales y los podios Sinclair son los mejores **de los torneos incluidos**, 
 
 ### Clubes
 
-La base tiene 108 nombres. Se unieron solo variantes evidentes, definidas en `CLUB_ALIASES`; `publishedNames` conserva los nombres originales. Los equipos A y B de Northern Wolves cuentan como un club. «Independiente», «INDEP.», «N/A» y «NO APLICA» no cuentan como club: nueve atletas quedan sin club. Se mantienen separados los casos dudosos, como LCM y LCM Iquique, Vicuña y Vicuña Centro, Metropolitana y Metropolitana J.G. Las asociaciones cuentan igual que los clubes, y 31 atletas representaron a más de uno.
+La base tiene 108 nombres. Se unieron solo variantes evidentes, definidas en `CLUB_ALIASES`; `publishedNames` conserva los nombres originales. Los equipos A y B de Northern Wolves cuentan como un club. «Independiente», «INDEP.», «N/A» y «NO APLICA» no cuentan como club: nueve atletas quedan sin club. Se mantienen separados los casos dudosos, como LCM y LCM Iquique, Vicuña y Vicuña Centro, Metropolitana y Metropolitana J.G. Las asociaciones cuentan igual que los clubes, y 40 atletas representaron a más de uno.
 
 ### Moái
 
@@ -81,9 +81,9 @@ Los dos totales logrados en Vicuña (217 kg de Giuliana Navarro y 279 kg de Álv
 
 ## Limitaciones
 
-- **Perfiles duplicados.** Hay cerca de 165 posibles grupos de atletas duplicados en toda la base chilena que no se han unificado. En 2026 se detectaron diez perfiles que probablemente repiten a otra persona del mismo año, por lo que los 534 atletas pueden ser unos 524.
-- **La nueva generación.** De 245 perfiles nuevos se descartaron 28 por coincidir en sexo, año de nacimiento (con un año de margen) y nombre con un perfil anterior. La regla solo afecta esta tarjeta y no unifica perfiles. El historial comienza en 2017, pero casi todo es de 2022 en adelante. Una primera aparición no confirma un debut deportivo.
-- **Revisión de los podios.** Se revisó el historial de quienes aparecen en los totales y podios. Giuliana Navarro tiene al menos cinco perfiles y Sebastián Torres, dos; ninguno cambia los tres primeros puestos. Arantzazu Pavez (258 kg) probablemente es también Arantzazu Pavez Miranda (231 kg en 2024).
+- **Perfiles repetidos.** Los perfiles de una misma persona se unen con `data/halterodb-same-athletes.json`, explicado en el [documento de HalteroDB](halterodb-wrapped-2026.md). Los 534 perfiles de 2026 corresponden a 520 personas. Es una estimación y no cambia la base.
+- **La nueva generación.** Cuenta a las personas sin resultados anteriores a 2026 en ninguno de sus perfiles. Como control, se descarta además a quien coincida en sexo, año de nacimiento (con un año de margen) y nombre con alguien anterior; hoy no descarta a nadie. El historial comienza en 2017, pero casi todo es de 2022 en adelante. Una primera aparición no confirma un debut deportivo.
+- **Revisión de los podios.** Se revisó el historial de quienes aparecen en los totales y podios. Unir los perfiles repetidos no cambió ningún puesto ni total.
 - **Nacionalidad.** La base no la registra. Se cuentan todas las personas que compitieron en estos torneos, y no es posible excluir a extranjeros.
 
 ## Regenerar y probar
