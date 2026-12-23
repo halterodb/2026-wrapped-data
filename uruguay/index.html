@@ -431,6 +431,7 @@ async function cardPNG(copy,frame,font){
  still.style.margin='0'
  still.src=frame.toDataURL()
  copy.querySelector('canvas')?.remove()
+ copy.querySelector('.meta>span~span')?.remove()
  copy.prepend(still)
  const logo=copy.querySelector('.brand')
  if(logo)logo.src=await exportAsset(logo.src)
